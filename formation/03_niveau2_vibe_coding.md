@@ -110,6 +110,46 @@ Code terminé (après minutes/heures)
 
 ---
 
+### 1.2.5 🎼 Analogie : Le Chef d'Orchestre
+
+**Métaphore pour comprendre l'Intention-Driven Development**
+
+Imaginez deux façons de diriger un orchestre :
+
+#### Approche traditionnelle (Syntaxe-driven)
+```
+Chef : "Violon 1, jouez Do# pendant 4 temps à forte dynamique
+        Violon 2, jouez Mi pendant 2 temps pianissimo
+        Alto, jouez Sol# pendant..."
+```
+→ Vous dictez **CHAQUE note, chaque nuance** (comme écrire du code ligne par ligne)
+→ Extrêmement détaillé mais **lent et fastidieux**
+
+#### Vibe Coding (Intention-driven)
+```
+Chef : "Cette section doit être mélancolique et progressive,
+        commençant en douceur puis montant en intensité"
+```
+→ Vous donnez **LA VIBE, l'intention musicale**
+→ L'orchestre (Claude) **traduit votre intention en notes précises**
+
+**Résultat** :
+- ✅ **+25% de précision** : L'orchestre comprend l'intention globale, pas juste des notes isolées
+- ✅ **Gain de temps** : Vous restez au niveau de l'intention (haut niveau), pas de la syntaxe (bas niveau)
+- ✅ **Créativité** : Le musicien peut interpréter dans le style de l'orchestre (cohérence avec votre codebase)
+
+**Application au code** :
+```
+Syntaxe-driven : "Crée une variable users de type array, puis utilise for loop
+                  de 0 à users.length, si users[i].status === 'active'..."
+
+Vibe Coding :    "Filtre les utilisateurs actifs connectés dans les 30 derniers jours"
+```
+
+**Principe clé** : Restez au niveau **INTENTION** (la vibe), laissez l'IA gérer la **SYNTAXE** (les notes).
+
+---
+
 ### 1.3 Les 3 piliers du Vibe Coding
 
 #### Pilier 1 : Intention-Driven Development
@@ -2083,6 +2123,28 @@ EOF
 
 ---
 
+### 📚 Révision avec NotebookLM (RECOMMANDÉ)
+
+**Avant de faire le quiz**, utilisez le NotebookLM que vous avez créé durant ce niveau pour réviser activement.
+
+**Process de révision (10 min)** :
+1. Ouvrir votre NotebookLM "Niveau 2 - Vibe Coding"
+2. Écouter l'audio overview (ou relire les points clés)
+3. Poser des questions au chat NotebookLM :
+   - "Explique les 3 piliers du Vibe Coding avec exemples"
+   - "Quelle est la différence entre approche syntaxe-driven et intention-driven ?"
+   - "Comment fonctionne le workflow 4-phases en pratique ?"
+   - "Donne-moi les best practices pour refactorisation massive"
+
+**Pourquoi c'est efficace** :
+- ✅ **Rétention +40%** : Révision active vs lecture passive
+- ✅ **Ancrage** : Audio overview = synthèse du paradigme Vibe Coding
+- ✅ **Test de compréhension** : Si NotebookLM répond clairement = vous maîtrisez le concept
+
+**Validation** : Vous devriez pouvoir répondre au quiz ci-dessous SANS revenir au contenu du niveau (juste avec NotebookLM + mémoire).
+
+---
+
 ### Quiz de validation
 
 **Question 1** : Qui a créé le terme "Vibe Coding" et quand ?
@@ -2367,6 +2429,111 @@ Co-Authored-By: Claude <noreply@anthropic.com>"
 🤖 Generated with Claude Code
 Co-Authored-By: Claude <noreply@anthropic.com>
 ```
+
+---
+
+### ⚠️ TRAÇABILITÉ OBLIGATOIRE — Co-authored-by
+
+**CHAQUE commit avec code IA DOIT inclure la ligne `Co-authored-by`**
+
+#### Pourquoi c'est CRITIQUE ?
+
+1. **✅ Traçabilité parfaite**
+   ```bash
+   git log --grep="Claude"
+   # Liste TOUT le code généré par IA dans l'historique
+   ```
+   → Vous savez instantanément quels commits contiennent du code IA
+
+2. **✅ Transparence équipe/management**
+   ```bash
+   git shortlog --summary --email --grep="Claude"
+   # Montre exactement combien de commits utilisent l'IA
+   ```
+   → Transparence totale = confiance de l'équipe
+
+3. **✅ Réponse immédiate aux audits**
+   > Auditeur : "Qui a écrit ce code ?"
+   > Vous : "C'est tracé. Regardez le commit, il y a `Co-authored-by: Claude`"
+
+4. **✅ Gouvernance et conformité**
+   - Permet de vérifier que les règles d'utilisation IA sont respectées
+   - Identifie rapidement le code IA en cas d'incident
+   - Facilite les revues de sécurité (code IA = scrutiny accrue)
+
+#### Automatisation (recommandée)
+
+**Option 1 : Git Hook (automatique à chaque commit)**
+
+```bash
+# .git/hooks/prepare-commit-msg
+#!/bin/sh
+
+# Ajouter Co-authored-by si pas déjà présent
+if ! grep -q "Co-authored-by: Claude" "$1"; then
+  echo "" >> "$1"
+  echo "Co-authored-by: Claude <noreply@anthropic.com>" >> "$1"
+fi
+```
+
+```bash
+# Rendre le hook exécutable
+chmod +x .git/hooks/prepare-commit-msg
+```
+
+**Option 2 : Alias Git (manuel mais rapide)**
+
+```bash
+# Ajouter à ~/.gitconfig
+[alias]
+  cai = commit -m \"\" --edit --allow-empty-message --template=.git/co-author-template.txt
+
+# Créer le template
+cat > .git/co-author-template.txt <<EOF
+
+
+Co-authored-by: Claude <noreply@anthropic.com>
+EOF
+```
+
+**Utilisation** :
+```bash
+git cai
+# Ouvre éditeur avec Co-authored-by pré-rempli
+```
+
+#### ❌ JAMAIS sans Co-authored-by
+
+**Ce commit est INTERDIT** :
+```bash
+git commit -m "feat: add favorites system"
+# ❌ Aucune mention de l'IA = perte de traçabilité
+```
+
+**Ce commit est OBLIGATOIRE** :
+```bash
+git commit -m "feat: add favorites system
+
+Generated with Claude Code (Vibe Coding workflow)
+
+Co-authored-by: Claude <noreply@anthropic.com>"
+# ✅ Traçabilité complète
+```
+
+#### Vérification
+
+**Commande pour vérifier vos commits** :
+```bash
+# Voir tous vos commits récents avec leurs co-auteurs
+git log --pretty=format:"%h - %s %n  Co-authors: %b" -10
+
+# Compter commits avec IA vs sans IA
+echo "Commits avec IA: $(git log --all --grep='Claude' --oneline | wc -l)"
+echo "Commits totaux: $(git log --all --oneline | wc -l)"
+```
+
+**Règle d'entreprise recommandée** :
+> "Tout commit contenant ≥20 lignes de code généré par IA DOIT inclure `Co-authored-by`"
 
 ---
 

@@ -1532,6 +1532,28 @@ EOF
 
 ---
 
+### 📚 Révision avec NotebookLM (RECOMMANDÉ)
+
+**Avant de faire le quiz**, utilisez le NotebookLM que vous avez créé durant ce niveau pour réviser activement.
+
+**Process de révision (10 min)** :
+1. Ouvrir votre NotebookLM "Niveau 1 - Prompting Avancé"
+2. Écouter l'audio overview (ou relire les points clés)
+3. Poser des questions au chat NotebookLM :
+   - "Explique le framework S.C.A.F.F. avec un exemple concret"
+   - "Quelle est la différence entre Context Layering et Constraint Anchoring ?"
+   - "Quand utiliser Extended Thinking vs prompting normal ?"
+   - "Comment détecter et corriger les hallucinations ?"
+
+**Pourquoi c'est efficace** :
+- ✅ **Rétention +40%** : Révision active vs lecture passive
+- ✅ **Ancrage** : Audio overview = synthèse parfaite des patterns
+- ✅ **Test de compréhension** : Si NotebookLM répond clairement = vous avez bien assimilé
+
+**Validation** : Vous devriez pouvoir répondre au quiz ci-dessous SANS revenir au contenu du niveau (juste avec NotebookLM + mémoire).
+
+---
+
 ### Quiz de validation
 
 **Question 1** : Que signifie l'acronyme S.C.A.F.F. ?

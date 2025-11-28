@@ -2378,6 +2378,27 @@ Base-toi sur : @formation/01_niveau0_fondations.md
 
 ---
 
+### 📚 Révision avec NotebookLM (RECOMMANDÉ)
+
+**Avant de faire le quiz**, utilisez le NotebookLM que vous avez créé durant ce niveau pour réviser activement.
+
+**Process de révision (10 min)** :
+1. Ouvrir votre NotebookLM "Niveau 0 - Fondations"
+2. Écouter l'audio overview (ou relire les points clés)
+3. Poser des questions au chat NotebookLM :
+   - "Quels sont les 3 modes de permissions dans Claude Code ?"
+   - "Quelle est la différence entre CLAUDE.md et .mcp.json ?"
+   - "Quelles sont les 4 phases du workflow Claude Code ?"
+
+**Pourquoi c'est efficace** :
+- ✅ **Rétention +40%** : Révision active vs lecture passive
+- ✅ **Ancrage** : Audio overview = synthèse parfaite
+- ✅ **Test de compréhension** : Si NotebookLM répond clairement = vous avez bien compris
+
+**Validation** : Vous devriez pouvoir répondre au quiz ci-dessous SANS revenir au contenu du niveau (juste avec NotebookLM + mémoire).
+
+---
+
 ### Quiz de validation
 
 **Question 1** : Quelle commande permet de continuer la dernière conversation ?

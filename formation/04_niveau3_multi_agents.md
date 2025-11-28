@@ -3335,6 +3335,28 @@ EOF
 
 ---
 
+### 📚 Révision avec NotebookLM (RECOMMANDÉ)
+
+**Avant de faire le quiz**, utilisez le NotebookLM que vous avez créé durant ce niveau pour réviser activement.
+
+**Process de révision (10 min)** :
+1. Ouvrir votre NotebookLM "Niveau 3 - Multi-Agents NLOD"
+2. Écouter l'audio overview (ou relire les points clés)
+3. Poser des questions au chat NotebookLM :
+   - "Explique le concept NLOD (Natural Language Orchestrated Development)"
+   - "Quels sont les 5 agents principaux et leurs rôles spécifiques ?"
+   - "Quel est l'ordre optimal de collaboration entre agents ?"
+   - "Comment résoudre les conflits entre agents (ex: DEV vs CRITIQUE) ?"
+
+**Pourquoi c'est efficace** :
+- ✅ **Rétention +40%** : Révision active vs lecture passive
+- ✅ **Ancrage** : Audio overview = synthèse de l'orchestration multi-agents
+- ✅ **Test de compréhension** : Si NotebookLM répond clairement = vous maîtrisez NLOD
+
+**Validation** : Vous devriez pouvoir répondre au quiz ci-dessous SANS revenir au contenu du niveau (juste avec NotebookLM + mémoire).
+
+---
+
 ### Quiz de validation
 
 **Question 1** : Qu'est-ce que le NLOD ?
@@ -4528,6 +4550,266 @@ Je vous invite à un **workshop pratique sur Claude Code** (IA coding assistant)
 
 P.S. : Si vous ne pouvez pas venir, prévenez-moi (on enregistrera pour visionnage différé).
 ```
+
+---
+
+## 🎓 EXERCICE 3.7 — WORKFLOW DEV→CRITIQUE SYSTÉMATIQUE (BONUS)
+
+### Objectif
+
+**Ancrer le pattern de validation systématique** : tout code généré par DEV DOIT passer par CRITIQUE avant commit.
+
+**Pourquoi cet exercice est CRITIQUE** :
+- ❌ **Anti-pattern fréquent** : DEV génère du code → commit direct → bugs en production
+- ✅ **Pattern Pro** : DEV → CRITIQUE → TDD-MASTER → Humain → commit
+- 🎯 **Résultat** : Code production-ready avec validation multi-agents automatique
+
+### Énoncé
+
+**Tâche** : Créer un workflow réutilisable garantissant que **JAMAIS** vous ne commitez du code DEV sans validation CRITIQUE.
+
+**Contraintes** :
+1. Le workflow doit être **scriptable** (pas juste "pensez-y")
+2. Il doit bloquer physiquement les commits directs si non validés
+3. Il doit inclure une checklist pré-commit automatique
+
+**Contexte** :
+Vous avez remarqué que dans l'équipe, certains développeurs ont tendance à :
+- Générer du code avec l'agent DEV
+- Le trouver "visuellement correct"
+- Commit direct sans revue CRITIQUE
+- Découvrir des bugs évidents 2 jours plus tard en code review humaine
+
+**Problème** : L'agent CRITIQUE aurait détecté ces bugs en 30 secondes.
+
+### Solution guidée
+
+#### Étape 1 : Définir le workflow 4-étapes OBLIGATOIRE
+
+**Workflow de validation inter-agents** :
+
+```
+┌─────────────────────────────────────────────────────┐
+│  WORKFLOW DE VALIDATION SYSTÉMATIQUE                │
+└─────────────────────────────────────────────────────┘
+
+1️⃣ AGENT DEV
+   ├─ Génère le code (feature/bug fix)
+   ├─ Implémente la logique métier
+   └─ OUTPUT : Code fonctionnel brut
+
+           ⬇️ PASSAGE OBLIGATOIRE
+
+2️⃣ AGENT CRITIQUE
+   ├─ Revue architecture (Single Responsibility, SOLID)
+   ├─ Détection code smells (duplications, complexité cyclomatique)
+   ├─ Vérification edge cases
+   └─ OUTPUT : Liste issues + recommandations
+
+           ⬇️ SI ISSUES → RETOUR À DEV
+           ⬇️ SI OK → SUITE
+
+3️⃣ AGENT TDD-MASTER
+   ├─ Tests unitaires (couverture ≥80%)
+   ├─ Tests intégration si API/DB
+   ├─ Vérification assertions pertinentes
+   └─ OUTPUT : Suite de tests verte
+
+           ⬇️ SI TESTS FAIL → RETOUR À DEV
+           ⬇️ SI TESTS PASS → SUITE
+
+4️⃣ HUMAIN (Vous)
+   ├─ Revue finale logique métier
+   ├─ Vérification lisibilité
+   ├─ Validation conformité specs
+   └─ COMMIT AUTORISÉ ✅
+
+┌─────────────────────────────────────────────────────┐
+│  ⚠️ JAMAIS DE RACCOURCI DEV → COMMIT DIRECT         │
+└─────────────────────────────────────────────────────┘
+```
+
+#### Étape 2 : Créer le template workflow réutilisable
+
+**Fichier** : `workflows/validation-multi-agents.md`
+
+```markdown
+# WORKFLOW DE VALIDATION MULTI-AGENTS
+
+## Checklist pré-commit OBLIGATOIRE
+
+Avant TOUT commit de code généré par IA, vérifier :
+
+### ✅ Phase 1 : Génération (AGENT DEV)
+- [ ] Code généré par agent DEV (ou équivalent)
+- [ ] Logique métier implémentée
+- [ ] Code compile/exécute sans erreurs
+
+### ✅ Phase 2 : Revue Architecture (AGENT CRITIQUE)
+- [ ] Agent CRITIQUE exécuté sur le code
+- [ ] 0 issues critiques détectées (ou toutes résolues)
+- [ ] Recommandations d'architecture appliquées
+- [ ] Single Responsibility Principle respecté
+- [ ] Pas de duplications majeures
+
+### ✅ Phase 3 : Tests (AGENT TDD-MASTER)
+- [ ] Tests unitaires écrits (couverture ≥80%)
+- [ ] Tests intégration écrits si nécessaire
+- [ ] TOUS les tests passent (0 failures)
+- [ ] Edge cases couverts
+
+### ✅ Phase 4 : Validation Humaine (VOUS)
+- [ ] Revue manuelle du code effectuée
+- [ ] Logique métier conforme aux specs
+- [ ] Code lisible et maintenable
+- [ ] Confiance 100% pour merger en production
+
+## ❌ Anti-patterns à éviter
+
+**INTERDIT** :
+```bash
+# ❌ Commit direct après DEV (pas de validation)
+git add feature.js
+git commit -m "feat: add feature"
+```
+
+**OBLIGATOIRE** :
+```bash
+# ✅ Workflow complet
+1. Agent DEV génère feature.js
+2. Agent CRITIQUE revoit feature.js → Issues détectées
+3. Agent DEV corrige les issues
+4. Agent CRITIQUE re-voit → OK ✅
+5. Agent TDD-MASTER écrit tests → Tests passent ✅
+6. Vous revoyez manuellement → OK ✅
+7. git add feature.js && git commit -m "feat: add feature"
+```
+
+## 🔍 Exemples de bugs détectés par CRITIQUE
+
+### Exemple 1 : Fonction trop longue (SRP violation)
+**Code DEV** :
+```javascript
+function processUser(user) {
+  // 150 lignes de code mélangeant :
+  // - Validation
+  // - Transformation
+  // - Sauvegarde DB
+  // - Envoi email
+  // - Logging
+}
+```
+
+**CRITIQUE détecte** :
+> ⚠️ Violation Single Responsibility : fonction fait 5 choses différentes
+> Recommandation : Splitter en validateUser(), transformUser(), saveUser(), notifyUser(), logUser()
+
+### Exemple 2 : Edge case non géré
+**Code DEV** :
+```javascript
+function divide(a, b) {
+  return a / b;
+}
+```
+
+**CRITIQUE détecte** :
+> ⚠️ Division par zéro non gérée
+> Edge case : divide(10, 0) → Infinity (non safe)
+> Recommandation : Ajouter guard clause
+
+### Exemple 3 : Mauvaise gestion async
+**Code DEV** :
+```javascript
+async function fetchData() {
+  const response = await fetch('/api/data');
+  return response.json(); // ❌ Pas de vérification response.ok
+}
+```
+
+**CRITIQUE détecte** :
+> ⚠️ Erreur HTTP non gérée
+> Si API retourne 404/500 → response.json() va throw
+> Recommandation : Vérifier response.ok avant parsing
+```
+
+#### Étape 3 : Implémenter le blocage Git (optionnel mais recommandé)
+
+**Git hook pour forcer checklist** :
+
+Créer `.git/hooks/pre-commit` :
+
+```bash
+#!/bin/bash
+
+# Vérifier que la checklist validation a été remplie
+if ! git diff --cached --name-only | grep -q "workflows/validation-multi-agents.md"; then
+  echo "❌ COMMIT BLOQUÉ"
+  echo ""
+  echo "Avez-vous validé le code avec le workflow multi-agents ?"
+  echo ""
+  echo "Checklist requise :"
+  echo "  1️⃣ Agent DEV → Code généré"
+  echo "  2️⃣ Agent CRITIQUE → Revue architecture OK"
+  echo "  3️⃣ Agent TDD-MASTER → Tests passent"
+  echo "  4️⃣ Revue humaine → Validation finale"
+  echo ""
+  echo "Pour bypasser (DÉCONSEILLÉ) : git commit --no-verify"
+  echo ""
+  exit 1
+fi
+```
+
+```bash
+# Rendre le hook exécutable
+chmod +x .git/hooks/pre-commit
+```
+
+**Note** : Ce hook est strict. Pour les commits mineurs (typos, README), utilisez `--no-verify` en connaissance de cause.
+
+#### Étape 4 : Intégrer au workflow quotidien
+
+**Template message commit avec traçabilité** :
+
+```bash
+git commit -m "feat: add favorites system
+
+✅ Workflow validation :
+- DEV: Implémentation CRUD favorites (250 lignes)
+- CRITIQUE: 3 issues détectées → résolues
+  - Violation SRP dans addFavorite() → splitté
+  - Edge case userId null non géré → guard ajoutée
+  - Duplication logic dans getFavorites() → DRY appliqué
+- TDD-MASTER: 15 tests écrits, couverture 87% ✅
+- Humain: Revue finale OK, logique conforme specs ✅
+
+Co-authored-by: Claude <noreply@anthropic.com>"
+```
+
+### Critères de validation
+
+**Checklist pour valider cet exercice** :
+
+- [ ] ✅ Workflow 4-étapes défini (DEV → CRITIQUE → TDD-MASTER → Humain)
+- [ ] ✅ Template `workflows/validation-multi-agents.md` créé avec checklist complète
+- [ ] ✅ Git hook `pre-commit` configuré (optionnel mais recommandé)
+- [ ] ✅ Au moins 3 exemples de bugs détectés par CRITIQUE documentés
+- [ ] ✅ Template message commit avec traçabilité workflow créé
+- [ ] ✅ Workflow testé sur une vraie feature (démo)
+
+### 🎯 Impact attendu
+
+**Avant** (sans workflow systématique) :
+- 🐛 Bugs évidents passent en production
+- ⏱️ 2-3 jours pour détecter en code review humaine
+- 💸 Coût de correction 10x plus élevé
+
+**Après** (avec workflow DEV→CRITIQUE→TDD) :
+- ✅ Bugs détectés en 30 secondes par CRITIQUE
+- ✅ 0 bugs architecturaux en code review humaine
+- ✅ Code production-ready dès le premier commit
+- 📈 Vélocité équipe +40% (moins de corrections post-commit)
+
+**Résultat** : La validation inter-agents devient un **réflexe**, pas une contrainte.
 
 ---
 

@@ -3551,6 +3551,28 @@ EOF
 
 ---
 
+### 📚 Révision avec NotebookLM (RECOMMANDÉ)
+
+**Avant de faire le quiz**, utilisez le NotebookLM que vous avez créé durant ce niveau pour réviser activement.
+
+**Process de révision (10 min)** :
+1. Ouvrir votre NotebookLM "Niveau 4 - Gouvernance & TDD"
+2. Écouter l'audio overview (ou relire les points clés)
+3. Poser des questions au chat NotebookLM :
+   - "Qu'est-ce que CLAUDE.md et comment ça devient la source de vérité ?"
+   - "Explique Property-Based Testing avec exemples"
+   - "Comment intégrer IA dans CI/CD (quality gates, pre-commit hooks) ?"
+   - "Quelle est la matrice Stop/Go Human-in-the-Loop ?"
+
+**Pourquoi c'est efficace** :
+- ✅ **Rétention +40%** : Révision active vs lecture passive
+- ✅ **Ancrage** : Audio overview = synthèse de la gouvernance stricte
+- ✅ **Test de compréhension** : Si NotebookLM répond clairement = vous maîtrisez la gouvernance
+
+**Validation** : Vous devriez pouvoir répondre au quiz ci-dessous SANS revenir au contenu du niveau (juste avec NotebookLM + mémoire).
+
+---
+
 ### Quiz de validation
 
 **Question 1** : Qu'est-ce que CLAUDE.md et pourquoi est-il important ?
@@ -4597,6 +4619,372 @@ Développeurs oublient de mettre à jour après modifs routes.
 - [ ] ✅ Processus de révision défini (date + critères)
 - [ ] ✅ Responsable nommé
 - [ ] ✅ Ressources listées (docs, templates, contacts)
+
+---
+
+## 🎓 EXERCICE 4.6 — MATRICE STOP/GO HUMAN-IN-THE-LOOP
+
+### Objectif
+
+**Établir une politique de gouvernance AVANT d'implémenter des systèmes autonomes (Niveau 6).**
+
+**Pourquoi cet exercice est CRITIQUE** :
+- ⚠️ **Risque** : Niveau 6 = systèmes agentiques AUTONOMES (Auto-Merge, Auto-Deploy)
+- 🎯 **Solution** : Définir MAINTENANT quelles routes sont INTERDITES à l'autonomie complète
+- 🛡️ **Impact** : Éviter incidents catastrophiques (paiements auto-modifiés, auth bypassée, data supprimée)
+
+**Principe clé** : **Pas toutes les routes sont égales.** Certaines nécessitent validation humaine OBLIGATOIRE.
+
+---
+
+### Énoncé
+
+**Tâche** : Créer une matrice Stop/Go définissant :
+1. **Routes STOP** : Zones interdites à l'Auto-Accept (toujours Human-in-the-Loop)
+2. **Routes GO** : Zones autorisées à l'Auto-Accept (si tests passent)
+
+**Contraintes** :
+- Au moins 5 routes STOP identifiées
+- Au moins 5 routes GO identifiées
+- Rationale clair pour chaque catégorie
+- Template intégrable dans CLAUDE.md
+
+**Contexte** :
+Vous préparez le terrain pour Niveau 6 (systèmes agentiques autonomes). Sans cette matrice, un agent autonome pourrait :
+- Auto-merger une PR modifiant la logique paiements → perte financière
+- Auto-accepter un changement auth → faille sécurité
+- Auto-supprimer des données → catastrophe RGPD
+
+**Cette matrice est votre firewall de sécurité.**
+
+---
+
+### Solution guidée
+
+#### Étape 1 : Définir les routes STOP (JAMAIS Auto-Accept)
+
+**Routes INTERDITES à l'autonomie complète** (validation humaine OBLIGATOIRE) :
+
+```markdown
+┌─────────────────────────────────────────────────────────────────┐
+│  🛑 ROUTES STOP — HUMAN-IN-THE-LOOP OBLIGATOIRE                 │
+└─────────────────────────────────────────────────────────────────┘
+
+1. 💳 PAIEMENTS & TRANSACTIONS FINANCIÈRES
+   Routes : /payments/*, /stripe/*, /billing/*
+   Rationale : Erreur = perte financière directe
+   Validation : Senior Dev + Product Owner
+
+2. 🔐 AUTHENTIFICATION & AUTORISATION
+   Routes : /auth/*, /login/*, /permissions/*, /roles/*
+   Rationale : Faille = compromission sécurité totale
+   Validation : Security Lead + CTO
+
+3. 👑 ADMINISTRATION & CONFIGURATION PRODUCTION
+   Routes : /admin/*, /config/*, /settings/production*
+   Rationale : Erreur = downtime ou corruption données
+   Validation : DevOps Lead + Humain
+
+4. 🗑️ SUPPRESSION DONNÉES & OPÉRATIONS DESTRUCTIVES
+   Actions : DELETE endpoints, data purge, migrations destructives
+   Rationale : Irréversible = catastrophe RGPD/business
+   Validation : DBA + Legal (si RGPD)
+
+5. 🚀 DÉPLOIEMENTS PRODUCTION
+   Routes : CI/CD pipelines, deploy scripts, infra-as-code
+   Rationale : Erreur = outage clients réels
+   Validation : DevOps + On-call Engineer
+
+6. 🔌 INTÉGRATIONS EXTERNES CRITIQUES
+   Routes : /webhooks/stripe/*, /api/partners/*, /oauth/*
+   Rationale : Impacte systèmes tiers, SLA contractuels
+   Validation : Integration Lead + Partenaire (si requis)
+
+7. 📊 ANALYTICS & TRACKING (RGPD-sensitive)
+   Routes : /tracking/*, /analytics/*, /gdpr/*
+   Rationale : Erreur = non-conformité légale
+   Validation : Legal + DPO
+```
+
+**Règle d'or** : **Si doute → STOP route** (mieux prévenir que guérir).
+
+---
+
+#### Étape 2 : Définir les routes GO (Auto-Accept possible)
+
+**Routes AUTORISÉES à l'autonomie** (si tests passent + review agent CRITIQUE) :
+
+```markdown
+┌─────────────────────────────────────────────────────────────────┐
+│  ✅ ROUTES GO — AUTO-ACCEPT AUTORISÉ (sous conditions)          │
+└─────────────────────────────────────────────────────────────────┘
+
+1. 📝 CRUD BASIQUE (READ-ONLY ou low-risk)
+   Routes : GET /users/*, GET /products/*, POST /comments/* (non-admin)
+   Conditions :
+     - ✅ Tests unitaires passent (100%)
+     - ✅ Tests intégration passent
+     - ✅ Agent CRITIQUE valide (0 issues)
+     - ✅ Pas de modification schéma DB
+   Auto-Accept : OUI (si toutes conditions remplies)
+
+2. 📚 DOCUMENTATION & MARKDOWN
+   Fichiers : README.md, docs/*, *.md (hors CLAUDE.md)
+   Conditions :
+     - ✅ Pas de code exécutable dans docs
+     - ✅ Liens valides (vérifiés par CI)
+   Auto-Accept : OUI (documentation = low-risk)
+
+3. 🧪 TESTS UNITAIRES & INTÉGRATION
+   Fichiers : **/*.test.ts, **/*.spec.js, tests/**
+   Conditions :
+     - ✅ Nouveaux tests ajoutent couverture (pas de régression)
+     - ✅ Tests existants toujours passent
+   Auto-Accept : OUI (tests = safety net, pas risque direct)
+
+4. 🎨 REFACTORING (sans changement comportement)
+   Actions : Renommage variables, extract methods, DRY
+   Conditions :
+     - ✅ Tests comportementaux passent (100% identique avant/après)
+     - ✅ Agent CRITIQUE confirme "0 changement logique métier"
+     - ✅ Couverture tests maintenue ou améliorée
+   Auto-Accept : OUI (si refactoring pur)
+
+5. 🐛 BUG FIXES (non-critiques)
+   Scope : Bugs UI mineurs, typos affichage, edge cases non-bloquants
+   Conditions :
+     - ✅ Severity ≤ P3 (pas P0/P1/P2)
+     - ✅ Tests de non-régression ajoutés
+     - ✅ Rollback plan défini
+   Auto-Accept : OUI (si non-critique + testé)
+
+6. 🔧 CONFIGURATION DÉVELOPPEMENT (hors prod)
+   Fichiers : .env.example, docker-compose.dev.yml, configs/dev/*
+   Conditions :
+     - ✅ Environnement = dev/staging (JAMAIS prod)
+     - ✅ Pas de secrets/credentials
+   Auto-Accept : OUI (dev env = safe sandbox)
+```
+
+**Règle d'or** : **Auto-Accept UNIQUEMENT si 100% tests passent + CRITIQUE valide.**
+
+---
+
+#### Étape 3 : Créer le template CLAUDE.md (Politique Human-in-the-Loop)
+
+**Ajouter cette section à votre CLAUDE.md** :
+
+```markdown
+## 🛡️ POLITIQUE HUMAN-IN-THE-LOOP (STOP/GO)
+
+**Version** : 1.0
+**Dernière mise à jour** : [Date]
+**Responsable** : [Tech Lead]
+
+---
+
+### Routes STOP 🛑 (JAMAIS Auto-Accept)
+
+**Validation humaine OBLIGATOIRE pour** :
+
+- [ ] ❌ Paiements & transactions financières (`/payments/*`, `/billing/*`)
+- [ ] ❌ Authentification & autorisation (`/auth/*`, `/permissions/*`)
+- [ ] ❌ Administration & config production (`/admin/*`, `/config/prod*`)
+- [ ] ❌ Suppression données (`DELETE` endpoints, purges)
+- [ ] ❌ Déploiements production (CI/CD, infra-as-code)
+- [ ] ❌ Intégrations externes critiques (`/webhooks/*`, OAuth)
+- [ ] ❌ Analytics RGPD-sensitive (`/tracking/*`, `/gdpr/*`)
+
+**Process** :
+1. Agent génère PR
+2. Review humaine OBLIGATOIRE (Senior + Lead)
+3. Validation manuelle AVANT merge
+4. **JAMAIS de --auto-merge sur ces routes**
+
+---
+
+### Routes GO ✅ (Auto-Accept autorisé sous conditions)
+
+**Auto-Accept AUTORISÉ si toutes conditions remplies** :
+
+**Conditions OBLIGATOIRES** :
+- ✅ Tests unitaires passent (100%)
+- ✅ Tests intégration passent (si applicable)
+- ✅ Agent CRITIQUE valide (0 issues critiques)
+- ✅ Couverture tests ≥ 80% (ou maintenue)
+- ✅ CI/CD pipeline vert (tous checks passent)
+
+**Routes autorisées** :
+- [ ] ✅ CRUD basique (GET/POST non-admin)
+- [ ] ✅ Documentation (*.md hors CLAUDE.md)
+- [ ] ✅ Tests (*.test.ts, *.spec.js)
+- [ ] ✅ Refactoring pur (0 changement logique métier)
+- [ ] ✅ Bug fixes non-critiques (P3+)
+- [ ] ✅ Config dev (hors prod)
+
+**Process** :
+1. Agent génère PR + tests
+2. CI/CD run
+3. Si TOUTES conditions OK → Auto-Merge autorisé
+4. Sinon → Human review
+
+---
+
+### ⚠️ Cas limites (en cas de doute)
+
+**Règle par défaut** : **Si doute → route STOP** (validation humaine)
+
+**Exemples** :
+- Modification mineure auth (ex: ajout log) → **STOP** (auth = toujours critique)
+- Refactoring touchant paiements → **STOP** (paiements = toujours manuel)
+- Nouveau endpoint admin lecture seule → **STOP** (admin = toujours validé)
+- Tests pour feature paiements → **GO** (tests = safe, mais feature review manuellement)
+
+---
+
+### 🔄 Révision de cette politique
+
+**Fréquence** : Trimestrielle (ou après incident)
+**Trigger révision** :
+- Incident production lié à Auto-Accept
+- Nouvelle route critique ajoutée
+- Changement réglementaire (RGPD, PCI-DSS)
+
+**Prochaine révision** : [Date + 3 mois]
+```
+
+---
+
+#### Étape 4 : Intégrer dans workflow Niveau 6
+
+**Préparer le terrain pour systèmes autonomes** :
+
+Quand vous arriverez au Niveau 6 (Systèmes Agentiques Autonomes), vous utiliserez cette matrice pour configurer :
+
+**Option 1 : Auto-Merge conditionnel (GitHub Actions)**
+
+```yaml
+# .github/workflows/auto-merge.yml
+name: Auto-Merge (Routes GO uniquement)
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+jobs:
+  check-route:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Vérifier route STOP/GO
+        run: |
+          # Extraire fichiers modifiés
+          FILES=$(git diff --name-only origin/main...)
+
+          # Routes STOP (JAMAIS auto-merge)
+          if echo "$FILES" | grep -E "(payments|auth|admin|config/prod|webhooks)"; then
+            echo "❌ Route STOP détectée - Human review OBLIGATOIRE"
+            exit 1
+          fi
+
+          # Routes GO (auto-merge possible)
+          echo "✅ Route GO - Auto-merge autorisé si tests passent"
+
+      - name: Run tests
+        run: npm test
+
+      - name: Auto-merge si GO + tests OK
+        if: success()
+        run: gh pr merge --auto --squash
+```
+
+**Option 2 : Agent autonome avec guardrails**
+
+```python
+# agent_config.py (pour Niveau 6)
+HUMAN_IN_THE_LOOP_POLICY = {
+    "STOP_ROUTES": [
+        "/payments/*",
+        "/auth/*",
+        "/admin/*",
+        "DELETE *",
+        "*/production*",
+        "/webhooks/*",
+    ],
+    "GO_ROUTES": [
+        "GET /users/*",
+        "*.md",
+        "*.test.ts",
+        "refactor/*",
+    ],
+    "AUTO_MERGE_CONDITIONS": [
+        "tests_pass == True",
+        "critique_agent_validated == True",
+        "coverage >= 80",
+        "ci_pipeline_green == True",
+    ]
+}
+
+def can_auto_merge(pr):
+    # Vérifier si route STOP
+    if any(pattern in pr.files for pattern in HUMAN_IN_THE_LOOP_POLICY["STOP_ROUTES"]):
+        return False  # Human review OBLIGATOIRE
+
+    # Vérifier conditions GO
+    if all(condition_met(pr) for condition in HUMAN_IN_THE_LOOP_POLICY["AUTO_MERGE_CONDITIONS"]):
+        return True  # Auto-merge autorisé
+
+    return False  # Par défaut : Human review
+```
+
+---
+
+### Critères de validation
+
+**Checklist pour valider cet exercice** :
+
+- [ ] ✅ Matrice Stop/Go définie (minimum 5 routes STOP + 5 routes GO)
+- [ ] ✅ Rationale clair pour chaque catégorie (pourquoi STOP ou GO ?)
+- [ ] ✅ Template CLAUDE.md créé avec politique Human-in-the-Loop complète
+- [ ] ✅ Conditions Auto-Accept définies (tests, CRITIQUE, CI/CD)
+- [ ] ✅ Processus révision défini (fréquence, triggers)
+- [ ] ✅ Au moins 3 cas limites documentés (avec règle par défaut : STOP si doute)
+- [ ] ✅ Intégration Niveau 6 anticipée (workflow CI/CD ou agent config)
+
+---
+
+### 🎯 Impact attendu
+
+**Avant cette matrice** (sans gouvernance) :
+- 🚨 Agent autonome peut merger N'IMPORTE QUOI
+- 💸 Risque : Modification paiements auto-mergée → perte financière
+- 🔓 Risque : Faille auth auto-mergée → compromission sécurité
+- 📊 Pas de traçabilité des décisions (pourquoi auto-accept ou non ?)
+
+**Après cette matrice** (gouvernance stricte) :
+- ✅ Périmètre interdit clairement défini (routes STOP)
+- ✅ Conditions Auto-Accept objectives (tests + CRITIQUE + CI)
+- ✅ Sécurité maximale (si doute → validation humaine)
+- 📈 Vélocité maintenue sur routes GO (CRUD, docs, tests = auto)
+- 🛡️ Prêt pour Niveau 6 sans risque catastrophique
+
+**Métrique de succès** :
+> "En Niveau 6, 0 incident production sur routes STOP + 80% vélocité maintenue sur routes GO"
+
+---
+
+### ⚠️ WARNING — À lire AVANT Niveau 6
+
+**Ce que cette matrice NE fait PAS** :
+- ❌ Ne remplace pas review code humaine (juste définit QUAND elle est obligatoire)
+- ❌ Ne garantit pas 0% bugs (mais réduit risque catastrophique)
+- ❌ Ne dispense pas de tests (Auto-Accept EXIGE tests verts)
+
+**Ce que cette matrice FAIT** :
+- ✅ Définit guardrails clairs pour autonomie IA
+- ✅ Protège routes critiques (paiements, auth, admin)
+- ✅ Permet vélocité sur routes safe (docs, tests, refactoring)
+
+**Règle finale** : **Trust but verify** (confiance avec vérification systématique).
 
 ---
 

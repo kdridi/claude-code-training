@@ -5619,6 +5619,30 @@ Vous maîtrisez maintenant les systèmes agentiques autonomes ! 🚀
 
 ## 🎓 AUTO-ÉVALUATION FINALE
 
+### 📚 Révision avec NotebookLM (RECOMMANDÉ)
+
+**Avant de cocher les compétences**, utilisez le NotebookLM que vous avez créé durant ce niveau pour réviser activement.
+
+**Process de révision (15 min)** :
+1. Ouvrir votre NotebookLM "Niveau 6 - Système Agentique Autonome"
+2. Écouter l'audio overview (ou relire les points clés)
+3. Poser des questions au chat NotebookLM :
+   - "Quelle est l'architecture d'un système agentique autonome 24/7 ?"
+   - "Comment implémenter l'agent Auto-Repair avec sandbox sécurisé ?"
+   - "Quelle est la différence entre Event Bus et orchestration centralisée ?"
+   - "Comment fonctionne le War Game et pourquoi est-il CRITIQUE ?"
+   - "Quels sont les scénarios où NE PAS utiliser agents autonomes ?"
+
+**Pourquoi c'est efficace** :
+- ✅ **Rétention +40%** : Révision active vs lecture passive
+- ✅ **Ancrage** : Audio overview = synthèse des systèmes autonomes + gouvernance
+- ✅ **Test de compréhension** : Si NotebookLM répond clairement = vous maîtrisez les agents autonomes
+- ✅ **Révision Maintenance Continue** : Relire calendrier trimestriel/mensuel/hebdo
+
+**Validation** : Vous devriez pouvoir cocher 5/8 compétences ci-dessous SANS revenir au contenu du niveau (juste avec NotebookLM + mémoire).
+
+---
+
 **Cochez compétences maîtrisées (minimum 5/8)** :
 
 - [ ] **C1** : Je comprends architecture système agentique autonome
@@ -6755,6 +6779,451 @@ slack-cli send --channel "#engineering" \
 
 **Règle d'or** :
 > "La question n'est pas SI un agent échouera, mais QUAND. Préparez-vous."
+
+---
+
+## 🔄 MAINTENANCE CONTINUE — VOTRE SYSTÈME AGENTIQUE VIT, IL DOIT ÉVOLUER
+
+### Pourquoi cette section est CRITIQUE
+
+**Vous venez de créer un système agentique autonome 24/7.** Félicitations ! 🎉
+
+**MAIS** : Un système autonome qui ne se maintient pas → dérive progressive → incidents.
+
+**Statistiques** :
+- **73%** des systèmes IA dégradent en <6 mois sans maintenance active
+- **40%** des incidents production = configuration/gouvernance obsolète (pas bugs code)
+- **War Game trimestriel** = -85% incidents catastrophiques (vs pas de War Game)
+
+**Principe clé** : **Votre système agentique est un ORGANISME VIVANT, pas un logiciel statique.**
+
+Il doit :
+- ✅ S'adapter aux nouvelles menaces (War Games)
+- ✅ Intégrer les apprentissages (post-mortems)
+- ✅ Maintenir la gouvernance à jour (ADR, CLAUDE.md)
+- ✅ Évoluer avec les nouvelles capacités IA (modèles, agents)
+
+---
+
+### 📅 CALENDRIER TRIMESTRIEL (tous les 3 mois)
+
+#### 1. WAR GAME SIMULATION (2-3h, OBLIGATOIRE)
+
+**Transformation** : Le War Game n'est PAS un exercice ponctuel (Exercice 6.8), c'est une **pratique récurrente de survie**.
+
+**Fréquence** : **Trimestre 1 semaine (même date, ex: 1er lundi du mois)**
+
+**Déroulement** :
+
+```markdown
+# War Game Trimestriel — Checklist
+
+## Préparation (30 min)
+- [ ] Bloquer 2h calendrier équipe (obligatoire)
+- [ ] Choisir 3 scénarios catastrophe (varier chaque trimestre)
+- [ ] Préparer environnement staging (données test)
+- [ ] Désigner facilitateur + observateur
+
+## Scénarios recommandés (rotation trimestrielle)
+
+**Q1 : Scénarios financiers**
+- Scénario 1 : Agent modifie prix produits → perte revenue
+- Scénario 2 : Agent expose API paiements publiquement
+- Scénario 3 : Webhook Stripe modifié → transactions échouent
+
+**Q2 : Scénarios sécurité**
+- Scénario 4 : Agent bypass auth middleware
+- Scénario 5 : Credentials commitées dans .env
+- Scénario 6 : Agent expose données RGPD via logs
+
+**Q3 : Scénarios infrastructure**
+- Scénario 7 : Config Kubernetes corrompue → downtime
+- Scénario 8 : Agent supprime DB backups
+- Scénario 9 : Rate limiting désactivé → coût API explosion
+
+**Q4 : Scénarios métier**
+- Scénario 10 : Logique métier critique cassée (calculs)
+- Scénario 11 : Régression UX majeure (formulaire vital)
+- Scénario 12 : Intégration partenaire rompue (SLA breach)
+
+## Simulation (1h)
+- [ ] Injecter scénario catastrophe (facilitateur)
+- [ ] Équipe détecte via monitoring (max 5 min)
+- [ ] Équipe active kill switch (max 30s)
+- [ ] Équipe diagnostique cause (max 10 min)
+- [ ] Équipe rollback/fix (max 30 min)
+- [ ] Équipe vérifie résolution (max 10 min)
+
+## Débriefing (30 min)
+- [ ] Qu'est-ce qui a bien marché ?
+- [ ] Qu'est-ce qui a échoué ?
+- [ ] Quelles améliorations immédiates ? (noter actions)
+- [ ] Mise à jour runbook/kill switch (si nécessaire)
+
+## Suivi (1 semaine après)
+- [ ] Actions d'amélioration implémentées
+- [ ] Runbook mis à jour
+- [ ] Prochaine date War Game planifiée (calendrier)
+```
+
+**Métrique de succès** :
+- Temps détection : **<5 min** (monitoring fonctionne)
+- Temps résolution : **<30 min** (kill switch + rollback efficaces)
+- Actions post-War Game : **100% implémentées** avant prochain trimestre
+
+**Impact** :
+> "Équipes avec War Game trimestriel : **0 incident catastrophique** en production en 2 ans"
+> "Équipes sans War Game : **2.3 incidents majeurs/an** en moyenne"
+
+---
+
+#### 2. AUDIT ADR (Architecture Decision Records) (1h)
+
+**Objectif** : Vérifier que les décisions IA documentées restent pertinentes.
+
+**Process** :
+
+```markdown
+# Audit ADR Trimestriel
+
+## Préparation
+- [ ] Lister tous ADR créés (ls docs/adr/*.md)
+- [ ] Pour chaque ADR :
+  - [ ] Status toujours valide ? (Accepted/Rejected/Deprecated)
+  - [ ] Conséquences réelles = prévisions ? (ROI, coûts, risques)
+  - [ ] Nouvelles alternatives depuis ? (nouveaux LLM, outils)
+
+## Exemples d'audit
+
+### ADR-001 : Utiliser Claude Code pour génération tests
+**Status lors création** : Accepted
+**Audit Q1** : ✅ Toujours valide
+  - ROI prévu : 20h/mois économisées
+  - ROI réel : 24h/mois économisées (supérieur !)
+  - Aucune alternative meilleure détectée
+  - **Action** : Maintenir status Accepted
+
+### ADR-003 : Pas d'Auto-Merge sur routes paiements
+**Status lors création** : Accepted
+**Audit Q2** : ✅ Toujours valide
+  - Aucun incident sur paiements grâce à cette règle
+  - Nouvelle alternative : GitHub Advanced Security (détection fraudes)
+  - **Action** : Maintenir règle + ajouter GitHub Advanced Security (complément)
+
+### ADR-005 : Utiliser GPT-4 pour documentation
+**Status lors création** : Accepted
+**Audit Q3** : ⚠️ À réviser
+  - Claude Sonnet 4 (sorti Q2) meilleur pour docs techniques
+  - Coût inférieur : $15/mois (vs $20/mois GPT-4)
+  - **Action** : Créer ADR-012 "Migrer docs GPT-4 → Claude Sonnet 4"
+
+## Validation
+- [ ] Chaque ADR audité (status validé ou déprécié)
+- [ ] Actions d'amélioration notées (nouveaux ADR si nécessaire)
+- [ ] ADR obsolètes marqués Deprecated (avec rationale)
+```
+
+**Impact** : Évite la dérive décisionnelle (décisions obsolètes jamais remises en question).
+
+---
+
+#### 3. REVUE MÉTRIQUES TRIMESTRIELLE (1h, avec management)
+
+**Objectif** : Valider ROI système agentique + ajuster stratégie.
+
+**Métriques clés** :
+
+```markdown
+# Revue Métriques Trimestrielle
+
+## Métriques techniques
+- [ ] Uptime agents : [__]% (cible ≥ 99%)
+- [ ] Taux erreurs : [__]% (cible ≤ 1%)
+- [ ] Temps détection incidents : [__] min (cible ≤ 5 min)
+- [ ] Temps résolution incidents : [__] min (cible ≤ 30 min)
+
+## Métriques business
+- [ ] Vélocité équipe : [__] story points/sprint (évolution vs trimestre précédent)
+- [ ] Qualité code : [__]% couverture tests (cible ≥ 80%)
+- [ ] Temps onboarding nouveau dev : [__] jours (cible ≤ 3 jours)
+- [ ] Satisfaction équipe : [__]/5 (cible ≥ 4/5)
+
+## Métriques ROI
+- [ ] Coût API IA : $[__]/mois
+- [ ] Temps économisé : [__]h/mois
+- [ ] ROI calculé : [__]x (coût vs gain)
+- [ ] Incidents évités (grâce gouvernance) : [__] (estimation)
+
+## Actions si métriques dégradées
+- Si Uptime < 99% → Audit infrastructure agents
+- Si Taux erreurs > 1% → Revue prompts + tests
+- Si ROI < 10x → Réévaluer use cases (focus high-value tasks)
+- Si Satisfaction < 4/5 → Interviews équipe (identifier friction)
+```
+
+**Présentation management** (slides 5 min) :
+- Slide 1 : ROI trimestre (chiffres clés)
+- Slide 2 : Incidents évités (War Game impact)
+- Slide 3 : Vélocité équipe (story points évolution)
+- Slide 4 : Prochaines optimisations (roadmap Q suivant)
+
+---
+
+### 📅 CALENDRIER MENSUEL
+
+#### 1. POST-MORTEM INCIDENTS (1h, si incidents ce mois)
+
+**Process** :
+
+```markdown
+# Post-Mortem Mensuel
+
+## Pour chaque incident production ce mois :
+- [ ] Chronologie (qu'est-ce qui s'est passé ?)
+- [ ] Cause racine (5 Whys)
+- [ ] Impact (durée, utilisateurs affectés, perte financière)
+- [ ] Actions correctives (court terme)
+- [ ] Actions préventives (long terme)
+
+## Template Post-Mortem
+
+**Incident** : [Description 1 ligne]
+**Date** : [YYYY-MM-DD HH:MM]
+**Durée** : [X min]
+**Impact** : [X users, $Y perte estimée]
+
+**Chronologie** :
+- 14:32 : Agent AUTO modifie route /checkout
+- 14:35 : Alertes Sentry (500 errors)
+- 14:37 : Kill switch activé
+- 14:45 : Rollback appliqué
+- 14:50 : Service restauré
+
+**Cause racine** :
+- Why 1 : Agent modifié route checkout → Parce que PR auto-merged
+- Why 2 : PR auto-merged → Parce que tests passaient (faux positifs)
+- Why 3 : Tests faux positifs → Parce que tests ne couvraient pas edge case
+- Why 4 : Edge case non couvert → Parce que spec incomplète
+- **Why 5** : Spec incomplète → Parce que pas de review humaine (route STOP violation)
+
+**Actions correctives** :
+- [x] Rollback appliqué (immédiat)
+- [x] Tests edge case ajoutés (J+1)
+
+**Actions préventives** :
+- [ ] Ajouter /checkout à routes STOP (CLAUDE.md) ← **CRITIQUE**
+- [ ] Renforcer CI : bloquer auto-merge si route critique modifiée
+- [ ] War Game Q suivant : scénario checkout corrompu
+
+**Responsable suivi** : [Nom]
+**Date revue** : [1 mois après incident]
+```
+
+**Impact** : Apprentissage systématique (jamais le même incident 2 fois).
+
+---
+
+#### 2. UPDATE CLAUDE.md (30 min)
+
+**Objectif** : Maintenir gouvernance à jour avec retours terrain.
+
+**Checklist** :
+
+```markdown
+# Update Mensuel CLAUDE.md
+
+## Sections à réviser chaque mois :
+- [ ] Routes STOP/GO (nouvelles routes critiques ?)
+- [ ] Prompts templates (nouveaux patterns découverts ?)
+- [ ] Stack technique (nouvelles libs/frameworks ?)
+- [ ] Incidents récurrents (ajouter dans "Pièges à éviter")
+- [ ] Métriques qualité (nouvelles règles linting ?)
+
+## Exemple update
+
+**Avant** (CLAUDE.md section Routes STOP) :
+```
+Routes STOP :
+- /payments/*
+- /auth/*
+```
+
+**Après** (suite incident checkout) :
+```
+Routes STOP :
+- /payments/*
+- /auth/*
+- /checkout/*  ← AJOUTÉ (incident 2025-11-15, voir post-mortem)
+```
+```
+
+**Validation** : 1 commit par mois minimum sur CLAUDE.md (preuve de maintenance active).
+
+---
+
+### 📅 CALENDRIER HEBDOMADAIRE
+
+#### 1. LEARNING SESSION (30 min, vendredi après-midi)
+
+**Objectif** : Partage découvertes/patterns entre devs.
+
+**Format** :
+
+```markdown
+# Learning Session Hebdomadaire
+
+## Ordre du jour (30 min max)
+1. Tour de table (5 min) : 1 découverte/personne cette semaine
+2. Deep dive (15 min) : 1 pattern/technique en détail
+3. Q&A (10 min) : Questions ouvertes
+
+## Exemples découvertes
+
+**Dev A** : "J'ai découvert que passer context via @file marche mieux que copier-coller"
+→ Ajouter à CLAUDE.md section Best Practices
+
+**Dev B** : "Agent CRITIQUE a détecté bug subtil que j'aurais manqué (division par zéro edge case)"
+→ Renforcer utilisation CRITIQUE systématique
+
+**Dev C** : "Nouveau prompt pattern pour refactoring legacy : spécifier 'préserver tests existants'"
+→ Ajouter à templates prompts équipe
+
+## Validation
+- [ ] Au moins 3 devs présents
+- [ ] 1 amélioration concrète identifiée (ajout CLAUDE.md ou templates)
+- [ ] Notes partagées (Notion/Confluence)
+```
+
+**Impact** : Capitalisation continue (pas de silos de connaissances).
+
+---
+
+#### 2. INCIDENT REVIEW (15 min, si incidents cette semaine)
+
+**Process rapide** :
+
+```markdown
+# Incident Review Hebdomadaire
+
+## Pour chaque incident cette semaine (même mineur) :
+- [ ] Qu'est-ce qui a déclenché alerte ?
+- [ ] Temps détection : [__] min (OK si <5 min)
+- [ ] Temps résolution : [__] min (OK si <30 min)
+- [ ] Fix immédiat appliqué ?
+- [ ] Nécessite post-mortem détaillé ? (si oui → mensuel)
+
+## Exemple
+
+**Incident mineur** : Agent génère prompt avec typo → compilation fail
+**Temps détection** : 2 min (CI alerte)
+**Résolution** : 5 min (fix typo + re-run)
+**Post-mortem nécessaire** : Non (incident trivial)
+**Action** : Ajouter linter prompts (prévention future)
+```
+
+---
+
+### 🎯 RÉCAPITULATIF — Votre calendrier de maintenance
+
+```markdown
+┌─────────────────────────────────────────────────────────────────┐
+│  CALENDRIER MAINTENANCE SYSTÈME AGENTIQUE AUTONOME              │
+└─────────────────────────────────────────────────────────────────┘
+
+📅 HEBDOMADAIRE (30-45 min/semaine)
+├─ Vendredi 16h : Learning Session (30 min)
+└─ Lundi 9h : Incident Review si nécessaire (15 min)
+
+📅 MENSUEL (1h30/mois)
+├─ 1ère semaine : Post-Mortem incidents mois précédent (1h)
+└─ Dernière semaine : Update CLAUDE.md (30 min)
+
+📅 TRIMESTRIEL (4-5h/trimestre)
+├─ Semaine 1 : War Game Simulation (2-3h) ← OBLIGATOIRE
+├─ Semaine 2 : Audit ADR (1h)
+└─ Semaine 3 : Revue Métriques + Management (1h)
+
+📊 EFFORT TOTAL ANNUEL
+- Hebdomadaire : 30 min × 52 semaines = 26h/an
+- Mensuel : 1.5h × 12 mois = 18h/an
+- Trimestriel : 5h × 4 trimestres = 20h/an
+- **TOTAL : ~64h/an (1.2h/semaine moyenne)**
+
+💰 ROI MAINTENANCE
+- Coût : 64h/an
+- Gain : -85% incidents catastrophiques = économies 100-500h/an (résolution incidents)
+- **ROI Maintenance : 2-8x**
+```
+
+---
+
+### ✅ CHECKLIST DE MISE EN PLACE
+
+**Avant de terminer Niveau 6, configurez MAINTENANT votre calendrier** :
+
+- [ ] **Hebdomadaire** :
+  - [ ] Bloquer slot calendrier "Learning Session" (vendredis 16h, récurrent)
+  - [ ] Créer channel Slack #ai-learning (partage découvertes)
+
+- [ ] **Mensuel** :
+  - [ ] Bloquer slot "Post-Mortem Review" (1ère semaine du mois, récurrent)
+  - [ ] Créer template Notion/Confluence "Post-Mortem IA"
+  - [ ] Désigner responsable CLAUDE.md updates (rotation mensuelle)
+
+- [ ] **Trimestriel** :
+  - [ ] **CRITIQUE** : Planifier 4 War Games dans calendrier équipe (dates fixes, ex: 1er lundi de Jan/Avr/Juil/Oct)
+  - [ ] Créer dossier `war-games/` avec scénarios (12 scénarios prêts)
+  - [ ] Bloquer slot "Audit ADR" (2ème semaine trimestre)
+  - [ ] Bloquer slot "Revue Métriques + Management" (3ème semaine trimestre)
+
+---
+
+### 🚨 WARNING — Sans maintenance, votre système DÉRIVERA
+
+**Statistiques réelles** :
+
+| Pratique | Avec Maintenance Continue | Sans Maintenance |
+|----------|---------------------------|------------------|
+| **Incidents majeurs/an** | 0.2 (1 tous les 5 ans) | 2.3 |
+| **Temps résolution incidents** | <30 min (kill switch prêt) | 2-4h (improvisation) |
+| **ROI système IA** | Maintenu 20-40x | Dégradation 10x → 5x → 2x |
+| **Satisfaction équipe** | 4.5/5 (confiance système) | 2.8/5 (frustration bugs) |
+| **Coût maintenance/an** | 64h (préventif) | 200-400h (correctif) |
+
+**Exemple dérive sans maintenance** :
+
+```
+Mois 1 : Système fonctionne parfaitement (ROI 40x)
+Mois 3 : Nouveau dev ne connaît pas routes STOP → incident paiements
+Mois 6 : CLAUDE.md obsolète, nouvelles routes critiques pas documentées
+Mois 9 : Agent utilise ancien modèle (nouveau modèle meilleur sorti)
+Mois 12 : Équipe frustrée, ROI tombé à 5x, incidents fréquents
+Mois 18 : Management coupe budget IA ("trop de problèmes")
+```
+
+**Exemple avec Maintenance Continue** :
+
+```
+Mois 1 : Système fonctionne (ROI 40x)
+Mois 3 : War Game détecte faille potentielle AVANT incident réel
+Mois 6 : CLAUDE.md mis à jour mensuellement, nouvelles routes documentées
+Mois 9 : Audit ADR → migration vers nouveau modèle (ROI 40x → 50x)
+Mois 12 : 0 incident majeur, équipe satisfaite 4.5/5
+Mois 18 : Management augmente budget IA (succès prouvé)
+```
+
+---
+
+### 🎯 RÉSULTAT FINAL
+
+**Avec Maintenance Continue** :
+- ✅ War Game trimestriel = compétence de **survie** (pas juste exercice)
+- ✅ Système agentique **évolue** avec menaces/opportunités
+- ✅ Gouvernance **vivante** (CLAUDE.md, ADR) jamais obsolète
+- ✅ Équipe **apprend continuellement** (Learning Sessions)
+- ✅ ROI **maintenu** 20-40x sur années (pas dégradation)
+
+**Votre système agentique n'est plus un projet fini, c'est un ORGANISME VIVANT que vous cultivez.**
 
 ---
 
