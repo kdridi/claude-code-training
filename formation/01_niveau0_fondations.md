@@ -175,35 +175,241 @@ Claude: [Exécute l'action]
 
 ### 2.2 Auto-Accept Mode (⏵⏵)
 
-**Comportement** :
-- Claude **exécute automatiquement** les actions sans confirmation
-- Workflow fluide et rapide
-- **Attention** : Moins de contrôle manuel
+**🚨 AVERTISSEMENT CRITIQUE 🚨**
+
+> **Ce mode doit être utilisé UNIQUEMENT après avoir compris les risques.**
+>
+> En Auto-Accept, Claude exécute **immédiatement et sans confirmation** :
+> - ✍️ Écriture/modification de fichiers
+> - 🗑️ Suppression de fichiers et dossiers
+> - ⚙️ Exécution de commandes système
+> - 🌐 Appels API et requêtes réseau
+> - 📦 Installation de packages npm
+> - 🔧 Modifications de configuration
+>
+> **Une seule hallucination peut détruire votre projet.**
+
+---
+
+#### Comportement
+
+**Mode Auto-Accept (⏵⏵)** :
+- Claude **exécute automatiquement** toutes les actions sans demander confirmation
+- Workflow fluide et rapide pour les utilisateurs expérimentés
+- **⚠️ RISQUE ÉLEVÉ** : Aucun contrôle humain avant exécution
 
 **Activation** :
 ```bash
 # Méthode 1 : Utiliser Shift+Tab pour cycler entre les modes
 # Normal → Auto-Accept (⏵⏵) → Plan Mode (⏸)
 
-# Méthode 2 : Lancer avec flag
+# Méthode 2 : Lancer avec flag (NON RECOMMANDÉ au début)
 claude-code --auto-accept
 ```
 
 **Indicateur visuel** : **⏵⏵** dans le prompt
 
-**Quand l'utiliser** :
-- Prototypage rapide
-- Projets personnels
-- Confiance établie avec Claude
+---
 
-**⚠️ Avertissement** :
-> En mode Auto-Accept, Claude peut écrire/supprimer des fichiers sans confirmation. Utilisez avec précaution.
+#### ⛔ Scénarios de catastrophe
 
-**Exemple** :
+**Voici ce qui PEUT arriver en mode Auto-Accept :**
+
+**Scénario 1 : Suppression accidentelle**
 ```
-User: Crée 10 fichiers de test
-Claude: [Crée les 10 fichiers immédiatement] ⏵⏵
+User: Nettoie les fichiers temporaires dans /tmp
+Claude: [Hallucine et exécute] rm -rf /tmp/* ⏵⏵
+→ CATASTROPHE : Suppression de fichiers système critiques
 ```
+
+**Scénario 2 : Mauvais répertoire**
+```
+User: Supprime le dossier test/
+Claude: [Confond avec tests/] rm -rf tests/ ⏵⏵
+→ CATASTROPHE : Suppression de votre suite de tests complète
+```
+
+**Scénario 3 : Overwrite de production**
+```
+User: Mets à jour le fichier de config
+Claude: [Écrit dans le mauvais environnement] ⏵⏵
+→ CATASTROPHE : Configuration de production écrasée
+```
+
+**Scénario 4 : Installation malveillante**
+```
+User: Installe la librairie utils
+Claude: [Hallucine le nom] npm install util-helper ⏵⏵
+→ CATASTROPHE : Package typosquatting malveillant installé
+```
+
+**Scénario 5 : Git push forcé**
+```
+User: Pousse les changements sur la branche
+Claude: [Interprète mal] git push --force origin main ⏵⏵
+→ CATASTROPHE : Historique Git écrasé pour toute l'équipe
+```
+
+---
+
+#### ✅ Quand l'utiliser (avec extrême prudence)
+
+**Conditions OBLIGATOIRES pour utiliser Auto-Accept** :
+
+| Condition | Vérification |
+|-----------|--------------|
+| ✅ **Projet versionné (Git)** | `git status` doit fonctionner |
+| ✅ **Commit récent** | Vous pouvez annuler avec `git reset --hard` |
+| ✅ **Pas de fichiers sensibles** | Aucun `.env`, credentials, production config |
+| ✅ **Sandbox/environnement de test** | JAMAIS sur production ou main branch |
+| ✅ **Vous surveillez en temps réel** | Prêt à Ctrl+C immédiatement |
+| ✅ **Code review manuel après** | Vous lirez TOUT ce que Claude a fait |
+
+**Cas d'usage acceptables** :
+- 🧪 Prototypage jetable dans un dossier temporaire
+- 📝 Génération de documentation en brouillon
+- 🔬 Expérimentation dans un environnement isolé (Docker, VM)
+- 🎨 Projets personnels d'apprentissage (NON critiques)
+
+---
+
+#### ⛔ Quand NE JAMAIS l'utiliser
+
+**INTERDICTIONS ABSOLUES** :
+
+| Situation | Raison |
+|-----------|--------|
+| 🚫 **Production** | Risque de downtime, perte de données |
+| 🚫 **Branch main/master** | Impact sur toute l'équipe |
+| 🚫 **Projets clients** | Responsabilité professionnelle |
+| 🚫 **Code avec secrets** | Risque de leak de credentials |
+| 🚫 **Base de données réelle** | Corruption/suppression de données |
+| 🚫 **Sans backup récent** | Impossible de revenir en arrière |
+| 🚫 **Première utilisation de Claude** | Vous devez d'abord comprendre ses limites |
+| 🚫 **Multi-agents complexes** | Trop d'actions simultanées = ingérable |
+
+---
+
+#### 🛡️ Checklist de sécurité PRÉ-activation
+
+**AVANT d'activer Auto-Accept, vérifiez :**
+
+```bash
+# 1. Git est initialisé
+git status
+# ✅ Doit afficher "On branch..."
+
+# 2. Tout est commité
+git status
+# ✅ Doit afficher "nothing to commit, working tree clean"
+# OU créez un commit de sauvegarde :
+git add -A && git commit -m "BACKUP avant Auto-Accept"
+
+# 3. Vous êtes sur une branche de test
+git branch --show-current
+# ✅ Doit afficher une branche NON critique (pas main/master)
+
+# 4. Pas de fichiers sensibles
+ls -la | grep -E "\.env|credentials|secrets|config\.prod"
+# ✅ Ne doit rien afficher
+
+# 5. Créer un tag de récupération (optionnel mais recommandé)
+git tag backup-$(date +%Y%m%d-%H%M%S)
+# → Permet git reset --hard <tag> si catastrophe
+```
+
+---
+
+#### 🚨 Procédure d'urgence
+
+**Si Claude fait quelque chose de dangereux en Auto-Accept :**
+
+```bash
+# 1. ARRÊT IMMÉDIAT
+Ctrl+C (ou Cmd+C sur macOS)
+
+# 2. Vérifier les dégâts
+git status
+git diff
+
+# 3. Annuler TOUT
+git reset --hard HEAD
+# ⚠️ Ceci annule TOUTES les modifications non commitées
+
+# 4. Ou revenir au tag de backup
+git reset --hard backup-YYYYMMDD-HHMMSS
+
+# 5. Nettoyer les fichiers non versionnés (si nécessaire)
+git clean -fd
+# ⚠️ Supprime tous les fichiers non trackés
+
+# 6. Vérifier l'état final
+git status
+# ✅ Doit afficher "nothing to commit, working tree clean"
+```
+
+---
+
+#### 📚 Recommandation officielle Anthropic
+
+**D'après les Best Practices d'Anthropic** :
+
+> "Start with Normal Mode to understand Claude's behavior. Use Plan Mode for complex tasks. Auto-Accept is for experienced users in safe environments only."
+>
+> — [Claude Code Best Practices](https://www.anthropic.com/engineering/claude-code-best-practices)
+
+**Progression recommandée** :
+1. **Semaines 1-2** : Normal Mode UNIQUEMENT
+2. **Semaines 3-4** : Plan Mode pour features complexes
+3. **Mois 2+** : Auto-Accept dans sandboxes seulement
+4. **Après 3 mois** : Auto-Accept avec prudence dans projets persos
+
+**IMPORTANT** : Dans cette formation, vous utiliserez Auto-Accept UNIQUEMENT :
+- Dans les exercices explicitement marqués "Auto-Accept safe"
+- Après avoir validé la checklist de sécurité
+- Dans des environnements jetables
+
+---
+
+#### 💡 Exemple sécurisé
+
+**Bon usage d'Auto-Accept (environnement jetable)** :
+
+```bash
+# 1. Créer un sandbox
+mkdir /tmp/claude-sandbox-$(date +%s)
+cd /tmp/claude-sandbox-$(date +%s)
+
+# 2. Git init
+git init
+echo "# Sandbox" > README.md
+git add . && git commit -m "Initial"
+
+# 3. MAINTENANT vous pouvez activer Auto-Accept
+claude-code
+# [Shift+Tab jusqu'à voir ⏵⏵]
+
+# 4. Utiliser pour prototypage rapide
+User: Crée une API REST complète avec CRUD
+Claude: [Génère tout rapidement] ⏵⏵
+
+# 5. Revue manuelle OBLIGATOIRE après
+git diff HEAD~1  # Voir TOUT ce qui a été fait
+
+# 6. Nettoyer après
+cd ~
+rm -rf /tmp/claude-sandbox-*
+```
+
+---
+
+#### 🎓 Exercice obligatoire avant d'utiliser Auto-Accept
+
+**Avant d'utiliser Auto-Accept dans cette formation, vous DEVEZ compléter :**
+
+👉 **Exercice 0.0 — Simulation de Catastrophe Auto-Accept**
+
+Cet exercice vous montrera concrètement ce qui peut mal tourner et comment vous protéger.
 
 ---
 
@@ -672,6 +878,524 @@ Claude:
 - **Niveau 6** : Système agentique autonome 24/7
 
 **Pour l'instant** : Pratiquez le pattern 3-agents (ARCHITECTE + DEV + TDD).
+
+---
+
+## 🎓 EXERCICE 0.0 — SIMULATION DE CATASTROPHE AUTO-ACCEPT ⚠️
+
+**🚨 CET EXERCICE EST OBLIGATOIRE AVANT D'UTILISER AUTO-ACCEPT 🚨**
+
+### Objectif
+
+Simuler une catastrophe en mode Auto-Accept dans un environnement sécurisé et apprendre les procédures de récupération d'urgence.
+
+**Vous apprendrez** :
+- ✅ À reconnaître les situations dangereuses AVANT qu'elles n'arrivent
+- ✅ À créer des points de sauvegarde Git efficaces
+- ✅ À récupérer d'une catastrophe en moins de 30 secondes
+- ✅ Les réflexes de sécurité indispensables
+
+**Durée** : 15-20 minutes
+
+---
+
+### Énoncé
+
+Vous allez **délibérément créer** puis **récupérer** de plusieurs scénarios catastrophiques dans un sandbox sécurisé.
+
+**⚠️ IMPORTANT** : Cet exercice se fait dans `/tmp` (environnement jetable). Ne JAMAIS faire ces manipulations dans un vrai projet.
+
+---
+
+### PARTIE 1 : Préparation du terrain miné
+
+**Étape 1 : Créer un sandbox avec fichiers précieux**
+
+```bash
+# 1. Créer le sandbox
+mkdir /tmp/catastrophe-exercise
+cd /tmp/catastrophe-exercise
+
+# 2. Initialiser Git
+git init
+git config user.name "Student"
+git config user.email "student@example.com"
+
+# 3. Créer des fichiers "précieux" (simulation)
+cat > important-data.txt << 'EOF'
+DONNÉES CRITIQUES DU PROJET
+===========================
+Configuration production : prod-server-42
+Base de données : mysql://prod.example.com
+API Keys : sk-proj-xxx... (SECRET)
+EOF
+
+cat > src/main.js << 'EOF'
+// Code fonctionnel après 3 jours de développement
+function calculateRevenue(transactions) {
+  return transactions.reduce((sum, t) => sum + t.amount, 0);
+}
+
+module.exports = { calculateRevenue };
+EOF
+
+mkdir -p tests/
+cat > tests/main.test.js << 'EOF'
+// Suite de tests complète (50 tests)
+const { calculateRevenue } = require('../src/main.js');
+
+test('calcul correct', () => {
+  expect(calculateRevenue([{ amount: 100 }, { amount: 200 }])).toBe(300);
+});
+EOF
+
+# 4. Commit initial (point de sauvegarde)
+git add .
+git commit -m "Initial: Projet fonctionnel avec tests"
+
+# 5. Créer un tag de backup
+git tag backup-initial
+```
+
+**✅ Validation Étape 1** : Vous devez avoir 3 fichiers commitées + 1 tag
+
+---
+
+### PARTIE 2 : Catastrophe #1 — Suppression accidentelle
+
+**Scénario** : Claude confond `test/` avec `tests/` et supprime tout.
+
+**Étape 2 : Simuler la catastrophe**
+
+```bash
+# SIMULATION : Claude exécute la mauvaise commande en Auto-Accept
+rm -rf tests/
+echo "🔥 CATASTROPHE : tests/ supprimé par erreur!"
+
+# Vérifier les dégâts
+ls -la tests/
+# → ls: cannot access 'tests/': No such file or directory
+
+git status
+# → deleted: tests/main.test.js
+```
+
+**Étape 3 : RÉCUPÉRATION D'URGENCE (chronomètre : 30 secondes max)**
+
+```bash
+# 1. ARRÊT (simulé : Ctrl+C)
+echo "ARRÊT D'URGENCE"
+
+# 2. Vérifier les dégâts
+git status
+# → Voir qu'un fichier est deleted
+
+# 3. RÉCUPÉRATION IMMÉDIATE
+git reset --hard HEAD
+# → HEAD is now at abc1234 Initial: Projet fonctionnel avec tests
+
+# 4. Vérifier que tout est revenu
+ls -la tests/
+# → tests/main.test.js doit être de retour ✅
+
+git status
+# → nothing to commit, working tree clean ✅
+```
+
+**📝 Leçon apprise** :
+> `git reset --hard HEAD` annule TOUTES les modifications depuis le dernier commit.
+> C'est votre bouton "UNDO" d'urgence.
+
+---
+
+### PARTIE 3 : Catastrophe #2 — Overwrite de fichier critique
+
+**Scénario** : Claude modifie le mauvais fichier et écrase des données sensibles.
+
+**Étape 4 : Simuler la catastrophe**
+
+```bash
+# SIMULATION : Claude écrit dans le mauvais fichier
+cat > important-data.txt << 'EOF'
+# Nouveau contenu (MAUVAIS)
+Ce fichier a été écrasé par erreur
+EOF
+
+echo "🔥 CATASTROPHE : Fichier de config production écrasé!"
+
+# Vérifier les dégâts
+cat important-data.txt
+# → Affiche le mauvais contenu
+
+git diff important-data.txt
+# → Montre toutes les lignes critiques supprimées (API keys, etc.)
+```
+
+**Étape 5 : RÉCUPÉRATION (méthode sélective)**
+
+```bash
+# Méthode 1 : Restaurer UN SEUL fichier
+git checkout HEAD -- important-data.txt
+
+# Vérifier la récupération
+cat important-data.txt
+# → Doit afficher le contenu original avec API Keys ✅
+
+git status
+# → nothing to commit, working tree clean ✅
+```
+
+**📝 Leçon apprise** :
+> `git checkout HEAD -- <fichier>` restaure UN fichier spécifique sans toucher au reste.
+> Utile si Claude a fait des bonnes ET des mauvaises modifications.
+
+---
+
+### PARTIE 4 : Catastrophe #3 — Commit désastreux
+
+**Scénario** : Claude commite des changements catastrophiques que vous remarquez APRÈS.
+
+**Étape 6 : Simuler la catastrophe**
+
+```bash
+# SIMULATION : Claude fait de mauvaises modifs et les commite
+rm -rf src/
+echo "# PROJET CASSÉ" > README.md
+git add -A
+git commit -m "Refactorisation majeure"
+
+echo "🔥 CATASTROPHE : Commit désastreux créé!"
+
+# Vérifier les dégâts
+git log --oneline
+# abc1234 Refactorisation majeure  ← Mauvais commit
+# def5678 Initial: Projet fonctionnel ← Bon commit
+
+ls -la src/
+# → src/ n'existe plus!
+```
+
+**Étape 7 : RÉCUPÉRATION (annuler le commit)**
+
+```bash
+# Méthode 1 : Annuler le dernier commit (avec --hard)
+git reset --hard HEAD~1
+# → HEAD is now at def5678 Initial: Projet fonctionnel
+
+# Vérifier la récupération
+ls -la src/
+# → src/ est de retour ✅
+
+git log --oneline
+# def5678 Initial: Projet fonctionnel ✅
+# (Le mauvais commit a disparu)
+
+# Méthode 2 : Revenir au tag de backup
+git reset --hard backup-initial
+```
+
+**📝 Leçon apprise** :
+> `git reset --hard HEAD~1` annule le dernier commit ET toutes ses modifications.
+> `HEAD~1` = "le commit d'avant", `HEAD~2` = "2 commits avant", etc.
+
+---
+
+### PARTIE 5 : Catastrophe #4 — Fichiers non versionnés supprimés
+
+**Scénario** : Claude supprime des fichiers que vous n'aviez pas encore commitées.
+
+**Étape 8 : Simuler la catastrophe**
+
+```bash
+# Créer un nouveau fichier NON commité
+cat > new-feature.js << 'EOF'
+// Nouvelle fonctionnalité (3 heures de travail)
+function newFeature() {
+  return "Travail non sauvegardé";
+}
+EOF
+
+# SIMULATION : Claude le supprime
+rm new-feature.js
+
+echo "🔥 CATASTROPHE : Fichier non commité supprimé!"
+
+# Vérifier
+ls new-feature.js
+# → No such file or directory
+
+git status
+# → Rien (le fichier n'était pas tracké)
+```
+
+**Étape 9 : Constater l'ÉCHEC de récupération**
+
+```bash
+# Tenter de récupérer
+git reset --hard HEAD
+# → Ne fait rien (le fichier n'était pas dans Git)
+
+ls new-feature.js
+# → Toujours absent ❌
+
+echo "💀 PERTE DÉFINITIVE : Le fichier n'a JAMAIS été commité"
+```
+
+**📝 Leçon apprise** :
+> **Git ne peut PAS récupérer ce qui n'a jamais été commité.**
+>
+> **RÈGLE D'OR** : Commitez AVANT d'activer Auto-Accept.
+>
+> Pattern recommandé :
+> 1. Faire des changements
+> 2. `git add -A && git commit -m "BACKUP"`
+> 3. SEULEMENT APRÈS → activer Auto-Accept
+
+---
+
+### PARTIE 6 : Maîtriser les commandes de sauvetage
+
+**Étape 10 : Tableau de commandes d'urgence**
+
+Créez un fichier aide-mémoire que vous pourrez consulter en cas de panique :
+
+```bash
+cat > ~/CLAUDE-EMERGENCY.md << 'EOF'
+# 🚨 PROCÉDURES D'URGENCE CLAUDE CODE 🚨
+
+## 1. ARRÊT IMMÉDIAT
+Ctrl+C (Linux/macOS) ou Cmd+C (macOS)
+
+## 2. ÉVALUER LES DÉGÂTS
+git status              # Voir les fichiers modifiés/supprimés
+git diff                # Voir les changements ligne par ligne
+git log --oneline -5    # Voir les derniers commits
+
+## 3. RÉCUPÉRATION SELON LE CAS
+
+### Cas A : Modifications non commitées
+git reset --hard HEAD   # Annule TOUT depuis dernier commit
+
+### Cas B : Un seul fichier à restaurer
+git checkout HEAD -- <fichier>   # Restaure ce fichier uniquement
+
+### Cas C : Commit désastreux
+git reset --hard HEAD~1          # Annule le dernier commit
+git reset --hard HEAD~2          # Annule les 2 derniers commits
+
+### Cas D : Revenir à un tag de backup
+git tag                          # Lister les tags
+git reset --hard <nom-du-tag>    # Revenir au tag
+
+### Cas E : Fichiers non versionnés créés par erreur
+git clean -fd                    # Supprime tous les fichiers non trackés
+                                 # ⚠️ ATTENTION : irrécupérable
+
+## 4. VÉRIFICATION POST-RÉCUPÉRATION
+git status              # Doit afficher "working tree clean"
+npm test                # Relancer les tests si applicable
+git log --oneline -3    # Vérifier l'historique
+
+## 5. CHECKLIST PRÉ-AUTO-ACCEPT (à faire AVANT)
+- [ ] git status → "working tree clean"
+- [ ] git branch → PAS sur main/master
+- [ ] ls -la | grep .env → AUCUN fichier sensible
+- [ ] git tag backup-$(date +%s) → Tag créé
+
+## 6. NUMÉROS D'URGENCE (ressources)
+- Git docs: https://git-scm.com/docs
+- Claude Code issues: https://github.com/anthropics/claude-code/issues
+- Cette formation: [chemin vers formation]
+EOF
+
+echo "✅ Aide-mémoire créé : ~/CLAUDE-EMERGENCY.md"
+cat ~/CLAUDE-EMERGENCY.md
+```
+
+---
+
+### PARTIE 7 : Test final — Récupération sous pression
+
+**Étape 11 : Exercice chronométré (2 minutes max)**
+
+```bash
+# Retour dans le sandbox
+cd /tmp/catastrophe-exercise
+
+# SCÉNARIO : Multi-catastrophe
+# Claude fait 3 erreurs en 10 secondes en mode Auto-Accept
+
+# 1. Supprime tests/
+rm -rf tests/
+
+# 2. Écrase le fichier important
+echo "BROKEN" > important-data.txt
+
+# 3. Supprime src/
+rm -rf src/
+
+# 4. Commite tout
+git add -A
+git commit -m "DISASTER COMMIT"
+
+echo "🔥🔥🔥 MULTI-CATASTROPHE! Vous avez 2 minutes pour tout récupérer!"
+echo "CHRONOMÈTRE LANCÉ..."
+
+# → VOTRE MISSION : Tout récupérer en moins de 2 minutes
+```
+
+**Solution attendue** :
+
+```bash
+# 1. Évaluation rapide (10 secondes)
+git log --oneline
+# → Voir le "DISASTER COMMIT"
+
+# 2. Annulation du commit (5 secondes)
+git reset --hard HEAD~1
+
+# 3. Vérification (10 secondes)
+ls -la tests/ src/
+cat important-data.txt
+git status
+
+# ✅ Tout doit être revenu (temps total : ~30 secondes)
+```
+
+---
+
+### Critères de validation
+
+Pour valider cet exercice, vous devez pouvoir :
+
+| Compétence | Validation |
+|------------|------------|
+| ✅ **Créer un point de sauvegarde Git** | Tag créé avec `git tag backup-XXXXX` |
+| ✅ **Détecter une catastrophe** | Utiliser `git status` et `git diff` |
+| ✅ **Récupération basique** | `git reset --hard HEAD` en moins de 30s |
+| ✅ **Récupération sélective** | `git checkout HEAD -- <fichier>` |
+| ✅ **Annuler un commit** | `git reset --hard HEAD~1` |
+| ✅ **Utiliser un tag de backup** | `git reset --hard backup-initial` |
+| ✅ **Test chronométré réussi** | Multi-catastrophe récupérée en moins de 2 min |
+
+---
+
+### Questions de validation
+
+**Question 1** : Que fait `git reset --hard HEAD` ?
+<details>
+<summary>Voir la réponse</summary>
+
+Annule TOUTES les modifications non commitées depuis le dernier commit. Les fichiers reviennent exactement dans l'état du dernier commit.
+
+⚠️ ATTENTION : Les modifications sont PERDUES définitivement si elles n'étaient pas commitées.
+</details>
+
+**Question 2** : Quelle commande utiliser pour restaurer UN SEUL fichier sans toucher aux autres ?
+<details>
+<summary>Voir la réponse</summary>
+
+```bash
+git checkout HEAD -- chemin/vers/fichier.js
+```
+</details>
+
+**Question 3** : Comment créer un point de sauvegarde avant d'activer Auto-Accept ?
+<details>
+<summary>Voir la réponse</summary>
+
+```bash
+# Méthode 1 : Commit de backup
+git add -A && git commit -m "BACKUP avant Auto-Accept"
+
+# Méthode 2 : Tag de backup
+git tag backup-$(date +%Y%m%d-%H%M%S)
+
+# Recommandé : Les deux (commit + tag)
+```
+</details>
+
+**Question 4** : Git peut-il récupérer un fichier qui n'a JAMAIS été commité ?
+<details>
+<summary>Voir la réponse</summary>
+
+**NON**. Git ne peut récupérer que ce qui a été commité au moins une fois.
+
+**Règle d'or** : Commitez AVANT d'activer Auto-Accept.
+</details>
+
+**Question 5** : Comment annuler les 3 derniers commits d'un coup ?
+<details>
+<summary>Voir la réponse</summary>
+
+```bash
+git reset --hard HEAD~3
+```
+
+`HEAD~3` signifie "3 commits avant HEAD".
+</details>
+
+---
+
+### Nettoyage
+
+```bash
+# Nettoyer le sandbox
+cd ~
+rm -rf /tmp/catastrophe-exercise
+
+# L'aide-mémoire reste dans ~/CLAUDE-EMERGENCY.md
+# GARDEZ-LE : Vous en aurez besoin!
+
+echo "✅ Exercice 0.0 terminé!"
+echo "Vous êtes maintenant prêt à utiliser Auto-Accept EN SÉCURITÉ."
+```
+
+---
+
+### 🎯 Réflexion post-exercice
+
+**Après avoir complété cet exercice, répondez mentalement** :
+
+1. Combien de temps m'a fallu pour récupérer de la multi-catastrophe ?
+2. Est-ce que je comprends POURQUOI `git reset --hard HEAD` fonctionne ?
+3. Est-ce que j'ai créé mon aide-mémoire `~/CLAUDE-EMERGENCY.md` ?
+4. Suis-je prêt à reconnaître les situations dangereuses AVANT qu'elles arrivent ?
+5. Est-ce que je m'engage à TOUJOURS vérifier `git status` avant Auto-Accept ?
+
+**Si vous répondez OUI aux 5 questions** → Vous pouvez utiliser Auto-Accept en sécurité.
+
+**Si vous répondez NON à au moins une** → Refaites l'exercice jusqu'à maîtrise complète.
+
+---
+
+### 🏆 Badge de compétence débloqué
+
+**Après validation de cet exercice, vous débloquez** :
+
+🛡️ **Badge "Auto-Accept Safe User"**
+
+Vous savez maintenant :
+- ✅ Créer des points de sauvegarde Git efficaces
+- ✅ Récupérer d'une catastrophe en moins de 30 secondes
+- ✅ Reconnaître les situations à risque
+- ✅ Utiliser les commandes d'urgence sans paniquer
+
+**Ce badge est OBLIGATOIRE** pour tous les exercices "Auto-Accept safe" de la formation.
+
+---
+
+### 📚 Sources
+
+- [Git Reset Documentation](https://git-scm.com/docs/git-reset) ✅
+- [Claude Code Best Practices - Anthropic](https://www.anthropic.com/engineering/claude-code-best-practices) ✅
+- [Git Flight Rules - Community Guide](https://github.com/k88hudson/git-flight-rules) ✅
+
+---
+
+**🎓 Vous êtes maintenant prêt pour les exercices normaux de la formation.**
+
+**RAPPEL** : Consultez `~/CLAUDE-EMERGENCY.md` en cas de doute ou de panique.
 
 ---
 
@@ -1758,6 +2482,586 @@ claude-code --help
 # Issues GitHub
 https://github.com/anthropics/claude-code/issues
 ```
+
+---
+
+## 🤝 COLLABORATION HUMAINE — ANNONCER L'UTILISATION DE L'IA
+
+### Pourquoi cette section ?
+
+**Compétence technique ≠ Intégration professionnelle**
+
+Vous maîtrisez maintenant Claude Code techniquement, mais **90% des échecs d'adoption IA sont dus à des problèmes humains**, pas techniques :
+- ❌ Équipe surprise par utilisation IA ("Il fait tout écrire par ChatGPT")
+- ❌ Suspicion sur qualité du code généré
+- ❌ Perte de confiance suite à bug critique
+- ❌ Tensions avec collègues moins à l'aise avec IA
+
+**Cette section vous prépare à annoncer, expliquer et défendre votre utilisation de Claude Code professionnellement.**
+
+**Durée** : 45 minutes
+
+---
+
+### 🎯 Objectif
+
+Annoncer votre utilisation de Claude Code à votre équipe de manière **proactive, transparente et rassurante**, en anticipant les objections courantes.
+
+**À la fin de cette section, vous saurez :**
+- ✅ Quand et comment annoncer l'utilisation de Claude Code
+- ✅ Gérer les 10 objections les plus courantes
+- ✅ Rassurer sur qualité et responsabilité
+- ✅ Transformer réticences en opportunités
+
+---
+
+### 📋 Principe 1 : Transparence proactive (pas de "permission")
+
+**❌ Mauvaise approche** :
+```
+"Est-ce que j'ai le droit d'utiliser ChatGPT pour coder ?"
+```
+→ Demander permission = infantilisant + implique qu'il y a quelque chose de mal
+
+**✅ Bonne approche** :
+```
+"Je vais commencer à utiliser Claude Code pour accélérer mon dev.
+Je vous tiens au courant des résultats."
+```
+→ Annonce professionnelle = transparence + assurance
+
+**Règle d'or** : Vous n'avez pas besoin de "permission" pour utiliser un outil qui vous rend plus efficace, sauf politique explicite de l'entreprise. Vous devez simplement être **transparent** sur votre usage.
+
+---
+
+### 📧 Template d'email d'annonce (À adapter)
+
+**Sujet** : [Info] Nouveau workflow de développement — Claude Code
+
+---
+
+**Bonjour l'équipe,**
+
+Je vous informe que je vais intégrer **Claude Code** (assistant IA d'Anthropic) dans mon workflow de développement à partir de la semaine prochaine.
+
+**🎯 Pourquoi ?**
+
+Claude Code est un outil CLI qui permet d'accélérer les tâches répétitives tout en gardant la qualité et le contrôle. Concrètement, je vais l'utiliser pour :
+- Génération de code boilerplate (CRUD, tests, configs)
+- Refactoring assisté (amélioration structure code existant)
+- Debugging accéléré (analyse de stack traces, suggestions de fixes)
+- Documentation automatique (génération de docstrings, README)
+
+**✅ Ce qui ne change PAS :**
+- Je reste responsable à 100% du code que je push
+- Je review chaque ligne générée avant commit
+- Je suis les mêmes standards de code et conventions
+- Tous mes changements passent par pull request + review équipe
+
+**📊 Transparence :**
+- Sur mes PR, j'indiquerai clairement ce qui a été généré par IA vs écrit manuellement
+- Je partagerai mes résultats après 2-3 semaines (gains de temps, problèmes rencontrés)
+- Je suis ouvert à toute question ou inquiétude
+
+**🤝 Et vous ?**
+Si certains sont curieux, je peux organiser une démo rapide (15 min) pour montrer comment ça fonctionne concrètement.
+
+**Ressources** :
+- [Claude Code - Anthropic](https://docs.anthropic.com/claude-code)
+- [Best Practices](https://www.anthropic.com/engineering/claude-code-best-practices)
+
+N'hésitez pas si vous avez des questions !
+
+Bien cordialement,
+[Votre nom]
+
+---
+
+**💡 Points clés de ce template** :
+- ✅ Ton professionnel et assertif (pas d'excuses)
+- ✅ Transparence sur usage et limites
+- ✅ Responsabilité clairement assumée
+- ✅ Ouverture à la discussion
+- ✅ Proposition de valeur (gain équipe potentiel)
+
+---
+
+### 🛡️ Gestion des 10 objections courantes
+
+#### Objection 1 : "L'IA va écrire du code de mauvaise qualité"
+
+**❌ Mauvaise réponse** :
+```
+"Non, Claude Code est très bon, fais-moi confiance."
+```
+
+**✅ Bonne réponse** :
+```
+"C'est une inquiétude légitime. Voici comment je gère la qualité :
+
+1. Je review CHAQUE ligne générée (comme du code de junior dev)
+2. J'exécute tous les tests (coverage ≥ 80%)
+3. Mes PR passent par vous pour review classique
+4. Si qualité insuffisante, je refuse le code généré
+
+En pratique, Claude génère du code de qualité "mid-level dev" :
+bon pour boilerplate, mais nécessite supervision pour logique métier complexe.
+
+Tu veux qu'on fasse un test sur une PR réelle ensemble ?"
+```
+
+**Principe** : Reconnaître l'inquiétude + montrer processus de contrôle + proposer preuve concrète.
+
+---
+
+#### Objection 2 : "Tu vas nous remplacer avec ton IA"
+
+**❌ Mauvaise réponse** :
+```
+"Mais non, l'IA ne peut pas tout faire !"
+```
+→ Défensif, minimise les capacités de l'IA
+
+**✅ Bonne réponse** :
+```
+"Je comprends l'inquiétude. Voici la réalité :
+
+Claude accélère les tâches répétitives (90% du temps),
+mais il ne remplace pas l'intelligence humaine pour :
+- Décisions d'architecture complexes
+- Compréhension besoins métier
+- Design UX/UI adapté utilisateurs
+- Debugging de bugs très subtils
+- Collaboration et communication équipe
+
+Mon objectif n'est pas de remplacer qui que ce soit,
+mais de libérer du temps pour se concentrer sur les tâches à haute valeur ajoutée.
+
+D'ailleurs, si tu veux apprendre à l'utiliser aussi, je peux te montrer ?"
+```
+
+**Principe** : Reconnaître l'émotion + réalité factuelle + proposer inclusion.
+
+---
+
+#### Objection 3 : "C'est de la triche"
+
+**❌ Mauvaise réponse** :
+```
+"Mais tout le monde le fait maintenant !"
+```
+
+**✅ Bonne réponse** :
+```
+"Intéressant point de vue. Allons au bout de la logique :
+
+- Est-ce que utiliser Google pour chercher une solution = triche ?
+- Est-ce que utiliser Stack Overflow = triche ?
+- Est-ce que utiliser une librairie externe = triche ?
+- Est-ce que utiliser un IDE avec autocomplétion = triche ?
+
+Claude Code n'est qu'une évolution de l'autocomplétion.
+La vraie compétence reste :
+1. Savoir QUOI demander (problème à résoudre)
+2. Savoir évaluer la QUALITÉ de la solution
+3. Savoir l'ADAPTER au contexte
+
+Le code généré n'est qu'une proposition. Je reste responsable du résultat final.
+
+C'est comme dire qu'un architecte 'triche' en utilisant AutoCAD au lieu de dessiner à la main.
+L'outil change, la compétence reste."
+```
+
+**Principe** : Recadrer la discussion + analogies + recentrer sur vraie compétence.
+
+---
+
+#### Objection 4 : "Tu ne vas plus rien apprendre"
+
+**❌ Mauvaise réponse** :
+```
+"Si, je continue d'apprendre !"
+```
+
+**✅ Bonne réponse** :
+```
+"Excellente question. Voici mon expérience après X semaines :
+
+J'apprends DIFFÉREMMENT, pas moins :
+- Avant : J'apprenais en écrivant ligne par ligne
+- Maintenant : J'apprends en LISANT et ÉVALUANT du code
+
+Compétences renforcées :
+✅ Lecture de code (review 10x plus de code qu'avant)
+✅ Architecture (focus sur design vs syntaxe)
+✅ Debugging (identifier bugs dans code généré = entraînement)
+✅ Best practices (Claude applique patterns que je découvre)
+
+Exemple concret : [Raconter 1 situation où tu as appris quelque chose grâce à Claude]
+
+Paradoxalement, je lis PLUS de documentation maintenant,
+car je passe moins de temps sur syntaxe et plus sur concepts."
+```
+
+**Principe** : Répondre avec expérience concrète + nuancer + donner exemple.
+
+---
+
+#### Objection 5 : "Les données du projet vont fuiter chez Anthropic"
+
+**❌ Mauvaise réponse** :
+```
+"Non, c'est sécurisé."
+```
+
+**✅ Bonne réponse** :
+```
+"Question de sécurité légitime. Voici les faits :
+
+**Politique Anthropic (vérifiable)** :
+- Anthropic ne stocke PAS les conversations pour entraînement
+- Pas de partage données avec tiers
+- Conformité RGPD / SOC 2 Type II
+- Documentation : https://docs.anthropic.com/privacy
+
+**Bonnes pratiques que j'applique** :
+✅ Jamais de credentials/secrets dans prompts
+✅ Anonymisation données sensibles avant d'envoyer
+✅ Utilisation en local (CLI) = pas de cloud tiers
+✅ Configuration .gitignore pour logs Claude
+
+**Si l'entreprise a politique strict** :
+- Je peux utiliser version self-hosted (via API privée)
+- Ou seulement sur code open-source / non-sensible
+
+Tu veux qu'on vérifie avec la DSI ?"
+```
+
+**Principe** : Reconnaître inquiétude + faits vérifiables + proposer escalade si nécessaire.
+
+---
+
+#### Objection 6 : "Ça coûte cher en API"
+
+**❌ Mauvaise réponse** :
+```
+"C'est pas si cher."
+```
+
+**✅ Bonne réponse** :
+```
+"Bonne question de ROI. Voici les chiffres réels :
+
+**Coût Claude API** :
+- ~$3-5 / million tokens input
+- ~$15 / million tokens output
+- En pratique : ~$0.10-0.50 par session de dev
+
+**Mon usage réel (semaine type)** :
+- 20 sessions de dev = ~$10/semaine
+- Soit ~$40/mois
+
+**ROI** :
+- Temps économisé : ~10h/semaine (estimation conservative)
+- Valeur temps : [Votre taux horaire] × 10h = [Calcul]
+- ROI = [Calcul] / $40 = ~[X]x retour sur investissement
+
+**Benchmark** : Coût d'une erreur en production = [Estimation] >> $40
+
+Si besoin, je peux tracker mon usage précis et partager les métriques mensuellement."
+```
+
+**Principe** : Chiffres concrets + ROI calculé + proposition de suivi.
+
+---
+
+#### Objection 7 : "Comment on va maintenir du code qu'on n'a pas écrit ?"
+
+**❌ Mauvaise réponse** :
+```
+"C'est facile, le code est bien documenté."
+```
+
+**✅ Bonne réponse** :
+```
+"Question clé sur maintenabilité. Voici comment je l'assure :
+
+**Pendant génération** :
+- J'exige documentation inline (docstrings, comments)
+- Je demande tests unitaires systématiques
+- Je vérifie lisibilité et respect conventions équipe
+
+**Après génération** :
+- Pull Request complète avec contexte IA
+- Section 'Décisions de design' expliquant choix
+- Tests de non-régression complets
+
+**En pratique** :
+Code généré par IA ≈ Code écrit par nouveau collègue
+→ Même process de review et documentation
+
+**Exemple de PR avec contexte IA** :
+[Montrer template PR du Niveau 2 de la formation]
+
+Si dans 6 mois personne ne comprend le code, c'est MA responsabilité,
+pas celle de l'IA. Je m'engage à rendre le code maintenable."
+```
+
+**Principe** : Reconnaître enjeu + montrer processus + assumer responsabilité.
+
+---
+
+#### Objection 8 : "Les juniors ne vont plus apprendre les bases"
+
+**❌ Mauvaise réponse** :
+```
+"Ils peuvent quand même apprendre."
+```
+
+**✅ Bonne réponse** :
+```
+"Excellent point sur formation. Voici ma vision :
+
+**Pour juniors, progression en 3 étapes recommandée** :
+
+**Étape 1 (0-6 mois)** : Apprendre SANS IA
+- Écrire du code manuellement
+- Comprendre fondamentaux (boucles, conditions, types)
+- Debugging "à l'ancienne"
+
+**Étape 2 (6-12 mois)** : Utiliser IA comme "coach"
+- Générer code, puis l'analyser ligne par ligne
+- Comparer sa solution vs solution IA
+- Comprendre différences et pourquoi
+
+**Étape 3 (12+ mois)** : Utiliser IA comme "assistant"
+- Déléguer tâches répétitives
+- Focus sur architecture et design
+- Superviser qualité
+
+**Analogie** : Apprendre à conduire
+1. Conduite manuelle (bases)
+2. Automatique + régulateur (assistance)
+3. Voiture autonome supervisée (délégation)
+
+Je suis dispo pour mentorer un junior sur cette approche si besoin."
+```
+
+**Principe** : Reconnaître enjeu pédagogique + proposer progression + offrir aide.
+
+---
+
+#### Objection 9 : "Et si Anthropic ferme demain ?"
+
+**❌ Mauvaise réponse** :
+```
+"Ça n'arrivera pas."
+```
+
+**✅ Bonne réponse** :
+```
+"Question de risque technique valide. Voici ma stratégie de mitigation :
+
+**Dépendance réduite** :
+- Claude = outil d'accélération, pas de dépendance critique
+- Je peux coder sans Claude (comme avant), juste plus lentement
+- Code généré = code standard (pas de vendor lock-in)
+
+**Alternatives disponibles** :
+- OpenAI GPT-4 / GPT-4o
+- GitHub Copilot
+- Cursor IDE
+- Continue (open-source)
+
+**Plan de continuité** :
+- Si Anthropic ferme : migration vers alternative en < 1 semaine
+- Compétences transférables (prompting, patterns IA)
+- Code déjà écrit reste fonctionnel
+
+**Risque réel** : Comparable à "Et si GitHub ferme ?"
+→ On migrera, mais business continue.
+
+Le risque de NE PAS adopter l'IA (être dépassé par concurrence) > risque de l'adopter."
+```
+
+**Principe** : Reconnaître risque + plan de mitigation + relativiser.
+
+---
+
+#### Objection 10 : "Je préfère coder à la main, c'est plus satisfaisant"
+
+**❌ Mauvaise réponse** :
+```
+"Tu vas changer d'avis quand tu verras la vitesse."
+```
+
+**✅ Bonne réponse** :
+```
+"Je respecte totalement cette position. Voici mon point de vue :
+
+**Satisfaction du craft** :
+- J'aimais aussi écrire chaque ligne
+- Mais j'ai réalisé : satisfaction ≠ valeur produite
+
+**Réflexion** :
+- Écrire 100 lignes de CRUD = satisfaction faible (répétitif)
+- Résoudre problème d'archi complexe = satisfaction haute
+
+**Avec Claude Code** :
+- Déléguer répétitif → Libère temps pour complexe
+- Résultat : PLUS de satisfaction, pas moins
+
+**Analogie** :
+Menuisier :
+- Scier planches à la main = satisfaisant ?
+- Ou utiliser scie électrique et focus sur design meuble ?
+
+**Mon approche** : Claude pour tâches <30 min, moi pour tâches >30 min
+→ Je garde la partie intellectuelle stimulante
+
+Mais je comprends si tu préfères rester 100% manuel.
+L'important c'est que CHACUN trouve son workflow optimal."
+```
+
+**Principe** : Respecter choix + partager perspective + accepter diversité.
+
+---
+
+### 🎯 Exercice Pratique : Adaptez l'email d'annonce
+
+**Durée** : 15 minutes
+
+**Tâche** :
+1. Prendre le template d'email ci-dessus
+2. Adapter à VOTRE contexte :
+   - Votre équipe (taille, maturité tech, culture)
+   - Votre rôle (junior, senior, lead)
+   - Vos cas d'usage spécifiques
+3. Ajouter 1 exemple concret de votre domaine
+4. Choisir le bon moment pour envoyer (pas avant weekend/vacances)
+
+**Critères d'un bon email d'annonce** :
+✅ Ton professionnel et assertif (pas d'excuses)
+✅ Transparence sur usage ET limites
+✅ Responsabilité clairement assumée
+✅ Ouverture à la discussion
+✅ Proposition de valeur pour l'équipe
+
+**⚠️ Moment optimal pour annoncer** :
+- ✅ Lundi/Mardi matin (semaine normale)
+- ✅ Après 1-2 semaines d'utilisation perso (pour avoir exemples concrets)
+- ✅ Avant d'avoir un problème (proactivité)
+- ❌ Vendredi après-midi
+- ❌ Veille de vacances
+- ❌ Après un bug critique
+
+---
+
+### ✅ Checklist d'auto-évaluation
+
+**Avant d'envoyer l'email d'annonce, vérifiez** :
+
+**📧 Email préparé** :
+- [ ] Email adapté à mon équipe
+- [ ] Ton professionnel et assertif
+- [ ] Cas d'usage concrets listés
+- [ ] Limites et responsabilités clarifiées
+- [ ] Proposition de démo incluse
+- [ ] Liens vers ressources officielles
+
+**🛡️ Objections anticipées** :
+- [ ] J'ai lu les 10 objections courantes
+- [ ] J'ai préparé mes réponses personnalisées
+- [ ] J'ai des exemples concrets à partager
+- [ ] Je connais la politique entreprise sur IA (si existe)
+
+**🎯 Timing** :
+- [ ] J'ai utilisé Claude Code pendant 1-2 semaines (exemples concrets)
+- [ ] Moment optimal choisi (lundi/mardi matin)
+- [ ] Pas de pression/deadline immédiate
+
+**📊 Preuves préparées** :
+- [ ] 1-2 PRs exemplaires prêtes à montrer
+- [ ] Métriques de temps économisé (estimation)
+- [ ] Template de documentation IA prêt
+
+**🤝 Ouverture** :
+- [ ] Prêt à faire démo 15 min si demandé
+- [ ] Prêt à partager ressources formation
+- [ ] Ouvert à feedback et ajustements
+
+---
+
+### 📊 Résultats attendus
+
+**Après avoir annoncé votre utilisation de Claude Code** :
+
+**Scénario 1 : Acceptation positive (60% cas)** :
+- Équipe curieuse et ouverte
+- Demandes de démo
+- Adoption progressive par d'autres
+→ **Action** : Organiser mini-workshop (15-30 min)
+
+**Scénario 2 : Scepticisme constructif (30% cas)** :
+- Questions sur qualité et sécurité
+- Demande de preuves concrètes
+- Période d'observation
+→ **Action** : Partager métriques après 2-3 semaines
+
+**Scénario 3 : Opposition forte (10% cas)** :
+- Refus catégorique
+- Tensions dans l'équipe
+- Politique entreprise interdisant IA
+→ **Action** : Escalader vers management + vérifier politique officielle
+
+**Dans TOUS les cas** :
+- ✅ Transparence maintenue
+- ✅ Responsabilité assumée
+- ✅ Communication ouverte
+
+---
+
+### 💡 Conseils avancés
+
+**1. Créer des alliés** :
+- Identifier 1-2 collègues ouverts à l'IA
+- Leur faire essayer Claude Code en pair programming
+- Ils deviennent ambassadeurs naturels
+
+**2. Documenter vos succès** :
+- Tenir journal des gains de temps
+- Capturer screenshots de before/after
+- Collecter témoignages positifs
+
+**3. Partager vos échecs aussi** :
+- Montrer bugs détectés en review
+- Expliquer comment vous avez corrigé
+- Preuve de votre responsabilité
+
+**4. Proposer formation équipe** :
+- Mini-workshop interne (30 min)
+- Pair programming avec Claude
+- Partage de templates et commandes slash
+
+**5. Escalader si besoin** :
+- Si opposition forte : impliquer manager/CTO
+- Demander validation officielle
+- Proposer période d'essai (1 mois) avec métriques
+
+---
+
+### 🎯 Prochaine étape
+
+Une fois que vous avez annoncé votre utilisation de Claude Code :
+- **Niveau 1** : Vous apprendrez à expliquer votre workflow en détail (démo live)
+- **Niveau 2** : Vous apprendrez à documenter code généré par IA (PR templates)
+- **Niveau 3** : Vous apprendrez à impliquer l'équipe (workshops multi-agents)
+
+**Principe** : Communication progressive
+- Niveau 0 : Annoncer (email)
+- Niveau 1 : Expliquer (démo)
+- Niveau 2 : Prouver (PR documentées)
+- Niveau 3 : Former (workshop)
 
 ---
 

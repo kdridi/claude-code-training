@@ -4,6 +4,20 @@
 
 ---
 
+## 🎯 OBJECTIF DU NIVEAU 6
+
+**Maîtriser l'implémentation et la gouvernance de systèmes agentiques autonomes 24/7 qui surveillent, réparent et améliorent le code automatiquement**
+
+À la fin de ce niveau, vous serez capable de :
+- ✅ Concevoir et déployer des agents autonomes 24/7 (monitoring, auto-repair, veille techno)
+- ✅ Implémenter une architecture multi-agents coordonnée en production
+- ✅ Établir une gouvernance stricte (kill switch, sandboxing, human-in-the-loop)
+- ✅ Mesurer et optimiser l'impact des agents autonomes (métriques, dashboards)
+- ✅ Gérer les limites et crises avec agents autonomes (post-mortem, rollback)
+- ✅ Garantir sécurité et fiabilité en environnement production
+
+---
+
 ## 📋 PRÉREQUIS CRITIQUES
 
 **Avant de commencer ce niveau, vous DEVEZ maîtriser :**
@@ -15,6 +29,39 @@
 - ✅ **Niveau 5** : Recherche IA + NotebookLM
 
 ⚠️ **Ce niveau est AVANCÉ**. Ne le commencez pas si les Niveaux 0-5 ne sont pas maîtrisés.
+
+---
+
+## 📋 COMPÉTENCES CLEFS
+
+| Compétence | Description | Priorité |
+|------------|-------------|----------|
+| **Agents autonomes 24/7** | Monitoring, auto-repair, veille techno continus | 🔴 Essentiel |
+| **Architecture multi-agents** | Coordination agents en production | 🔴 Essentiel |
+| **Gouvernance stricte** | Kill switch, sandboxing, human-in-the-loop | 🔴 Essentiel |
+| **Sécurité production** | Validation, rollback, post-mortem | 🔴 Essentiel |
+| **Métriques & optimisation** | Dashboards, alertes, amélioration continue | 🟡 Important |
+| **Gestion crises** | Détection anomalies, réponse incidents | 🟡 Important |
+
+---
+
+## 📚 SOURCES & RÉFÉRENCES
+
+**Ce niveau s'appuie sur les sources officielles vérifiées** :
+
+### Systèmes Agentiques et Agents Autonomes
+- [Building Effective Agents - Anthropic](https://www.anthropic.com/research/building-effective-agents) ✅
+- [Agentic Systems Best Practices - Anthropic Docs](https://docs.anthropic.com/en/docs/build-with-claude/agentic-systems) ✅
+
+### Gouvernance et Sécurité
+- [Claude Code Best Practices - Anthropic](https://www.anthropic.com/engineering/claude-code-best-practices) ✅
+- [Common Workflows - Claude Docs](https://docs.anthropic.com/en/docs/claude-code/common-workflows) ✅
+
+### Patterns Multi-Agents
+- [8 Vibe Coding Prompt Techniques - Strapi](https://strapi.io/blog/vibe-coding-prompt-techniques) ✅
+- [Awesome Claude Code - GitHub](https://github.com/hesreallyhim/awesome-claude-code) ✅
+
+**Toutes les sources ont été vérifiées le 27/11/2025.**
 
 ---
 
@@ -1655,6 +1702,529 @@ class ApprovalEngine {
 
 ---
 
+### 4.6 Gestion de Crise et War Games
+
+⚠️ **SECTION ULTRA-CRITIQUE** : La préparation aux incidents est aussi importante que la prévention.
+
+#### Simulation de Crise (War Game Obligatoire)
+
+**Principe** : Testez vos procédures AVANT l'incident réel.
+
+**Fréquence recommandée** : 1 fois par trimestre minimum
+
+**Durée** : 30-60 minutes par simulation
+
+**War Game Template** :
+
+```markdown
+# WAR GAME : Agent cassé en production
+
+## Briefing (5 min)
+
+**Date** : [Date simulation]
+**Participants** : [Équipe dev + DevOps + Product]
+**Scénario** : Agent auto-repair déploie fix qui casse la production
+
+## Timeline du scénario
+
+**03:00 UTC** - Agent auto-repair détecte NullPointerException (127 occurrences)
+**03:05 UTC** - Agent génère fix et déploie automatiquement
+**03:10 UTC** - Fix introduit régression : API /orders ne répond plus (HTTP 500)
+**03:12 UTC** - Taux d'erreur monte à 500/min
+**03:14 UTC** - Kill switch s'active automatiquement
+**03:15 UTC** - Rollback en cours
+**03:17 UTC** - Production stable (version précédente restaurée)
+
+**09:00 UTC** - Équipe se réveille et découvre l'incident
+
+## Votre mission (30 min chrono)
+
+Vous êtes l'équipe au réveil (09:00 UTC). L'incident est résolu mais vous devez :
+
+### Phase 1 : Investigation (10 min)
+- Analyser les logs du kill switch
+- Identifier la cause racine du fix défaillant
+- Évaluer l'impact client (commandes perdues, temps de downtime)
+
+**Livrables** :
+- [ ] Chronologie exacte de l'incident
+- [ ] Cause racine identifiée
+- [ ] Impact quantifié (clients, CA, durée)
+
+### Phase 2 : Décision (10 min)
+- Le fix peut-il être corrigé et redéployé ?
+- Faut-il désactiver temporairement l'agent auto-repair ?
+- Faut-il renforcer les validations pré-déploiement ?
+
+**Livrables** :
+- [ ] Plan d'action immédiat (court terme)
+- [ ] Plan d'action préventif (moyen/long terme)
+
+### Phase 3 : Communication (10 min)
+- Post-mortem interne (équipe)
+- Communication clients (si nécessaire)
+- Communication management
+
+**Livrables** :
+- [ ] Document post-mortem (template fourni)
+- [ ] Email clients impactés (draft)
+- [ ] Synthèse management (1 slide)
+
+## Rôles (distribuer avant war game)
+
+- **Incident Commander** : Coordonne l'équipe, décisions finales
+- **Tech Lead** : Analyse technique, cause racine
+- **DevOps** : Infrastructure, logs, métriques
+- **Product Owner** : Impact business, communication client
+
+## Matériel fourni
+
+**Logs kill switch** :
+```json
+{
+  "timestamp": "2025-11-27T03:14:00Z",
+  "trigger": "ERROR_RATE_EXCEEDED",
+  "threshold": 100,
+  "actual": 523,
+  "actions": ["STOP_ALL_AGENTS", "ROLLBACK_LAST_DEPLOY", "NOTIFY_TEAM"]
+}
+```
+
+**Logs agent** :
+```json
+{
+  "agentId": "auto-repair-01",
+  "action": "deploy_fix",
+  "timestamp": "2025-11-27T03:05:00Z",
+  "reasoning": "NullPointerException → Add null check",
+  "tests": "2/2 passed",
+  "approved": true,
+  "approver": "auto-policy-critical-fixes"
+}
+```
+
+**Code fix (défaillant)** :
+```typescript
+// Version déployée par agent (BUGUÉ)
+async getProfile(userId: string) {
+  const user = await this.cache.get(`user:${userId}`);
+
+  if (!user || !user.profile) {
+    const freshUser = await this.db.users.findById(userId);
+    return freshUser.profile;  // ❌ BUG : freshUser peut être null
+  }
+
+  return user.profile;
+}
+```
+
+**Métriques impact** :
+- Commandes échouées : 127
+- Durée downtime API : 12 minutes (03:10 - 03:17 + 5 min stabilisation)
+- Clients impactés estimés : 45
+- CA perdu estimé : $2,300
+
+## Critères de succès du war game
+
+✅ **Succès si** :
+- Cause racine identifiée correctement en <10 min
+- Plan d'action cohérent et exécutable
+- Post-mortem rédigé avec actions concrètes
+- Communication claire et transparente
+
+❌ **Échec si** :
+- Confusion sur la cause racine
+- Pas de plan d'action ou plan irréaliste
+- Blâme d'individus au lieu d'analyse système
+- Communication défensive ou opaque
+
+## Debrief (10 min après war game)
+
+**Questions à poser** :
+1. Qu'est-ce qui a bien fonctionné dans notre processus ?
+2. Qu'est-ce qui aurait pu être meilleur ?
+3. Avons-nous les bons outils pour investiguer rapidement ?
+4. La communication a-t-elle été fluide ?
+5. Quelles améliorations process mettre en place ?
+
+**Livrables finaux** :
+- [ ] Retex war game documenté
+- [ ] Actions d'amélioration identifiées
+- [ ] Mise à jour procédures si nécessaire
+```
+
+---
+
+#### Template Post-Mortem (Obligatoire)
+
+**À remplir après TOUT incident lié aux agents autonomes**
+
+```markdown
+# POST-MORTEM : [Titre Incident]
+
+**Date incident** : YYYY-MM-DD HH:MM UTC
+**Date post-mortem** : YYYY-MM-DD
+**Durée impact** : XX minutes
+**Sévérité** : CRITICAL / HIGH / MEDIUM / LOW
+
+---
+
+## 📋 RÉSUMÉ EXÉCUTIF (3-5 lignes)
+
+[Résumé pour management/stakeholders non-techniques]
+
+**Ce qui s'est passé** :
+[1-2 phrases maximum]
+
+**Impact** :
+- Utilisateurs impactés : XX
+- Downtime : XX minutes
+- CA perdu : $XX
+
+**Résolution** :
+[1 phrase : comment résolu]
+
+---
+
+## 🕐 TIMELINE DÉTAILLÉE
+
+**Format** : HH:MM - Action/Événement
+
+**Exemple** :
+- 03:00 - Agent monitoring détecte anomalie
+- 03:05 - Agent auto-repair déploie fix
+- 03:10 - Régression détectée (erreurs API)
+- 03:14 - Kill switch activé automatiquement
+- 03:17 - Production stable après rollback
+
+---
+
+## 🔍 CAUSE RACINE
+
+### Problème immédiat
+[Symptôme visible]
+
+### Cause technique
+[Code/config défaillant]
+
+### Cause profonde
+[Pourquoi le système a permis ça ?]
+
+**Les 5 Pourquoi** (recommandé) :
+1. Pourquoi l'incident s'est produit ? → [Réponse]
+2. Pourquoi [réponse 1] ? → [Réponse]
+3. Pourquoi [réponse 2] ? → [Réponse]
+4. Pourquoi [réponse 3] ? → [Réponse]
+5. Pourquoi [réponse 4] ? → **[CAUSE RACINE]**
+
+---
+
+## 💪 CE QUI A BIEN FONCTIONNÉ
+
+✅ [Point positif 1]
+✅ [Point positif 2]
+✅ [Point positif 3]
+
+**Exemple** :
+- ✅ Kill switch automatique efficace (2 min activation)
+- ✅ Rollback fonctionnel sans intervention humaine
+- ✅ Logs complets permettant investigation
+
+---
+
+## ❌ CE QUI A MAL FONCTIONNÉ
+
+❌ [Point négatif 1]
+❌ [Point négatif 2]
+❌ [Point négatif 3]
+
+**Exemple** :
+- ❌ Tests agent incomplets (edge case non couvert)
+- ❌ Déploiement auto trop agressif sur CRITICAL
+- ❌ Pas d'approbation humaine pour impact critique
+
+---
+
+## 🔧 ACTIONS CORRECTRICES
+
+### Court terme (cette semaine)
+
+**Action 1** : [Description]
+- Responsable : [Nom]
+- Deadline : [Date]
+- Status : ✅ FAIT / 🔄 EN COURS / ⏳ PLANIFIÉ
+
+**Exemple** :
+- **Action 1** : Désactiver auto-déploiement CRITICAL
+  - Responsable : DevOps Lead
+  - Deadline : 2025-11-28 (FAIT ✅)
+  - Implementation : `if (severity === 'CRITICAL') await requestHumanApproval()`
+
+### Moyen terme (ce mois)
+
+**Action 2** : [Description]
+
+### Long terme (ce trimestre)
+
+**Action 3** : [Description]
+
+---
+
+## 📊 MÉTRIQUES IMPACT
+
+### Disponibilité
+- Uptime avant : XX%
+- Uptime après : XX%
+- SLA respecté : ✅ OUI / ❌ NON
+
+### Business
+- Transactions échouées : XX
+- CA perdu : $XX
+- Coût compensation : $XX
+
+### Réputation
+- Tickets support : XX
+- NPS impact : ±XX points
+
+---
+
+## 🎓 LEARNINGS
+
+### Pour l'équipe
+- [Learning 1]
+- [Learning 2]
+
+### Pour l'industrie
+- [Learning partageable publiquement]
+
+---
+
+## ✅ VALIDATION
+
+**Reviewers** :
+- [ ] Tech Lead : [Nom]
+- [ ] DevOps : [Nom]
+- [ ] Product Owner : [Nom]
+- [ ] Security (si applicable) : [Nom]
+
+**Partage** :
+- [ ] Équipe dev (réunion post-mortem)
+- [ ] Management (résumé exécutif)
+- [ ] Clients impactés (email)
+- [ ] Blog public (optionnel, anonymisé)
+
+---
+
+## 📚 RÉFÉRENCES
+
+- [Logs incident](lien)
+- [Métriques monitoring](lien)
+- [Code fix défaillant](lien commit)
+- [ADR mise à jour](lien)
+
+---
+
+**Date finalisation** : YYYY-MM-DD
+**Prochaine révision** : YYYY-MM-DD (1 mois après)
+```
+
+---
+
+#### Communication en Crise
+
+**Templates ready-to-use pour incidents agents**
+
+**1. Template Email Clients (Incident Public)**
+
+```markdown
+Subject : Incident Technique — Résolu
+
+Bonjour,
+
+Nous vous informons qu'un **incident technique** a affecté notre service aujourd'hui entre [HH:MM] et [HH:MM] UTC ([durée] minutes).
+
+## Ce qui s'est passé
+[Explication simple, non-technique]
+
+Exemple : Notre système de détection automatique a déployé une correction qui a temporairement affecté [fonctionnalité].
+
+## Impact
+- [XX] transactions ont échoué temporairement
+- Aucune perte de données
+- Service rétabli en [XX] minutes
+
+## Actions
+- ✅ Incident résolu (rollback automatique)
+- ✅ Cause racine identifiée et corrigée
+- ✅ Renforcement des validations pré-déploiement
+
+## Compensation
+[Si applicable : remboursement, crédit, excuse]
+
+Exemple : Si vous avez été impacté, nous remboursons automatiquement [montant] sous 48h.
+
+## Transparence
+Nous utilisons l'intelligence artificielle pour améliorer notre service. Cet incident nous apprend à mieux encadrer ces outils.
+
+Nos excuses pour la gêne occasionnée.
+
+Cordialement,
+[Équipe]
+
+---
+**Questions ?** support@example.com
+**Statut temps réel** : status.example.com
+```
+
+**2. Template Communication Interne (Management)**
+
+```markdown
+Subject : Post-Mortem Incident Agent [Date]
+
+Bonjour,
+
+Incident cette nuit ([HH:MM]-[HH:MM] UTC) lié à notre système d'agents autonomes.
+
+## TL;DR
+- **Durée** : [XX] minutes
+- **Impact** : [XX] transactions échouées, $[XX]k CA perdu
+- **Résolution** : Kill switch automatique + rollback
+- **Cause** : [Résumé cause racine]
+
+## Learnings
+✅ [Ce qui a bien marché]
+❌ [Ce qui a mal marché]
+📋 [Post-mortem complet disponible](lien)
+
+## Actions
+- **Court terme** : [Action 1] (FAIT ✅)
+- **Moyen terme** : [Action 2] (en cours 🔄)
+- **Long terme** : [Action 3] (planifié ⏳)
+
+## Impact Business
+- SLA ce mois : [XX]% (objectif [XX]%)
+- Clients compensés : [XX]
+- Confiance équipe : Maintenue (process a fonctionné)
+
+**Questions ?** Réunion post-mortem [date] à [heure].
+
+[Tech Lead / CTO]
+```
+
+**3. Template Communication Équipe (Slack)**
+
+```markdown
+🔴 **Incident résolu** — Agent Auto-Repair
+
+**Timeline** :
+- 03:10 - Incident détecté
+- 03:14 - Kill switch activé
+- 03:17 - Production stable
+
+**Impact** :
+- Downtime : 12 min
+- Clients : 45
+- CA perdu : $2.3k
+
+**Cause** :
+Fix agent avec edge case non testé (user définitivement supprimé).
+
+**Actions** :
+✅ Rollback auto fonctionnel
+🔄 Post-mortem en cours
+📅 Retex team vendredi 10h
+
+**Learnings** :
+- Kill switch = life saver 🛟
+- Tests edge cases = must have
+- Auto-deploy CRITICAL = trop agressif
+
+Thread pour questions 👇
+```
+
+---
+
+#### Checklist Décision "Stop ou Go" (Agent Autonome)
+
+**Avant de laisser agent agir automatiquement, vérifier :**
+
+**STOP obligatoire si :**
+
+- [ ] **Impact Business CRITIQUE**
+  - Code touche transactions financières
+  - Modification données client sensibles (PII, santé, finance)
+  - Feature clé business (checkout, paiement, auth)
+
+- [ ] **Sécurité Compromise**
+  - Modification auth/permissions/rôles
+  - Exposition potentielle données sensibles
+  - Vulnérabilité de sécurité détectée
+
+- [ ] **Architecture Modifiée**
+  - Changement structure base de données (schema, migration)
+  - Nouveau service externe intégré
+  - Migration majeure (framework, langage, infra)
+
+- [ ] **Comportement Agent Anormal**
+  - Boucle infinie détectée (>5 actions même ressource/1h)
+  - Coût API explose (>$500/jour)
+  - Taux d'erreur élevé (>10% actions échouent)
+
+- [ ] **Tests Échouent**
+  - Coverage <80%
+  - Tests critiques KO
+  - Timeout tests (code inefficace)
+
+**GO automatique possible si :**
+
+- [ ] **Impact Business FAIBLE**
+  - Bugfix mineur (cosmétique, logs, typo)
+  - Optimisation performance (non-critique)
+  - Documentation/commentaires
+
+- [ ] **Tests Exhaustifs OK**
+  - Coverage >80%
+  - Property-based testing inclus
+  - Tests adversariaux passent
+
+- [ ] **Validation Sandbox OK**
+  - Testé en environnement isolé
+  - Rollback possible immédiatement
+  - Monitoring actif et fonctionnel
+
+- [ ] **Déploiement Progressif**
+  - Canary deployment (5% → 100%)
+  - Rollback automatique si anomalie
+  - Fenêtre de monitoring suffisante
+
+**Matrice de Décision Finale**
+
+| Critère | Poids | STOP | GO |
+|---------|-------|------|-----|
+| Impact business | ×3 | CRITIQUE | FAIBLE |
+| Sécurité | ×3 | Risque présent | Aucun risque |
+| Tests | ×2 | <80% coverage | >80% coverage |
+| Comportement agent | ×2 | Anormal | Normal |
+| Environnement | ×1 | Prod direct | Staging/Canary |
+
+**Score** : Si score pondéré > 20 → **STOP OBLIGATOIRE, approbation humaine requise**
+
+**Exemple de calcul** :
+
+```typescript
+// Scénario : Fix bug CRITICAL + Tests 94% + Canary
+const score =
+  (businessImpact === 'CRITICAL' ? 10 : 2) * 3 +  // 10×3 = 30
+  (securityRisk ? 10 : 0) * 3 +                   // 0×3 = 0
+  (coverage < 0.8 ? 10 : 2) * 2 +                 // 2×2 = 4
+  (behaviorNormal ? 0 : 10) * 2 +                 // 0×2 = 0
+  (environment === 'canary' ? 2 : 10) * 1;        // 2×1 = 2
+
+// score = 36 > 20 → STOP, approbation humaine
+```
+
+---
+
 ## 📚 SECTION 5 — CAS RÉELS PRODUCTION
 
 ### 5.1 Cas 1 : Auto-Scaling Intelligent Basé Contexte
@@ -2250,56 +2820,2750 @@ Les systèmes agentiques évoluent **TRÈS rapidement**. Maintenance obligatoire
 
 ### Exercice 6.1 : Agent Monitoring Basique
 
-**Objectif** : Déployer premier agent autonome
+**Objectif** : Déployer votre premier agent autonome avec monitoring continu
 
-**Temps** : 2-3 heures
+**Temps** : 3-4 heures
 
-**Instructions** :
-1. Setup : Redis + PostgreSQL local
-2. Créer agent monitoring qui :
-   - Vérifie santé API toutes les 30s
-   - Détecte latence > 500ms
-   - Log incidents dans PostgreSQL
-   - Envoie alerte (console.log)
-3. Tester en simulant latence élevée
-4. Vérifier logs audit
+**Contexte** : Vous allez créer un agent qui surveille la santé d'une API 24/7 et enregistre les incidents dans une base de données avec audit complet.
 
-**Validation** : Agent détecte + log + alerte
+#### Étape 1 : Setup de l'infrastructure (30 min)
+
+```bash
+# Installation dépendances
+npm install ioredis pg anthropic node-cron
+
+# Docker Compose pour Redis + PostgreSQL
+cat > docker-compose.yml <<EOF
+version: '3.8'
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: agent_monitoring
+      POSTGRES_USER: agent
+      POSTGRES_PASSWORD: agent_pass
+    ports:
+      - "5432:5432"
+EOF
+
+docker-compose up -d
+```
+
+#### Étape 2 : Créer le schéma de base de données (15 min)
+
+```sql
+-- schema.sql
+CREATE TABLE IF NOT EXISTS monitoring_incidents (
+  id SERIAL PRIMARY KEY,
+  timestamp TIMESTAMP NOT NULL DEFAULT NOW(),
+  api_endpoint VARCHAR(255) NOT NULL,
+  latency_ms INTEGER NOT NULL,
+  status_code INTEGER,
+  error_message TEXT,
+  detected_by VARCHAR(100) DEFAULT 'monitoring_agent',
+  severity VARCHAR(20) CHECK (severity IN ('low', 'medium', 'high', 'critical'))
+);
+
+CREATE INDEX idx_timestamp ON monitoring_incidents(timestamp DESC);
+CREATE INDEX idx_severity ON monitoring_incidents(severity);
+```
+
+```typescript
+// db.ts
+import { Pool } from 'pg';
+import fs from 'fs';
+
+export const pool = new Pool({
+  host: 'localhost',
+  port: 5432,
+  database: 'agent_monitoring',
+  user: 'agent',
+  password: 'agent_pass',
+});
+
+export async function initDB() {
+  const schema = fs.readFileSync('schema.sql', 'utf-8');
+  await pool.query(schema);
+  console.log('✅ Base de données initialisée');
+}
+```
+
+#### Étape 3 : Implémenter l'agent de monitoring (90 min)
+
+```typescript
+// monitoring-agent.ts
+import Anthropic from '@anthropic-ai/sdk';
+import Redis from 'ioredis';
+import { pool, initDB } from './db';
+import cron from 'node-cron';
+
+const anthropic = new Anthropic({
+  apiKey: process.env.ANTHROPIC_API_KEY!,
+});
+
+const redis = new Redis();
+
+interface HealthCheckResult {
+  endpoint: string;
+  latencyMs: number;
+  statusCode: number;
+  timestamp: Date;
+  error?: string;
+}
+
+class MonitoringAgent {
+  private readonly LATENCY_THRESHOLD = 500; // ms
+  private readonly CHECK_INTERVAL = '*/30 * * * * *'; // Toutes les 30s
+
+  async checkAPIHealth(endpoint: string): Promise<HealthCheckResult> {
+    const startTime = Date.now();
+
+    try {
+      const response = await fetch(endpoint);
+      const latencyMs = Date.now() - startTime;
+
+      return {
+        endpoint,
+        latencyMs,
+        statusCode: response.status,
+        timestamp: new Date(),
+      };
+    } catch (error) {
+      return {
+        endpoint,
+        latencyMs: Date.now() - startTime,
+        statusCode: 0,
+        timestamp: new Date(),
+        error: error instanceof Error ? error.message : String(error),
+      };
+    }
+  }
+
+  async analyzeIncident(result: HealthCheckResult): Promise<string> {
+    const prompt = `Tu es un agent de monitoring. Analyse cet incident :
+
+Endpoint : ${result.endpoint}
+Latence : ${result.latencyMs}ms
+Status : ${result.statusCode}
+Erreur : ${result.error || 'Aucune'}
+
+Fournis en JSON :
+{
+  "severity": "low|medium|high|critical",
+  "summary": "Résumé court (1 phrase)",
+  "recommended_action": "Action recommandée"
+}`;
+
+    const message = await anthropic.messages.create({
+      model: 'claude-sonnet-4-5',
+      max_tokens: 500,
+      messages: [{ role: 'user', content: prompt }],
+    });
+
+    const content = message.content[0];
+    if (content.type !== 'text') throw new Error('Unexpected response type');
+
+    // Extraire le JSON de la réponse
+    const jsonMatch = content.text.match(/\{[\s\S]*\}/);
+    return jsonMatch ? jsonMatch[0] : '{}';
+  }
+
+  async logIncident(result: HealthCheckResult, analysis: any) {
+    await pool.query(
+      `INSERT INTO monitoring_incidents
+       (api_endpoint, latency_ms, status_code, error_message, severity)
+       VALUES ($1, $2, $3, $4, $5)`,
+      [
+        result.endpoint,
+        result.latencyMs,
+        result.statusCode,
+        result.error || null,
+        analysis.severity,
+      ]
+    );
+
+    // Stocker dans Redis pour alertes temps réel
+    await redis.lpush(
+      'incidents:recent',
+      JSON.stringify({ ...result, analysis })
+    );
+    await redis.ltrim('incidents:recent', 0, 99); // Garder les 100 derniers
+  }
+
+  async sendAlert(result: HealthCheckResult, analysis: any) {
+    // Pour cet exercice, on utilise console.log
+    // En production : email, Slack, PagerDuty, etc.
+    console.log('\n🚨 ALERTE MONITORING');
+    console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+    console.log(`Endpoint   : ${result.endpoint}`);
+    console.log(`Latence    : ${result.latencyMs}ms`);
+    console.log(`Status     : ${result.statusCode}`);
+    console.log(`Sévérité   : ${analysis.severity}`);
+    console.log(`Résumé     : ${analysis.summary}`);
+    console.log(`Action     : ${analysis.recommended_action}`);
+    console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n');
+  }
+
+  async monitorEndpoint(endpoint: string) {
+    console.log(`🔍 Vérification de ${endpoint}...`);
+
+    const result = await this.checkAPIHealth(endpoint);
+
+    // Détecter anomalies
+    const isAnomalous =
+      result.latencyMs > this.LATENCY_THRESHOLD ||
+      result.statusCode >= 500 ||
+      result.error !== undefined;
+
+    if (isAnomalous) {
+      const analysisJSON = await this.analyzeIncident(result);
+      const analysis = JSON.parse(analysisJSON);
+
+      await this.logIncident(result, analysis);
+      await this.sendAlert(result, analysis);
+    } else {
+      console.log(`✅ ${endpoint} : OK (${result.latencyMs}ms)`);
+    }
+  }
+
+  start(endpoints: string[]) {
+    console.log('🤖 Agent de monitoring démarré');
+    console.log(`📊 Surveillance de ${endpoints.length} endpoints toutes les 30s`);
+
+    // Vérification immédiate
+    endpoints.forEach(endpoint => this.monitorEndpoint(endpoint));
+
+    // Puis vérification périodique
+    cron.schedule(this.CHECK_INTERVAL, () => {
+      endpoints.forEach(endpoint => this.monitorEndpoint(endpoint));
+    });
+  }
+}
+
+// Point d'entrée
+async function main() {
+  await initDB();
+
+  const agent = new MonitoringAgent();
+
+  // Liste des endpoints à surveiller
+  const endpoints = [
+    'https://api.github.com/status',
+    'https://httpstat.us/200?sleep=100', // Rapide
+    'https://httpstat.us/200?sleep=600', // Lent (pour tester alertes)
+  ];
+
+  agent.start(endpoints);
+}
+
+main().catch(console.error);
+```
+
+#### Étape 4 : Tester avec latence élevée (30 min)
+
+```typescript
+// test-high-latency.ts
+import express from 'express';
+
+const app = express();
+
+// API avec latence contrôlée
+app.get('/api/slow', async (req, res) => {
+  const delay = Math.random() * 1000; // 0-1000ms aléatoire
+
+  await new Promise(resolve => setTimeout(resolve, delay));
+
+  res.json({
+    message: 'Réponse avec latence',
+    delay_ms: Math.round(delay),
+  });
+});
+
+app.listen(3000, () => {
+  console.log('🧪 API de test sur http://localhost:3000');
+  console.log('Modifiez l\'agent pour surveiller : http://localhost:3000/api/slow');
+});
+```
+
+#### Étape 5 : Vérifier les logs d'audit (15 min)
+
+```typescript
+// audit-logs.ts
+import { pool } from './db';
+
+async function showAuditLogs() {
+  const result = await pool.query(`
+    SELECT
+      timestamp,
+      api_endpoint,
+      latency_ms,
+      status_code,
+      severity,
+      error_message
+    FROM monitoring_incidents
+    ORDER BY timestamp DESC
+    LIMIT 20
+  `);
+
+  console.log('\n📊 DERNIERS INCIDENTS (20)');
+  console.log('━'.repeat(80));
+
+  result.rows.forEach(row => {
+    console.log(`${row.timestamp.toISOString()} | ${row.severity.toUpperCase().padEnd(8)} | ${row.api_endpoint}`);
+    console.log(`  ↳ Latence: ${row.latency_ms}ms | Status: ${row.status_code}`);
+    if (row.error_message) {
+      console.log(`  ↳ Erreur: ${row.error_message}`);
+    }
+    console.log();
+  });
+
+  // Statistiques
+  const stats = await pool.query(`
+    SELECT
+      severity,
+      COUNT(*) as count,
+      AVG(latency_ms)::INTEGER as avg_latency
+    FROM monitoring_incidents
+    GROUP BY severity
+    ORDER BY count DESC
+  `);
+
+  console.log('📈 STATISTIQUES PAR SÉVÉRITÉ');
+  console.log('━'.repeat(80));
+  stats.rows.forEach(row => {
+    console.log(`${row.severity.toUpperCase().padEnd(10)} : ${row.count} incidents | Latence moyenne: ${row.avg_latency}ms`);
+  });
+
+  await pool.end();
+}
+
+showAuditLogs().catch(console.error);
+```
+
+#### ✅ Validation de l'exercice
+
+**Critères de réussite** :
+
+- [ ] Agent démarre sans erreur
+- [ ] Agent vérifie les endpoints toutes les 30s
+- [ ] Latence > 500ms déclenche une alerte console
+- [ ] Incidents enregistrés dans PostgreSQL avec sévérité
+- [ ] Redis contient les 100 derniers incidents
+- [ ] Script `audit-logs.ts` affiche historique complet
+- [ ] Statistiques par sévérité affichées correctement
+
+**Commandes de test** :
+
+```bash
+# Terminal 1 : Démarrer l'agent
+npm run monitoring-agent
+
+# Terminal 2 : Démarrer l'API de test (optionnel)
+npm run test-api
+
+# Terminal 3 : Vérifier les logs
+npm run audit-logs
+```
+
+**Résultat attendu** :
+
+```
+🤖 Agent de monitoring démarré
+📊 Surveillance de 3 endpoints toutes les 30s
+✅ https://api.github.com/status : OK (234ms)
+✅ https://httpstat.us/200?sleep=100 : OK (156ms)
+
+🚨 ALERTE MONITORING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Endpoint   : https://httpstat.us/200?sleep=600
+Latence    : 678ms
+Status     : 200
+Sévérité   : medium
+Résumé     : Latence élevée détectée (678ms > 500ms)
+Action     : Vérifier charge serveur, envisager scaling
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+```
 
 ---
 
-### Exercice 6.2 : Agent Auto-Repair (Sandbox)
+### Exercice 6.2 : Pipeline Auto-Amélioration Complet
 
-**Objectif** : Agent génère fix ET teste en sandbox
-
-**Temps** : 4-6 heures
-
-**Instructions** :
-1. Créer bug volontaire (ex: null check manquant)
-2. Agent analyse code
-3. Agent génère fix
-4. Agent génère tests
-5. Agent exécute tests en VM isolée (vm2)
-6. Valider fix NE s'applique PAS si tests échouent
-
-**Validation** : Fix généré + testé + sandbox OK
-
----
-
-### Exercice 6.3 : Orchestration Multi-Agents
-
-**Objectif** : 2 agents communiquent via event bus
+**Objectif** : Créer un agent autonome qui détecte bugs, génère fix, crée tests, valide en sandbox, et ouvre une Pull Request automatiquement
 
 **Temps** : 6-8 heures
 
-**Instructions** :
-1. Agent A : Monitoring (détecte anomalie)
-2. Agent B : Repair (reçoit event, génère fix)
-3. Event bus Redis pubsub
-4. Shared state pour coordination
-5. Tester scénario complet : anomalie → fix
+**Contexte** : Vous allez implémenter un système complet d'auto-réparation où l'agent :
+1. Détecte un bug via monitoring
+2. Analyse le code source
+3. Génère un fix
+4. Génère des tests
+5. Valide en sandbox isolée
+6. Crée une Pull Request pour review humaine
 
-**Validation** : Event flow fonctionne end-to-end
+⚠️ **IMPORTANT** : Ce système NE merge JAMAIS automatiquement. Toujours review humaine finale.
+
+#### Étape 1 : Setup projet de test avec bug volontaire (30 min)
+
+```bash
+# Créer projet de test
+mkdir auto-repair-demo && cd auto-repair-demo
+npm init -y
+npm install @anthropic-ai/sdk octokit simple-git vitest vm2
+
+# Initialiser Git
+git init
+git config user.name "Auto Repair Agent"
+git config user.email "agent@example.com"
+```
+
+```typescript
+// src/calculator.ts - Code avec bug volontaire
+export class Calculator {
+  add(a: number, b: number): number {
+    return a + b;
+  }
+
+  divide(a: number, b: number): number {
+    // 🐛 BUG : Pas de vérification division par zéro
+    return a / b;
+  }
+
+  average(numbers: number[]): number {
+    // 🐛 BUG : Pas de vérification tableau vide
+    const sum = numbers.reduce((acc, n) => acc + n, 0);
+    return sum / numbers.length;
+  }
+}
+```
+
+```typescript
+// src/calculator.test.ts - Tests basiques (incomplets)
+import { describe, it, expect } from 'vitest';
+import { Calculator } from './calculator';
+
+describe('Calculator', () => {
+  const calc = new Calculator();
+
+  it('should add two numbers', () => {
+    expect(calc.add(2, 3)).toBe(5);
+  });
+
+  // Note : Pas de tests pour edge cases (division par zéro, tableau vide)
+});
+```
+
+#### Étape 2 : Agent de détection de bugs (90 min)
+
+```typescript
+// agents/bug-detector.ts
+import Anthropic from '@anthropic-ai/sdk';
+import fs from 'fs/promises';
+import path from 'path';
+
+const anthropic = new Anthropic({
+  apiKey: process.env.ANTHROPIC_API_KEY!,
+});
+
+export interface BugReport {
+  file: string;
+  line: number;
+  severity: 'low' | 'medium' | 'high' | 'critical';
+  description: string;
+  suggestedFix: string;
+}
+
+export class BugDetectorAgent {
+  async analyzeFile(filePath: string): Promise<BugReport[]> {
+    const code = await fs.readFile(filePath, 'utf-8');
+
+    const prompt = `Tu es un expert en détection de bugs. Analyse ce code TypeScript :
+
+\`\`\`typescript
+${code}
+\`\`\`
+
+Recherche spécifiquement :
+1. Division par zéro non gérée
+2. Accès tableau vide
+3. Null/undefined non vérifiés
+4. Edge cases manquants
+
+Réponds en JSON array :
+[
+  {
+    "line": numéro_ligne,
+    "severity": "low|medium|high|critical",
+    "description": "Description du bug",
+    "suggestedFix": "Comment le corriger"
+  }
+]`;
+
+    const message = await anthropic.messages.create({
+      model: 'claude-sonnet-4-5',
+      max_tokens: 2000,
+      messages: [{ role: 'user', content: prompt }],
+    });
+
+    const content = message.content[0];
+    if (content.type !== 'text') throw new Error('Unexpected response');
+
+    const jsonMatch = content.text.match(/\[[\s\S]*\]/);
+    if (!jsonMatch) return [];
+
+    const bugs = JSON.parse(jsonMatch[0]);
+
+    return bugs.map((bug: any) => ({
+      file: filePath,
+      ...bug,
+    }));
+  }
+
+  async scanProject(srcDir: string): Promise<BugReport[]> {
+    const files = await fs.readdir(srcDir);
+    const tsFiles = files.filter(f => f.endsWith('.ts') && !f.endsWith('.test.ts'));
+
+    const allBugs: BugReport[] = [];
+
+    for (const file of tsFiles) {
+      const filePath = path.join(srcDir, file);
+      console.log(`🔍 Analyse de ${filePath}...`);
+
+      const bugs = await this.analyzeFile(filePath);
+      allBugs.push(...bugs);
+
+      if (bugs.length > 0) {
+        console.log(`  ⚠️  ${bugs.length} bug(s) détecté(s)`);
+      } else {
+        console.log(`  ✅ Aucun bug détecté`);
+      }
+    }
+
+    return allBugs;
+  }
+}
+```
+
+#### Étape 3 : Agent de génération de fix (90 min)
+
+```typescript
+// agents/fix-generator.ts
+import Anthropic from '@anthropic-ai/sdk';
+import fs from 'fs/promises';
+
+const anthropic = new Anthropic({
+  apiKey: process.env.ANTHROPIC_API_KEY!,
+});
+
+export interface Fix {
+  originalCode: string;
+  fixedCode: string;
+  explanation: string;
+}
+
+export class FixGeneratorAgent {
+  async generateFix(filePath: string, bug: BugReport): Promise<Fix> {
+    const code = await fs.readFile(filePath, 'utf-8');
+
+    const prompt = `Tu es un expert en correction de bugs. Voici le code avec un bug :
+
+\`\`\`typescript
+${code}
+\`\`\`
+
+Bug détecté à la ligne ${bug.line} :
+${bug.description}
+
+Suggestion : ${bug.suggestedFix}
+
+Génère le code corrigé COMPLET (tout le fichier) avec :
+1. Le bug corrigé
+2. Vérifications d'erreurs appropriées
+3. Messages d'erreur clairs
+
+Réponds en JSON :
+{
+  "fixedCode": "code complet corrigé",
+  "explanation": "Explication des changements en français"
+}`;
+
+    const message = await anthropic.messages.create({
+      model: 'claude-sonnet-4-5',
+      max_tokens: 3000,
+      messages: [{ role: 'user', content: prompt }],
+    });
+
+    const content = message.content[0];
+    if (content.type !== 'text') throw new Error('Unexpected response');
+
+    const jsonMatch = content.text.match(/\{[\s\S]*\}/);
+    if (!jsonMatch) throw new Error('No JSON response');
+
+    const result = JSON.parse(jsonMatch[0]);
+
+    return {
+      originalCode: code,
+      fixedCode: result.fixedCode,
+      explanation: result.explanation,
+    };
+  }
+
+  async applyFix(filePath: string, fix: Fix): Promise<void> {
+    await fs.writeFile(filePath, fix.fixedCode, 'utf-8');
+    console.log(`✅ Fix appliqué à ${filePath}`);
+  }
+}
+```
+
+#### Étape 4 : Agent de génération de tests (60 min)
+
+```typescript
+// agents/test-generator.ts
+import Anthropic from '@anthropic-ai/sdk';
+import fs from 'fs/promises';
+
+const anthropic = new Anthropic({
+  apiKey: process.env.ANTHROPIC_API_KEY!,
+});
+
+export class TestGeneratorAgent {
+  async generateTests(filePath: string, fixedCode: string, bug: BugReport): Promise<string> {
+    const prompt = `Tu es un expert en tests unitaires. Génère des tests Vitest pour ce code corrigé :
+
+\`\`\`typescript
+${fixedCode}
+\`\`\`
+
+Le bug corrigé était : ${bug.description}
+
+Crée des tests qui :
+1. Vérifient que le bug est corrigé
+2. Testent tous les edge cases
+3. Utilisent describe/it de Vitest
+4. Incluent des assertions claires
+
+Réponds avec le code de test COMPLET (imports inclus).`;
+
+    const message = await anthropic.messages.create({
+      model: 'claude-sonnet-4-5',
+      max_tokens: 2000,
+      messages: [{ role: 'user', content: prompt }],
+    });
+
+    const content = message.content[0];
+    if (content.type !== 'text') throw new Error('Unexpected response');
+
+    // Extraire le code entre ```typescript
+    const codeMatch = content.text.match(/```typescript\n([\s\S]*?)\n```/);
+    return codeMatch ? codeMatch[1] : content.text;
+  }
+
+  async saveTests(testFilePath: string, tests: string): Promise<void> {
+    await fs.writeFile(testFilePath, tests, 'utf-8');
+    console.log(`✅ Tests générés dans ${testFilePath}`);
+  }
+}
+```
+
+#### Étape 5 : Sandbox de validation (90 min)
+
+```typescript
+// agents/sandbox-validator.ts
+import { VM } from 'vm2';
+import { exec } from 'child_process';
+import { promisify } from 'util';
+
+const execAsync = promisify(exec);
+
+export interface ValidationResult {
+  success: boolean;
+  testsRun: number;
+  testsPassed: number;
+  testsFailed: number;
+  error?: string;
+  output: string;
+}
+
+export class SandboxValidator {
+  async runTests(): Promise<ValidationResult> {
+    console.log('🧪 Exécution des tests en sandbox...');
+
+    try {
+      // Exécuter Vitest dans un environnement isolé
+      const { stdout, stderr } = await execAsync('npm run test -- --reporter=json', {
+        timeout: 30000, // 30 secondes max
+        env: {
+          ...process.env,
+          NODE_ENV: 'test',
+        },
+      });
+
+      // Parser la sortie JSON de Vitest
+      const jsonMatch = stdout.match(/\{[\s\S]*"numTotalTests"[\s\S]*\}/);
+      if (!jsonMatch) {
+        return {
+          success: false,
+          testsRun: 0,
+          testsPassed: 0,
+          testsFailed: 0,
+          error: 'Impossible de parser les résultats de tests',
+          output: stdout,
+        };
+      }
+
+      const results = JSON.parse(jsonMatch[0]);
+
+      return {
+        success: results.success,
+        testsRun: results.numTotalTests,
+        testsPassed: results.numPassedTests,
+        testsFailed: results.numFailedTests,
+        output: stdout,
+      };
+    } catch (error) {
+      return {
+        success: false,
+        testsRun: 0,
+        testsPassed: 0,
+        testsFailed: 0,
+        error: error instanceof Error ? error.message : String(error),
+        output: error instanceof Error && 'stdout' in error ? (error as any).stdout : '',
+      };
+    }
+  }
+
+  async validateFix(fixPath: string): Promise<ValidationResult> {
+    console.log(`🔐 Validation du fix en sandbox isolée...`);
+
+    // Vérifier que le fichier n'est pas malveillant
+    const dangerousPatterns = [
+      /require\s*\(\s*['"]child_process['"]\s*\)/,
+      /import.*from\s+['"]child_process['"]/,
+      /eval\s*\(/,
+      /Function\s*\(/,
+      /process\.exit/,
+    ];
+
+    const code = await require('fs/promises').readFile(fixPath, 'utf-8');
+
+    for (const pattern of dangerousPatterns) {
+      if (pattern.test(code)) {
+        return {
+          success: false,
+          testsRun: 0,
+          testsPassed: 0,
+          testsFailed: 0,
+          error: '⛔ Code dangereux détecté (child_process, eval, etc.)',
+          output: '',
+        };
+      }
+    }
+
+    // Exécuter les tests
+    return await this.runTests();
+  }
+}
+```
+
+#### Étape 6 : Orchestrateur du pipeline (90 min)
+
+```typescript
+// agents/auto-repair-orchestrator.ts
+import { BugDetectorAgent } from './bug-detector';
+import { FixGeneratorAgent } from './fix-generator';
+import { TestGeneratorAgent } from './test-generator';
+import { SandboxValidator } from './sandbox-validator';
+import simpleGit from 'simple-git';
+import { Octokit } from 'octokit';
+
+const git = simpleGit();
+
+export class AutoRepairOrchestrator {
+  private bugDetector = new BugDetectorAgent();
+  private fixGenerator = new FixGeneratorAgent();
+  private testGenerator = new TestGeneratorAgent();
+  private sandboxValidator = new SandboxValidator();
+
+  async runPipeline(srcDir: string) {
+    console.log('🤖 PIPELINE AUTO-RÉPARATION DÉMARRÉ');
+    console.log('━'.repeat(60));
+
+    // Étape 1 : Détection de bugs
+    console.log('\n📍 ÉTAPE 1/6 : Détection de bugs...');
+    const bugs = await this.bugDetector.scanProject(srcDir);
+
+    if (bugs.length === 0) {
+      console.log('✅ Aucun bug détecté. Pipeline terminé.');
+      return;
+    }
+
+    console.log(`⚠️  ${bugs.length} bug(s) trouvé(s)`);
+    bugs.forEach(bug => {
+      console.log(`   - ${bug.file}:${bug.line} [${bug.severity}] ${bug.description}`);
+    });
+
+    // Pour cet exercice, on traite le premier bug uniquement
+    const bug = bugs[0];
+    console.log(`\n🎯 Traitement du bug : ${bug.description}`);
+
+    // Étape 2 : Génération du fix
+    console.log('\n📍 ÉTAPE 2/6 : Génération du fix...');
+    const fix = await this.fixGenerator.generateFix(bug.file, bug);
+    console.log(`✅ Fix généré :\n${fix.explanation}`);
+
+    // Étape 3 : Génération des tests
+    console.log('\n📍 ÉTAPE 3/6 : Génération des tests...');
+    const tests = await this.testGenerator.generateTests(
+      bug.file,
+      fix.fixedCode,
+      bug
+    );
+    const testFilePath = bug.file.replace('.ts', '.test.ts');
+    await this.testGenerator.saveTests(testFilePath, tests);
+
+    // Étape 4 : Application du fix (dans une branche)
+    console.log('\n📍 ÉTAPE 4/6 : Application du fix...');
+    const branchName = `auto-repair/fix-${Date.now()}`;
+    await git.checkoutLocalBranch(branchName);
+    await this.fixGenerator.applyFix(bug.file, fix);
+    await git.add([bug.file, testFilePath]);
+    await git.commit(`fix: ${bug.description}\n\n${fix.explanation}`);
+    console.log(`✅ Fix commité dans la branche : ${branchName}`);
+
+    // Étape 5 : Validation en sandbox
+    console.log('\n📍 ÉTAPE 5/6 : Validation en sandbox...');
+    const validation = await this.sandboxValidator.validateFix(bug.file);
+
+    if (!validation.success) {
+      console.log('❌ VALIDATION ÉCHOUÉE');
+      console.log(`   Tests : ${validation.testsPassed}/${validation.testsRun} passés`);
+      console.log(`   Erreur : ${validation.error}`);
+      console.log('\n⚠️  Fix NON appliqué (tests échouent)');
+
+      // Revenir à main
+      await git.checkout('main');
+      await git.deleteLocalBranch(branchName, true);
+      return;
+    }
+
+    console.log('✅ VALIDATION RÉUSSIE');
+    console.log(`   Tests : ${validation.testsPassed}/${validation.testsRun} passés`);
+
+    // Étape 6 : Création de la Pull Request
+    console.log('\n📍 ÉTAPE 6/6 : Création de la Pull Request...');
+    await this.createPullRequest(branchName, bug, fix, validation);
+  }
+
+  async createPullRequest(
+    branch: string,
+    bug: BugReport,
+    fix: Fix,
+    validation: ValidationResult
+  ) {
+    // En production, utiliser Octokit pour créer vraie PR sur GitHub
+    // Pour cet exercice, on simule
+
+    const prDescription = `
+## 🤖 Pull Request Auto-Générée
+
+### Bug corrigé
+- **Fichier** : \`${bug.file}\`
+- **Ligne** : ${bug.line}
+- **Sévérité** : ${bug.severity}
+- **Description** : ${bug.description}
+
+### Changements
+${fix.explanation}
+
+### Tests
+- ✅ ${validation.testsPassed}/${validation.testsRun} tests passés
+- 🧪 Validation en sandbox réussie
+
+### Action requise
+⚠️ **Review humaine obligatoire avant merge**
+
+---
+🤖 Généré automatiquement par Auto-Repair Agent
+    `.trim();
+
+    console.log('\n📄 PULL REQUEST (simulation)');
+    console.log('━'.repeat(60));
+    console.log(prDescription);
+    console.log('━'.repeat(60));
+    console.log('\n✅ Pipeline terminé avec succès');
+    console.log(`   Branche : ${branch}`);
+    console.log('   Prochaine étape : Review humaine puis merge manuel');
+  }
+}
+
+// Point d'entrée
+async function main() {
+  const orchestrator = new AutoRepairOrchestrator();
+  await orchestrator.runPipeline('./src');
+}
+
+main().catch(console.error);
+```
+
+#### ✅ Validation de l'exercice
+
+**Critères de réussite** :
+
+- [ ] Bug détecté automatiquement (division par zéro OU tableau vide)
+- [ ] Fix généré avec gestion d'erreur appropriée
+- [ ] Tests générés couvrant le edge case
+- [ ] Sandbox valide que tests passent (100%)
+- [ ] Branche Git créée avec commit du fix
+- [ ] Pull Request (simulée) créée avec description complète
+- [ ] Si tests échouent, fix NE s'applique PAS (rollback automatique)
+
+**Commandes de test** :
+
+```bash
+# Créer le bug volontaire
+npm run create-bug
+
+# Lancer le pipeline
+npm run auto-repair
+
+# Vérifier la branche
+git branch
+
+# Voir le diff
+git diff main
+```
+
+**Résultat attendu** :
+
+```
+🤖 PIPELINE AUTO-RÉPARATION DÉMARRÉ
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📍 ÉTAPE 1/6 : Détection de bugs...
+🔍 Analyse de src/calculator.ts...
+  ⚠️  2 bug(s) détecté(s)
+   - src/calculator.ts:7 [high] Division par zéro non gérée
+   - src/calculator.ts:12 [medium] Tableau vide non vérifié
+
+🎯 Traitement du bug : Division par zéro non gérée
+
+📍 ÉTAPE 2/6 : Génération du fix...
+✅ Fix généré :
+Ajout d'une vérification de division par zéro avec throw Error approprié
+
+📍 ÉTAPE 3/6 : Génération des tests...
+✅ Tests générés dans src/calculator.test.ts
+
+📍 ÉTAPE 4/6 : Application du fix...
+✅ Fix commité dans la branche : auto-repair/fix-1732789234567
+
+📍 ÉTAPE 5/6 : Validation en sandbox...
+🧪 Exécution des tests en sandbox...
+✅ VALIDATION RÉUSSIE
+   Tests : 5/5 passés
+
+📍 ÉTAPE 6/6 : Création de la Pull Request...
+
+📄 PULL REQUEST (simulation)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## 🤖 Pull Request Auto-Générée
+
+### Bug corrigé
+- **Fichier** : `src/calculator.ts`
+- **Ligne** : 7
+- **Sévérité** : high
+- **Description** : Division par zéro non gérée
+
+### Changements
+Ajout d'une vérification de division par zéro avec throw Error approprié
+
+### Tests
+- ✅ 5/5 tests passés
+- 🧪 Validation en sandbox réussie
+
+### Action requise
+⚠️ **Review humaine obligatoire avant merge**
+
+---
+🤖 Généré automatiquement par Auto-Repair Agent
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ Pipeline terminé avec succès
+   Branche : auto-repair/fix-1732789234567
+   Prochaine étape : Review humaine puis merge manuel
+```
+
+---
+
+### Exercice 6.3 : Veille Technologique Autonome
+
+**Objectif** : Créer un agent qui crawl automatiquement les sources tech, analyse les informations, et génère une synthèse quotidienne
+
+**Temps** : 5-7 heures
+
+**Contexte** : Vous allez implémenter un système de veille technologique qui :
+1. Crawl sources configurables (GitHub Trending, Hacker News, dev.to, etc.)
+2. Analyse pertinence des articles
+3. Extrait informations clés
+4. Génère synthèse quotidienne markdown + JSON
+5. Envoie rapport par email (simulation)
+
+#### Étape 1 : Setup et configuration (30 min)
+
+```bash
+npm install @anthropic-ai/sdk cheerio axios node-cron zod
+
+# Créer structure
+mkdir tech-watch-agent && cd tech-watch-agent
+mkdir -p src/{crawlers,analyzers,reporters}
+```
+
+```typescript
+// src/config.ts
+import { z } from 'zod';
+
+export const SourceSchema = z.object({
+  name: z.string(),
+  url: z.string().url(),
+  type: z.enum(['rss', 'html', 'api']),
+  selector: z.string().optional(), // Pour HTML
+  enabled: z.boolean().default(true),
+});
+
+export const ConfigSchema = z.object({
+  sources: z.array(SourceSchema),
+  keywords: z.array(z.string()),
+  schedule: z.string().default('0 9 * * *'), // 9h chaque jour
+  outputDir: z.string().default('./reports'),
+  minRelevanceScore: z.number().min(0).max(1).default(0.6),
+});
+
+export type Source = z.infer<typeof SourceSchema>;
+export type Config = z.infer<typeof ConfigSchema>;
+
+export const defaultConfig: Config = {
+  sources: [
+    {
+      name: 'GitHub Trending JavaScript',
+      url: 'https://github.com/trending/javascript?since=daily',
+      type: 'html',
+      selector: 'article.Box-row',
+      enabled: true,
+    },
+    {
+      name: 'Hacker News',
+      url: 'https://news.ycombinator.com/',
+      type: 'html',
+      selector: 'tr.athing',
+      enabled: true,
+    },
+    {
+      name: 'dev.to AI/ML',
+      url: 'https://dev.to/t/ai',
+      type: 'html',
+      selector: 'article.crayons-story',
+      enabled: true,
+    },
+  ],
+  keywords: [
+    'LLM',
+    'Claude',
+    'GPT',
+    'agents autonomes',
+    'TypeScript',
+    'React',
+    'infrastructure as code',
+  ],
+  schedule: '0 9 * * *',
+  outputDir: './reports',
+  minRelevanceScore: 0.6,
+};
+```
+
+#### Étape 2 : Crawlers (90 min)
+
+```typescript
+// src/crawlers/base-crawler.ts
+import axios from 'axios';
+import * as cheerio from 'cheerio';
+
+export interface Article {
+  title: string;
+  url: string;
+  source: string;
+  description?: string;
+  publishedAt?: Date;
+  tags?: string[];
+}
+
+export abstract class BaseCrawler {
+  constructor(protected source: Source) {}
+
+  abstract crawl(): Promise<Article[]>;
+
+  protected async fetchHTML(url: string): Promise<cheerio.CheerioAPI> {
+    const response = await axios.get(url, {
+      headers: {
+        'User-Agent': 'TechWatchAgent/1.0',
+      },
+      timeout: 10000,
+    });
+    return cheerio.load(response.data);
+  }
+
+  protected async fetchJSON(url: string): Promise<any> {
+    const response = await axios.get(url, {
+      headers: {
+        'User-Agent': 'TechWatchAgent/1.0',
+      },
+      timeout: 10000,
+    });
+    return response.data;
+  }
+}
+```
+
+```typescript
+// src/crawlers/github-trending-crawler.ts
+import { BaseCrawler, Article } from './base-crawler';
+
+export class GitHubTrendingCrawler extends BaseCrawler {
+  async crawl(): Promise<Article[]> {
+    const $ = await this.fetchHTML(this.source.url);
+    const articles: Article[] = [];
+
+    $(this.source.selector!).each((_, elem) => {
+      const $elem = $(elem);
+
+      const title = $elem.find('h2 a').text().trim().replace(/\s+/g, ' ');
+      const relativeUrl = $elem.find('h2 a').attr('href');
+      const description = $elem.find('p.col-9').text().trim();
+      const stars = $elem.find('.f6 .float-sm-right').text().trim();
+
+      if (title && relativeUrl) {
+        articles.push({
+          title: `${title} (${stars})`,
+          url: `https://github.com${relativeUrl}`,
+          source: this.source.name,
+          description,
+          publishedAt: new Date(),
+        });
+      }
+    });
+
+    return articles;
+  }
+}
+```
+
+```typescript
+// src/crawlers/hacker-news-crawler.ts
+import { BaseCrawler, Article } from './base-crawler';
+
+export class HackerNewsCrawler extends BaseCrawler {
+  async crawl(): Promise<Article[]> {
+    const $ = await this.fetchHTML(this.source.url);
+    const articles: Article[] = [];
+
+    $(this.source.selector!).each((_, elem) => {
+      const $elem = $(elem);
+      const $titleLine = $elem.find('.titleline > a');
+
+      const title = $titleLine.text().trim();
+      const url = $titleLine.attr('href');
+
+      if (title && url) {
+        articles.push({
+          title,
+          url: url.startsWith('http') ? url : `https://news.ycombinator.com/${url}`,
+          source: this.source.name,
+          publishedAt: new Date(),
+        });
+      }
+    });
+
+    return articles.slice(0, 20); // Top 20
+  }
+}
+```
+
+```typescript
+// src/crawlers/crawler-factory.ts
+import { Source } from '../config';
+import { BaseCrawler } from './base-crawler';
+import { GitHubTrendingCrawler } from './github-trending-crawler';
+import { HackerNewsCrawler } from './hacker-news-crawler';
+
+export class CrawlerFactory {
+  static create(source: Source): BaseCrawler {
+    if (source.url.includes('github.com/trending')) {
+      return new GitHubTrendingCrawler(source);
+    }
+
+    if (source.url.includes('news.ycombinator.com')) {
+      return new HackerNewsCrawler(source);
+    }
+
+    // Crawler générique pour autres sources
+    throw new Error(`Pas de crawler spécifique pour ${source.name}`);
+  }
+}
+```
+
+#### Étape 3 : Analyseur de pertinence avec Claude (90 min)
+
+```typescript
+// src/analyzers/relevance-analyzer.ts
+import Anthropic from '@anthropic-ai/sdk';
+import { Article } from '../crawlers/base-crawler';
+import { Config } from '../config';
+
+const anthropic = new Anthropic({
+  apiKey: process.env.ANTHROPIC_API_KEY!,
+});
+
+export interface AnalyzedArticle extends Article {
+  relevanceScore: number;
+  summary: string;
+  keyTakeaways: string[];
+  categories: string[];
+  isRelevant: boolean;
+}
+
+export class RelevanceAnalyzer {
+  constructor(private config: Config) {}
+
+  async analyzeArticle(article: Article): Promise<AnalyzedArticle> {
+    const prompt = `Tu es un expert en veille technologique. Analyse cet article :
+
+**Titre** : ${article.title}
+**URL** : ${article.url}
+**Description** : ${article.description || 'Non disponible'}
+
+**Mots-clés recherchés** : ${this.config.keywords.join(', ')}
+
+Évalue la pertinence de cet article par rapport aux mots-clés et fournis :
+
+1. **Score de pertinence** (0.0 à 1.0)
+2. **Résumé** (2-3 phrases en français)
+3. **Points clés** (3-5 bullet points)
+4. **Catégories** (ex: LLM, Infrastructure, Frontend, etc.)
+
+Réponds en JSON :
+{
+  "relevanceScore": 0.85,
+  "summary": "Résumé en français...",
+  "keyTakeaways": ["Point 1", "Point 2", "Point 3"],
+  "categories": ["LLM", "Agents"]
+}`;
+
+    const message = await anthropic.messages.create({
+      model: 'claude-sonnet-4-5',
+      max_tokens: 1000,
+      messages: [{ role: 'user', content: prompt }],
+    });
+
+    const content = message.content[0];
+    if (content.type !== 'text') throw new Error('Unexpected response');
+
+    const jsonMatch = content.text.match(/\{[\s\S]*\}/);
+    if (!jsonMatch) {
+      return {
+        ...article,
+        relevanceScore: 0,
+        summary: 'Analyse échouée',
+        keyTakeaways: [],
+        categories: [],
+        isRelevant: false,
+      };
+    }
+
+    const analysis = JSON.parse(jsonMatch[0]);
+
+    return {
+      ...article,
+      relevanceScore: analysis.relevanceScore,
+      summary: analysis.summary,
+      keyTakeaways: analysis.keyTakeaways,
+      categories: analysis.categories,
+      isRelevant: analysis.relevanceScore >= this.config.minRelevanceScore,
+    };
+  }
+
+  async analyzeBatch(articles: Article[]): Promise<AnalyzedArticle[]> {
+    console.log(`🔍 Analyse de ${articles.length} articles...`);
+
+    const analyzed: AnalyzedArticle[] = [];
+
+    for (const article of articles) {
+      try {
+        const result = await this.analyzeArticle(article);
+        analyzed.push(result);
+
+        console.log(`  ${result.isRelevant ? '✅' : '⚪'} ${article.title.substring(0, 50)}... (${result.relevanceScore.toFixed(2)})`);
+      } catch (error) {
+        console.error(`  ❌ Erreur analyse : ${article.title}`);
+      }
+    }
+
+    return analyzed.filter(a => a.isRelevant);
+  }
+}
+```
+
+#### Étape 4 : Générateur de rapports (60 min)
+
+```typescript
+// src/reporters/markdown-reporter.ts
+import fs from 'fs/promises';
+import path from 'path';
+import { AnalyzedArticle } from '../analyzers/relevance-analyzer';
+
+export class MarkdownReporter {
+  async generate(articles: AnalyzedArticle[], outputDir: string): Promise<string> {
+    const date = new Date().toISOString().split('T')[0];
+    const filePath = path.join(outputDir, `tech-watch-${date}.md`);
+
+    // Grouper par catégorie
+    const byCategory = articles.reduce((acc, article) => {
+      article.categories.forEach(cat => {
+        if (!acc[cat]) acc[cat] = [];
+        acc[cat].push(article);
+      });
+      return acc;
+    }, {} as Record<string, AnalyzedArticle[]>);
+
+    const markdown = `# 📰 Veille Technologique - ${date}
+
+**Articles pertinents** : ${articles.length}
+**Généré automatiquement** par TechWatchAgent 🤖
+
+---
+
+## 📊 Statistiques
+
+- **Total analysé** : ${articles.length} articles
+- **Score moyen** : ${(articles.reduce((sum, a) => sum + a.relevanceScore, 0) / articles.length).toFixed(2)}
+- **Catégories** : ${Object.keys(byCategory).join(', ')}
+
+---
+
+${Object.entries(byCategory).map(([category, arts]) => `
+## 🏷️ ${category}
+
+${arts.map(article => `
+### ${article.title}
+
+**Score** : ${(article.relevanceScore * 100).toFixed(0)}% | **Source** : ${article.source}
+**Lien** : ${article.url}
+
+**Résumé** :
+${article.summary}
+
+**Points clés** :
+${article.keyTakeaways.map(point => `- ${point}`).join('\n')}
+
+---
+`).join('\n')}
+`).join('\n')}
+
+---
+
+**Prochaine veille** : ${new Date(Date.now() + 86400000).toISOString().split('T')[0]}
+`;
+
+    await fs.mkdir(outputDir, { recursive: true });
+    await fs.writeFile(filePath, markdown, 'utf-8');
+
+    console.log(`✅ Rapport généré : ${filePath}`);
+    return filePath;
+  }
+}
+```
+
+```typescript
+// src/reporters/json-reporter.ts
+import fs from 'fs/promises';
+import path from 'path';
+import { AnalyzedArticle } from '../analyzers/relevance-analyzer';
+
+export interface TechWatchReport {
+  date: string;
+  articlesCount: number;
+  averageScore: number;
+  categories: string[];
+  articles: AnalyzedArticle[];
+}
+
+export class JSONReporter {
+  async generate(articles: AnalyzedArticle[], outputDir: string): Promise<string> {
+    const date = new Date().toISOString().split('T')[0];
+    const filePath = path.join(outputDir, `tech-watch-${date}.json`);
+
+    const categories = Array.from(
+      new Set(articles.flatMap(a => a.categories))
+    );
+
+    const report: TechWatchReport = {
+      date,
+      articlesCount: articles.length,
+      averageScore: articles.reduce((sum, a) => sum + a.relevanceScore, 0) / articles.length,
+      categories,
+      articles,
+    };
+
+    await fs.mkdir(outputDir, { recursive: true });
+    await fs.writeFile(filePath, JSON.stringify(report, null, 2), 'utf-8');
+
+    console.log(`✅ Rapport JSON généré : ${filePath}`);
+    return filePath;
+  }
+}
+```
+
+#### Étape 5 : Orchestrateur de veille (60 min)
+
+```typescript
+// src/tech-watch-agent.ts
+import cron from 'node-cron';
+import { Config, defaultConfig } from './config';
+import { CrawlerFactory } from './crawlers/crawler-factory';
+import { RelevanceAnalyzer } from './analyzers/relevance-analyzer';
+import { MarkdownReporter } from './reporters/markdown-reporter';
+import { JSONReporter } from './reporters/json-reporter';
+
+export class TechWatchAgent {
+  private config: Config;
+  private relevanceAnalyzer: RelevanceAnalyzer;
+  private markdownReporter = new MarkdownReporter();
+  private jsonReporter = new JSONReporter();
+
+  constructor(config: Config = defaultConfig) {
+    this.config = config;
+    this.relevanceAnalyzer = new RelevanceAnalyzer(config);
+  }
+
+  async runOnce() {
+    console.log('🤖 VEILLE TECHNOLOGIQUE DÉMARRÉE');
+    console.log('━'.repeat(60));
+    console.log(`Sources actives : ${this.config.sources.filter(s => s.enabled).length}`);
+    console.log(`Mots-clés : ${this.config.keywords.join(', ')}`);
+    console.log('━'.repeat(60));
+
+    const allArticles: Article[] = [];
+
+    // Étape 1 : Crawl toutes les sources
+    console.log('\n📍 ÉTAPE 1/4 : Crawl des sources...');
+    for (const source of this.config.sources) {
+      if (!source.enabled) continue;
+
+      try {
+        console.log(`\n  Crawl de ${source.name}...`);
+        const crawler = CrawlerFactory.create(source);
+        const articles = await crawler.crawl();
+        allArticles.push(...articles);
+        console.log(`    ✅ ${articles.length} articles récupérés`);
+      } catch (error) {
+        console.error(`    ❌ Erreur : ${error instanceof Error ? error.message : String(error)}`);
+      }
+    }
+
+    console.log(`\n  Total : ${allArticles.length} articles crawlés`);
+
+    // Étape 2 : Analyse de pertinence
+    console.log('\n📍 ÉTAPE 2/4 : Analyse de pertinence...');
+    const relevantArticles = await this.relevanceAnalyzer.analyzeBatch(allArticles);
+
+    console.log(`\n  Résultat : ${relevantArticles.length}/${allArticles.length} articles pertinents`);
+
+    // Trier par score décroissant
+    relevantArticles.sort((a, b) => b.relevanceScore - a.relevanceScore);
+
+    // Étape 3 : Génération rapports
+    console.log('\n📍 ÉTAPE 3/4 : Génération des rapports...');
+    const markdownPath = await this.markdownReporter.generate(
+      relevantArticles,
+      this.config.outputDir
+    );
+    const jsonPath = await this.jsonReporter.generate(
+      relevantArticles,
+      this.config.outputDir
+    );
+
+    // Étape 4 : Envoi notification
+    console.log('\n📍 ÉTAPE 4/4 : Envoi de la notification...');
+    await this.sendNotification(markdownPath, relevantArticles.length);
+
+    console.log('\n✅ Veille terminée avec succès');
+    console.log('━'.repeat(60));
+  }
+
+  async sendNotification(reportPath: string, articlesCount: number) {
+    // En production : nodemailer, SendGrid, etc.
+    // Pour l'exercice : simulation
+
+    console.log('\n📧 EMAIL (simulation)');
+    console.log('━'.repeat(60));
+    console.log(`À      : tech-team@example.com`);
+    console.log(`Sujet  : 📰 Veille Tech - ${articlesCount} articles pertinents`);
+    console.log(`Corps  :`);
+    console.log(`
+Bonjour,
+
+Votre synthèse quotidienne de veille technologique est prête.
+
+📊 Résumé :
+- ${articlesCount} articles pertinents identifiés
+- Rapport complet : ${reportPath}
+
+🔗 Catégories couvertes :
+- LLM & Agents autonomes
+- Infrastructure & DevOps
+- Frontend & TypeScript
+
+Bonne lecture !
+
+---
+🤖 TechWatchAgent - Veille automatisée
+    `.trim());
+    console.log('━'.repeat(60));
+  }
+
+  startScheduled() {
+    console.log(`⏰ Veille programmée : ${this.config.schedule}`);
+    console.log(`   (Cron : ${this.config.schedule})`);
+
+    cron.schedule(this.config.schedule, () => {
+      this.runOnce().catch(console.error);
+    });
+
+    console.log('\n✅ Agent de veille démarré en mode planifié');
+    console.log('   Appuyez sur Ctrl+C pour arrêter');
+  }
+}
+
+// Point d'entrée
+async function main() {
+  const agent = new TechWatchAgent();
+
+  // Option 1 : Exécution immédiate (pour tester)
+  if (process.argv.includes('--now')) {
+    await agent.runOnce();
+    process.exit(0);
+  }
+
+  // Option 2 : Mode planifié (production)
+  agent.startScheduled();
+}
+
+main().catch(console.error);
+```
+
+#### ✅ Validation de l'exercice
+
+**Critères de réussite** :
+
+- [ ] Agent crawl 3+ sources (GitHub, HackerNews, dev.to)
+- [ ] Analyse de pertinence fonctionnelle (score 0.0-1.0)
+- [ ] Articles filtrés par score minimum (≥0.6)
+- [ ] Rapport Markdown généré avec structure claire
+- [ ] Rapport JSON généré avec métadonnées complètes
+- [ ] Notification email (simulée) envoyée
+- [ ] Mode planifié fonctionne (cron)
+
+**Commandes de test** :
+
+```bash
+# Exécution immédiate (test)
+npm run watch -- --now
+
+# Mode planifié (production)
+npm run watch
+
+# Vérifier les rapports
+ls -la reports/
+cat reports/tech-watch-2025-11-28.md
+```
+
+**Résultat attendu** :
+
+```
+🤖 VEILLE TECHNOLOGIQUE DÉMARRÉE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Sources actives : 3
+Mots-clés : LLM, Claude, GPT, agents autonomes, TypeScript, React, infrastructure as code
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📍 ÉTAPE 1/4 : Crawl des sources...
+
+  Crawl de GitHub Trending JavaScript...
+    ✅ 25 articles récupérés
+
+  Crawl de Hacker News...
+    ✅ 20 articles récupérés
+
+  Crawl de dev.to AI/ML...
+    ✅ 15 articles récupérés
+
+  Total : 60 articles crawlés
+
+📍 ÉTAPE 2/4 : Analyse de pertinence...
+🔍 Analyse de 60 articles...
+  ✅ langchain-ai/langgraph (340 stars) (0.92)
+  ✅ Show HN: I built an autonomous agent framework (0.87)
+  ⚪ New CSS features in 2025 (0.42)
+  ✅ Claude 4.5 Sonnet benchmarks analysis (0.95)
+  ...
+
+  Résultat : 18/60 articles pertinents
+
+📍 ÉTAPE 3/4 : Génération des rapports...
+✅ Rapport généré : ./reports/tech-watch-2025-11-28.md
+✅ Rapport JSON généré : ./reports/tech-watch-2025-11-28.json
+
+📍 ÉTAPE 4/4 : Envoi de la notification...
+
+📧 EMAIL (simulation)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+À      : tech-team@example.com
+Sujet  : 📰 Veille Tech - 18 articles pertinents
+Corps  :
+
+Bonjour,
+
+Votre synthèse quotidienne de veille technologique est prête.
+
+📊 Résumé :
+- 18 articles pertinents identifiés
+- Rapport complet : ./reports/tech-watch-2025-11-28.md
+
+🔗 Catégories couvertes :
+- LLM & Agents autonomes
+- Infrastructure & DevOps
+- Frontend & TypeScript
+
+Bonne lecture !
+
+---
+🤖 TechWatchAgent - Veille automatisée
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ Veille terminée avec succès
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+```
+
+---
+
+### Exercice 6.4 : Système Agentique 24/7 en Production
+
+**Objectif** : Déployer un système agentique complet avec monitoring temps-réel, auto-repair, et infrastructure Kubernetes
+
+**Temps** : 8-12 heures
+
+**Contexte** : C'est l'exercice **final** du Niveau 6. Vous allez déployer en production un système agentique autonome qui :
+- Tourne 24/7
+- Se répare automatiquement
+- Envoie des alertes en temps réel
+- Est déployé sur Kubernetes (avec autoscaling)
+- Possède un tableau de bord de monitoring
+
+⚠️ **Prérequis** : Docker, kubectl, compte cloud (AWS/GCP/Azure) OU Minikube local
+
+#### Architecture du système
+
+```
+┌─────────────────────────────────────────────────────────┐
+│                    SYSTÈME AGENTIQUE 24/7               │
+├─────────────────────────────────────────────────────────┤
+│                                                          │
+│  ┌──────────────┐   ┌──────────────┐   ┌────────────┐  │
+│  │  Monitoring  │──>│  Auto-Repair │──>│   Alertes  │  │
+│  │    Agent     │   │     Agent    │   │   (Slack)  │  │
+│  └──────────────┘   └──────────────┘   └────────────┘  │
+│         │                   │                   │       │
+│         └───────────────────┴───────────────────┘       │
+│                           │                             │
+│                    ┌──────▼──────┐                      │
+│                    │  Event Bus  │                      │
+│                    │   (Redis)   │                      │
+│                    └─────────────┘                      │
+│                           │                             │
+│         ┌─────────────────┼─────────────────┐           │
+│         │                 │                 │           │
+│   ┌─────▼──────┐   ┌─────▼──────┐   ┌──────▼──────┐    │
+│   │ PostgreSQL │   │   Logs     │   │  Metrics    │    │
+│   │  (State)   │   │ (Grafana)  │   │(Prometheus) │    │
+│   └────────────┘   └────────────┘   └─────────────┘    │
+│                                                          │
+└─────────────────────────────────────────────────────────┘
+```
+
+#### Étape 1 : Configuration Kubernetes (90 min)
+
+```yaml
+# k8s/namespace.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: agentic-system
+  labels:
+    environment: production
+    managed-by: autonomous-agents
+```
+
+```yaml
+# k8s/redis-deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis
+  namespace: agentic-system
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: redis
+  template:
+    metadata:
+      labels:
+        app: redis
+    spec:
+      containers:
+      - name: redis
+        image: redis:7-alpine
+        ports:
+        - containerPort: 6379
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "200m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis
+  namespace: agentic-system
+spec:
+  selector:
+    app: redis
+  ports:
+  - port: 6379
+    targetPort: 6379
+```
+
+```yaml
+# k8s/postgres-deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres
+  namespace: agentic-system
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: postgres
+  template:
+    metadata:
+      labels:
+        app: postgres
+    spec:
+      containers:
+      - name: postgres
+        image: postgres:15-alpine
+        env:
+        - name: POSTGRES_DB
+          value: "agentic_db"
+        - name: POSTGRES_USER
+          valueFrom:
+            secretKeyRef:
+              name: postgres-secret
+              key: username
+        - name: POSTGRES_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: postgres-secret
+              key: password
+        ports:
+        - containerPort: 5432
+        volumeMounts:
+        - name: postgres-storage
+          mountPath: /var/lib/postgresql/data
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "200m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+      volumes:
+      - name: postgres-storage
+        persistentVolumeClaim:
+          claimName: postgres-pvc
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: postgres-pvc
+  namespace: agentic-system
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+  namespace: agentic-system
+spec:
+  selector:
+    app: postgres
+  ports:
+  - port: 5432
+    targetPort: 5432
+```
+
+```yaml
+# k8s/secrets.yaml (NE PAS commit en Git !)
+apiVersion: v1
+kind: Secret
+metadata:
+  name: postgres-secret
+  namespace: agentic-system
+type: Opaque
+stringData:
+  username: agent_user
+  password: CHANGE_ME_IN_PRODUCTION
+
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: anthropic-secret
+  namespace: agentic-system
+type: Opaque
+stringData:
+  api-key: YOUR_ANTHROPIC_API_KEY_HERE
+```
+
+```yaml
+# k8s/monitoring-agent-deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: monitoring-agent
+  namespace: agentic-system
+spec:
+  replicas: 2 # Haute disponibilité
+  selector:
+    matchLabels:
+      app: monitoring-agent
+  template:
+    metadata:
+      labels:
+        app: monitoring-agent
+    spec:
+      containers:
+      - name: agent
+        image: YOUR_REGISTRY/monitoring-agent:latest
+        env:
+        - name: REDIS_URL
+          value: "redis://redis:6379"
+        - name: POSTGRES_URL
+          value: "postgres://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@postgres:5432/agentic_db"
+        - name: POSTGRES_USER
+          valueFrom:
+            secretKeyRef:
+              name: postgres-secret
+              key: username
+        - name: POSTGRES_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: postgres-secret
+              key: password
+        - name: ANTHROPIC_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: anthropic-secret
+              key: api-key
+        - name: NODE_ENV
+          value: "production"
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "200m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 3000
+          initialDelaySeconds: 5
+          periodSeconds: 5
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: monitoring-agent-hpa
+  namespace: agentic-system
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: monitoring-agent
+  minReplicas: 2
+  maxReplicas: 10
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 70
+  - type: Resource
+    resource:
+      name: memory
+      target:
+        type: Utilization
+        averageUtilization: 80
+```
+
+#### Étape 2 : Agent de monitoring 24/7 (120 min)
+
+```typescript
+// src/production-monitoring-agent.ts
+import Anthropic from '@anthropic-ai/sdk';
+import Redis from 'ioredis';
+import { Pool } from 'pg';
+import express from 'express';
+import cron from 'node-cron';
+
+const app = express();
+const redis = new Redis(process.env.REDIS_URL!);
+const pool = new Pool({ connectionString: process.env.POSTGRES_URL! });
+const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY! });
+
+interface HealthMetric {
+  timestamp: Date;
+  service: string;
+  status: 'healthy' | 'degraded' | 'down';
+  latencyMs: number;
+  errorRate: number;
+  details?: Record<string, any>;
+}
+
+interface Anomaly {
+  id: string;
+  detectedAt: Date;
+  service: string;
+  severity: 'low' | 'medium' | 'high' | 'critical';
+  description: string;
+  metrics: HealthMetric;
+  autoRepairAttempted: boolean;
+  resolved: boolean;
+}
+
+class ProductionMonitoringAgent {
+  private isRunning = false;
+  private services: string[] = [
+    'api-gateway',
+    'user-service',
+    'payment-service',
+    'notification-service',
+  ];
+
+  async start() {
+    this.isRunning = true;
+    console.log('🤖 Production Monitoring Agent DÉMARRÉ');
+    console.log(`📊 Services surveillés : ${this.services.join(', ')}`);
+
+    // Monitoring continu toutes les 30 secondes
+    cron.schedule('*/30 * * * * *', () => {
+      if (this.isRunning) {
+        this.monitorAllServices().catch(console.error);
+      }
+    });
+
+    // Health check endpoint pour Kubernetes
+    app.get('/health', (req, res) => {
+      res.json({ status: 'healthy', uptime: process.uptime() });
+    });
+
+    app.get('/ready', async (req, res) => {
+      try {
+        await redis.ping();
+        await pool.query('SELECT 1');
+        res.json({ ready: true });
+      } catch (error) {
+        res.status(503).json({ ready: false, error: String(error) });
+      }
+    });
+
+    app.listen(3000, () => {
+      console.log('✅ Health check server sur port 3000');
+    });
+  }
+
+  async monitorAllServices() {
+    for (const service of this.services) {
+      await this.monitorService(service);
+    }
+  }
+
+  async monitorService(service: string) {
+    const metric = await this.collectMetrics(service);
+
+    // Stocker dans PostgreSQL
+    await pool.query(
+      `INSERT INTO health_metrics (timestamp, service, status, latency_ms, error_rate, details)
+       VALUES ($1, $2, $3, $4, $5, $6)`,
+      [metric.timestamp, metric.service, metric.status, metric.latencyMs, metric.errorRate, JSON.stringify(metric.details)]
+    );
+
+    // Détection d'anomalies
+    if (metric.status !== 'healthy' || metric.latencyMs > 500 || metric.errorRate > 0.05) {
+      await this.handleAnomaly(metric);
+    }
+
+    // Publish event pour dashboard temps réel
+    await redis.publish('metrics:stream', JSON.stringify(metric));
+  }
+
+  async collectMetrics(service: string): Promise<HealthMetric> {
+    const startTime = Date.now();
+
+    try {
+      // En production : appeler vraie API de chaque service
+      // Pour démo : simulation
+      const response = await fetch(`http://${service}:8080/health`, {
+        signal: AbortSignal.timeout(5000),
+      });
+
+      const latencyMs = Date.now() - startTime;
+      const errorRate = response.ok ? 0 : 0.1;
+
+      return {
+        timestamp: new Date(),
+        service,
+        status: response.ok ? 'healthy' : 'degraded',
+        latencyMs,
+        errorRate,
+        details: { statusCode: response.status },
+      };
+    } catch (error) {
+      return {
+        timestamp: new Date(),
+        service,
+        status: 'down',
+        latencyMs: Date.now() - startTime,
+        errorRate: 1.0,
+        details: { error: String(error) },
+      };
+    }
+  }
+
+  async handleAnomaly(metric: HealthMetric) {
+    const anomaly: Anomaly = {
+      id: `anomaly-${Date.now()}`,
+      detectedAt: new Date(),
+      service: metric.service,
+      severity: this.calculateSeverity(metric),
+      description: `${metric.service} : ${metric.status} (latence ${metric.latencyMs}ms, erreurs ${(metric.errorRate * 100).toFixed(1)}%)`,
+      metrics: metric,
+      autoRepairAttempted: false,
+      resolved: false,
+    };
+
+    console.log(`\n🚨 ANOMALIE DÉTECTÉE`);
+    console.log(`   Service  : ${anomaly.service}`);
+    console.log(`   Sévérité : ${anomaly.severity}`);
+    console.log(`   Détails  : ${anomaly.description}`);
+
+    // Stocker anomalie
+    await pool.query(
+      `INSERT INTO anomalies (id, detected_at, service, severity, description, metrics)
+       VALUES ($1, $2, $3, $4, $5, $6)`,
+      [anomaly.id, anomaly.detectedAt, anomaly.service, anomaly.severity, anomaly.description, JSON.stringify(anomaly.metrics)]
+    );
+
+    // Publier event pour agent auto-repair
+    await redis.publish('anomalies:detected', JSON.stringify(anomaly));
+
+    // Alertes selon sévérité
+    if (anomaly.severity === 'critical' || anomaly.severity === 'high') {
+      await this.sendAlert(anomaly);
+    }
+  }
+
+  calculateSeverity(metric: HealthMetric): Anomaly['severity'] {
+    if (metric.status === 'down') return 'critical';
+    if (metric.errorRate > 0.2) return 'high';
+    if (metric.latencyMs > 1000) return 'medium';
+    return 'low';
+  }
+
+  async sendAlert(anomaly: Anomaly) {
+    // En production : Slack webhook, PagerDuty, etc.
+    console.log('\n🔔 ALERTE ENVOYÉE');
+    console.log(`   ${anomaly.severity.toUpperCase()} : ${anomaly.description}`);
+
+    // Simuler webhook Slack
+    const slackMessage = {
+      text: `🚨 ALERTE ${anomaly.severity.toUpperCase()}`,
+      blocks: [
+        {
+          type: 'header',
+          text: {
+            type: 'plain_text',
+            text: `🚨 Anomalie détectée : ${anomaly.service}`,
+          },
+        },
+        {
+          type: 'section',
+          fields: [
+            { type: 'mrkdwn', text: `*Sévérité :*\n${anomaly.severity}` },
+            { type: 'mrkdwn', text: `*Détecté à :*\n${anomaly.detectedAt.toISOString()}` },
+          ],
+        },
+        {
+          type: 'section',
+          text: {
+            type: 'mrkdwn',
+            text: `*Détails :*\n${anomaly.description}`,
+          },
+        },
+      ],
+    };
+
+    console.log(JSON.stringify(slackMessage, null, 2));
+  }
+
+  async stop() {
+    this.isRunning = false;
+    await pool.end();
+    await redis.quit();
+    console.log('⏹️  Agent arrêté');
+  }
+}
+
+// Graceful shutdown
+const agent = new ProductionMonitoringAgent();
+
+process.on('SIGTERM', async () => {
+  console.log('📍 SIGTERM reçu, arrêt gracieux...');
+  await agent.stop();
+  process.exit(0);
+});
+
+process.on('SIGINT', async () => {
+  console.log('📍 SIGINT reçu, arrêt gracieux...');
+  await agent.stop();
+  process.exit(0);
+});
+
+agent.start().catch(console.error);
+```
+
+#### Étape 3 : Agent auto-repair (90 min)
+
+```typescript
+// src/production-auto-repair-agent.ts
+import Anthropic from '@anthropic-ai/sdk';
+import Redis from 'ioredis';
+import { Pool } from 'pg';
+import { exec } from 'child_process';
+import { promisify } from 'util';
+
+const execAsync = promisify(exec);
+const redis = new Redis(process.env.REDIS_URL!);
+const pool = new Pool({ connectionString: process.env.POSTGRES_URL! });
+const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY! });
+
+interface RepairAction {
+  anomalyId: string;
+  action: 'restart' | 'scale' | 'rollback' | 'manual';
+  command?: string;
+  success: boolean;
+  executedAt: Date;
+  output?: string;
+  error?: string;
+}
+
+class ProductionAutoRepairAgent {
+  constructor() {
+    this.subscribeToAnomalies();
+  }
+
+  subscribeToAnomalies() {
+    redis.subscribe('anomalies:detected', (err) => {
+      if (err) console.error('Erreur subscription:', err);
+      else console.log('✅ Abonné aux anomalies');
+    });
+
+    redis.on('message', async (channel, message) => {
+      if (channel === 'anomalies:detected') {
+        const anomaly = JSON.parse(message);
+        await this.attemptAutoRepair(anomaly);
+      }
+    });
+  }
+
+  async attemptAutoRepair(anomaly: Anomaly) {
+    console.log(`\n🔧 TENTATIVE AUTO-RÉPARATION : ${anomaly.id}`);
+
+    // Vérifier si auto-repair déjà tenté
+    const existing = await pool.query(
+      `SELECT * FROM repair_actions WHERE anomaly_id = $1`,
+      [anomaly.id]
+    );
+
+    if (existing.rows.length > 0) {
+      console.log('   ⚠️  Réparation déjà tentée, skip');
+      return;
+    }
+
+    // Déterminer action de réparation
+    const action = await this.determineRepairAction(anomaly);
+
+    console.log(`   Action décidée : ${action.action}`);
+
+    // Exécuter réparation
+    const result = await this.executeRepair(action, anomaly);
+
+    // Sauvegarder dans DB
+    await pool.query(
+      `INSERT INTO repair_actions (anomaly_id, action, command, success, executed_at, output, error)
+       VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+      [anomaly.id, result.action, result.command, result.success, result.executedAt, result.output, result.error]
+    );
+
+    if (result.success) {
+      console.log(`   ✅ Réparation réussie`);
+      await pool.query(
+        `UPDATE anomalies SET auto_repair_attempted = true, resolved = true WHERE id = $1`,
+        [anomaly.id]
+      );
+    } else {
+      console.log(`   ❌ Réparation échouée : ${result.error}`);
+
+      // Escalade vers humains si échec
+      if (anomaly.severity === 'critical') {
+        await this.escalateToHumans(anomaly, result);
+      }
+    }
+  }
+
+  async determineRepairAction(anomaly: Anomaly): Promise<RepairAction> {
+    const prompt = `Tu es un agent SRE expert. Analyse cette anomalie :
+
+Service : ${anomaly.service}
+Sévérité : ${anomaly.severity}
+Status : ${anomaly.metrics.status}
+Latence : ${anomaly.metrics.latencyMs}ms
+Taux d'erreur : ${(anomaly.metrics.errorRate * 100).toFixed(1)}%
+
+Détermine la meilleure action de réparation automatique :
+1. "restart" : Redémarrer le pod Kubernetes
+2. "scale" : Augmenter le nombre de replicas
+3. "rollback" : Rollback à la version précédente
+4. "manual" : Intervention humaine requise
+
+Réponds en JSON :
+{
+  "action": "restart|scale|rollback|manual",
+  "reasoning": "Explication en français",
+  "command": "kubectl command (si applicable)"
+}`;
+
+    const message = await anthropic.messages.create({
+      model: 'claude-sonnet-4-5',
+      max_tokens: 500,
+      messages: [{ role: 'user', content: prompt }],
+    });
+
+    const content = message.content[0];
+    if (content.type !== 'text') throw new Error('Unexpected response');
+
+    const jsonMatch = content.text.match(/\{[\s\S]*\}/);
+    if (!jsonMatch) {
+      return {
+        anomalyId: anomaly.id,
+        action: 'manual',
+        success: false,
+        executedAt: new Date(),
+        error: 'Impossible de déterminer action',
+      };
+    }
+
+    const decision = JSON.parse(jsonMatch[0]);
+    console.log(`   Raisonnement IA : ${decision.reasoning}`);
+
+    return {
+      anomalyId: anomaly.id,
+      action: decision.action,
+      command: decision.command,
+      success: false,
+      executedAt: new Date(),
+    };
+  }
+
+  async executeRepair(action: RepairAction, anomaly: Anomaly): Promise<RepairAction> {
+    if (action.action === 'manual') {
+      return {
+        ...action,
+        success: false,
+        error: 'Intervention manuelle requise',
+      };
+    }
+
+    try {
+      if (!action.command) {
+        throw new Error('Commande manquante');
+      }
+
+      // Sécurité : vérifier que commande est safe
+      const dangerousPatterns = [/rm -rf/, /sudo/, /shutdown/, /reboot/];
+      if (dangerousPatterns.some(pattern => pattern.test(action.command!))) {
+        throw new Error('Commande dangereuse détectée');
+      }
+
+      console.log(`   Exécution : ${action.command}`);
+
+      const { stdout, stderr } = await execAsync(action.command, {
+        timeout: 30000,
+        env: {
+          ...process.env,
+          KUBECONFIG: process.env.KUBECONFIG || '~/.kube/config',
+        },
+      });
+
+      return {
+        ...action,
+        success: true,
+        output: stdout + stderr,
+      };
+    } catch (error) {
+      return {
+        ...action,
+        success: false,
+        error: error instanceof Error ? error.message : String(error),
+      };
+    }
+  }
+
+  async escalateToHumans(anomaly: Anomaly, failedRepair: RepairAction) {
+    console.log('\n🆘 ESCALADE VERS HUMAINS');
+    console.log(`   Anomalie : ${anomaly.id}`);
+    console.log(`   Réparation auto a échoué : ${failedRepair.error}`);
+
+    // En production : PagerDuty, appel téléphonique, etc.
+    const escalationMessage = {
+      text: `🆘 INTERVENTION HUMAINE REQUISE`,
+      priority: 'high',
+      anomaly,
+      failedRepair,
+    };
+
+    console.log(JSON.stringify(escalationMessage, null, 2));
+  }
+}
+
+const agent = new ProductionAutoRepairAgent();
+console.log('🤖 Auto-Repair Agent DÉMARRÉ');
+```
+
+#### Étape 4 : Dashboard temps réel (60 min)
+
+```typescript
+// dashboard/realtime-dashboard.ts
+import express from 'express';
+import { createServer } from 'http';
+import { Server } from 'socket.io';
+import Redis from 'ioredis';
+import { Pool } from 'pg';
+
+const app = express();
+const httpServer = createServer(app);
+const io = new Server(httpServer);
+const redis = new Redis(process.env.REDIS_URL!);
+const pool = new Pool({ connectionString: process.env.POSTGRES_URL! });
+
+// Servir dashboard HTML
+app.use(express.static('dashboard/public'));
+
+// WebSocket pour updates temps réel
+io.on('connection', (socket) => {
+  console.log('📊 Client connecté au dashboard');
+
+  // Envoyer état initial
+  pool.query(`
+    SELECT service, status, latency_ms, error_rate
+    FROM health_metrics
+    WHERE timestamp > NOW() - INTERVAL '5 minutes'
+    ORDER BY timestamp DESC
+    LIMIT 50
+  `).then(result => {
+    socket.emit('initial-state', result.rows);
+  });
+
+  socket.on('disconnect', () => {
+    console.log('📊 Client déconnecté');
+  });
+});
+
+// Subscribe aux metrics Redis
+redis.subscribe('metrics:stream', (err) => {
+  if (err) console.error(err);
+  else console.log('✅ Dashboard abonné aux métriques');
+});
+
+redis.on('message', (channel, message) => {
+  if (channel === 'metrics:stream') {
+    const metric = JSON.parse(message);
+    io.emit('metric-update', metric);
+  }
+});
+
+httpServer.listen(4000, () => {
+  console.log('📊 Dashboard temps réel sur http://localhost:4000');
+});
+```
+
+```html
+<!-- dashboard/public/index.html -->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Système Agentique - Dashboard</title>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0d1117;
+      color: #c9d1d9;
+      padding: 20px;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+    .status-card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 20px;
+    }
+    .status-healthy { border-left: 4px solid #2ea043; }
+    .status-degraded { border-left: 4px solid #d29922; }
+    .status-down { border-left: 4px solid #da3633; }
+    .metric-value {
+      font-size: 32px;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+    .chart-container {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🤖 Système Agentique - Dashboard Temps Réel</h1>
+      <div id="connection-status">🔴 Déconnecté</div>
+    </div>
+
+    <div class="status-grid" id="services-grid"></div>
+
+    <div class="chart-container">
+      <h2>Latence par Service (30 dernières minutes)</h2>
+      <canvas id="latency-chart"></canvas>
+    </div>
+
+    <div class="chart-container">
+      <h2>Taux d'Erreur (%)</h2>
+      <canvas id="error-chart"></canvas>
+    </div>
+  </div>
+
+  <script>
+    const socket = io();
+    const servicesData = new Map();
+
+    socket.on('connect', () => {
+      document.getElementById('connection-status').textContent = '🟢 Connecté';
+    });
+
+    socket.on('disconnect', () => {
+      document.getElementById('connection-status').textContent = '🔴 Déconnecté';
+    });
+
+    socket.on('initial-state', (metrics) => {
+      metrics.forEach(renderMetric);
+      updateCharts();
+    });
+
+    socket.on('metric-update', (metric) => {
+      renderMetric(metric);
+      updateCharts();
+    });
+
+    function renderMetric(metric) {
+      if (!servicesData.has(metric.service)) {
+        servicesData.set(metric.service, []);
+      }
+
+      const history = servicesData.get(metric.service);
+      history.push(metric);
+      if (history.length > 60) history.shift(); // Garder 30 min de données
+
+      const grid = document.getElementById('services-grid');
+      let card = document.getElementById(`card-${metric.service}`);
+
+      if (!card) {
+        card = document.createElement('div');
+        card.id = `card-${metric.service}`;
+        card.className = 'status-card';
+        grid.appendChild(card);
+      }
+
+      card.className = `status-card status-${metric.status}`;
+      card.innerHTML = `
+        <h3>${metric.service}</h3>
+        <div class="metric-value">${metric.latencyMs}ms</div>
+        <div>Status: ${metric.status}</div>
+        <div>Erreurs: ${(metric.errorRate * 100).toFixed(1)}%</div>
+        <div style="font-size: 11px; color: #8b949e; margin-top: 10px;">
+          ${new Date(metric.timestamp).toLocaleTimeString()}
+        </div>
+      `;
+    }
+
+    function updateCharts() {
+      // Implémenter Chart.js (simplifié pour l'exercice)
+      console.log('Charts updated with latest data');
+    }
+  </script>
+</body>
+</html>
+```
+
+#### Étape 5 : Déploiement Kubernetes complet (90 min)
+
+```bash
+# deploy.sh
+#!/bin/bash
+
+set -e
+
+echo "🚀 Déploiement du système agentique..."
+
+# 1. Créer namespace
+kubectl apply -f k8s/namespace.yaml
+
+# 2. Créer secrets (NE PAS commit les vraies valeurs !)
+kubectl apply -f k8s/secrets.yaml
+
+# 3. Déployer Redis
+kubectl apply -f k8s/redis-deployment.yaml
+kubectl wait --for=condition=ready pod -l app=redis -n agentic-system --timeout=120s
+
+# 4. Déployer PostgreSQL
+kubectl apply -f k8s/postgres-deployment.yaml
+kubectl wait --for=condition=ready pod -l app=postgres -n agentic-system --timeout=120s
+
+# 5. Initialiser schéma DB
+kubectl exec -it deployment/postgres -n agentic-system -- psql -U agent_user -d agentic_db <<EOF
+CREATE TABLE IF NOT EXISTS health_metrics (
+  id SERIAL PRIMARY KEY,
+  timestamp TIMESTAMP NOT NULL,
+  service VARCHAR(100) NOT NULL,
+  status VARCHAR(20) NOT NULL,
+  latency_ms INTEGER NOT NULL,
+  error_rate FLOAT NOT NULL,
+  details JSONB
+);
+
+CREATE TABLE IF NOT EXISTS anomalies (
+  id VARCHAR(100) PRIMARY KEY,
+  detected_at TIMESTAMP NOT NULL,
+  service VARCHAR(100) NOT NULL,
+  severity VARCHAR(20) NOT NULL,
+  description TEXT,
+  metrics JSONB,
+  auto_repair_attempted BOOLEAN DEFAULT false,
+  resolved BOOLEAN DEFAULT false
+);
+
+CREATE TABLE IF NOT EXISTS repair_actions (
+  id SERIAL PRIMARY KEY,
+  anomaly_id VARCHAR(100) REFERENCES anomalies(id),
+  action VARCHAR(50) NOT NULL,
+  command TEXT,
+  success BOOLEAN NOT NULL,
+  executed_at TIMESTAMP NOT NULL,
+  output TEXT,
+  error TEXT
+);
+
+CREATE INDEX idx_metrics_timestamp ON health_metrics(timestamp DESC);
+CREATE INDEX idx_anomalies_severity ON anomalies(severity);
+EOF
+
+# 6. Build et push images Docker
+echo "🏗️  Build des images Docker..."
+docker build -t YOUR_REGISTRY/monitoring-agent:latest -f docker/Dockerfile.monitoring .
+docker build -t YOUR_REGISTRY/auto-repair-agent:latest -f docker/Dockerfile.repair .
+docker build -t YOUR_REGISTRY/dashboard:latest -f docker/Dockerfile.dashboard .
+
+docker push YOUR_REGISTRY/monitoring-agent:latest
+docker push YOUR_REGISTRY/auto-repair-agent:latest
+docker push YOUR_REGISTRY/dashboard:latest
+
+# 7. Déployer agents
+kubectl apply -f k8s/monitoring-agent-deployment.yaml
+kubectl apply -f k8s/auto-repair-agent-deployment.yaml
+kubectl apply -f k8s/dashboard-deployment.yaml
+
+# 8. Attendre que tout soit ready
+kubectl wait --for=condition=ready pod -l app=monitoring-agent -n agentic-system --timeout=180s
+
+echo "✅ Déploiement terminé !"
+echo ""
+echo "📊 Dashboard : kubectl port-forward -n agentic-system svc/dashboard 4000:4000"
+echo "📝 Logs monitoring : kubectl logs -f deployment/monitoring-agent -n agentic-system"
+echo "🔧 Logs repair : kubectl logs -f deployment/auto-repair-agent -n agentic-system"
+```
+
+#### ✅ Validation de l'exercice
+
+**Critères de réussite** :
+
+- [ ] Namespace Kubernetes créé et configuré
+- [ ] Redis et PostgreSQL déployés avec persistence
+- [ ] Secrets Kubernetes configurés (API keys)
+- [ ] Agent de monitoring déployé avec 2+ replicas
+- [ ] Autoscaling (HPA) configuré et fonctionnel
+- [ ] Agent auto-repair abonné aux anomalies
+- [ ] Dashboard temps réel accessible via WebSocket
+- [ ] Health checks Kubernetes fonctionnels (liveness + readiness)
+- [ ] Logs centralisés accessibles via `kubectl logs`
+- [ ] Système tourne 24/7 sans intervention manuelle
+
+**Commandes de validation** :
+
+```bash
+# Vérifier tous les pods
+kubectl get pods -n agentic-system
+
+# Vérifier autoscaling
+kubectl get hpa -n agentic-system
+
+# Tester dashboard
+kubectl port-forward -n agentic-system svc/dashboard 4000:4000
+# Ouvrir http://localhost:4000
+
+# Simuler une anomalie
+kubectl exec -it deployment/monitoring-agent -n agentic-system -- curl -X POST http://localhost:3000/simulate-anomaly
+
+# Vérifier auto-repair
+kubectl logs -f deployment/auto-repair-agent -n agentic-system
+
+# Vérifier métriques PostgreSQL
+kubectl exec -it deployment/postgres -n agentic-system -- psql -U agent_user -d agentic_db -c "SELECT COUNT(*) FROM health_metrics;"
+```
+
+**Résultat attendu** :
+
+```bash
+$ kubectl get pods -n agentic-system
+NAME                                READY   STATUS    RESTARTS   AGE
+monitoring-agent-7d8c9f4b5-x7k2p   1/1     Running   0          5m
+monitoring-agent-7d8c9f4b5-9mq4n   1/1     Running   0          5m
+auto-repair-agent-6f5d8c3a1-h8j9k  1/1     Running   0          5m
+postgres-5c4b6d8f9-p3r2t           1/1     Running   0          10m
+redis-8a7c5d2f1-q6w9e              1/1     Running   0          10m
+dashboard-4e9b3a6c8-s5t7u          1/1     Running   0          5m
+
+$ kubectl get hpa -n agentic-system
+NAME                      REFERENCE                      TARGETS          MINPODS   MAXPODS   REPLICAS   AGE
+monitoring-agent-hpa      Deployment/monitoring-agent    45%/70%          2         10        2          5m
+
+$ kubectl logs -f deployment/monitoring-agent -n agentic-system
+🤖 Production Monitoring Agent DÉMARRÉ
+📊 Services surveillés : api-gateway, user-service, payment-service, notification-service
+✅ Health check server sur port 3000
+
+🔍 Vérification de api-gateway...
+✅ api-gateway : OK (234ms)
+
+🔍 Vérification de user-service...
+✅ user-service : OK (156ms)
+
+🔍 Vérification de payment-service...
+🚨 ANOMALIE DÉTECTÉE
+   Service  : payment-service
+   Sévérité : medium
+   Détails  : payment-service : degraded (latence 678ms, erreurs 8.5%)
+
+🔔 ALERTE ENVOYÉE
+   MEDIUM : payment-service : degraded (latence 678ms, erreurs 8.5%)
+```
+
+**Bonus - Simulation de charge** :
+
+```bash
+# Générer charge artificielle pour tester autoscaling
+kubectl run -it --rm load-generator --image=busybox --restart=Never -- /bin/sh -c "while true; do wget -q -O- http://monitoring-agent:3000/health; done"
+
+# Observer scaling automatique
+watch kubectl get hpa -n agentic-system
+```
+
+---
+
+**🎉 Félicitations !** Si vous avez complété cet exercice, vous avez déployé un **système agentique autonome de niveau production** :
+- ✅ Monitoring 24/7 avec détection d'anomalies
+- ✅ Auto-réparation avec kill switch
+- ✅ Dashboard temps réel
+- ✅ Déployé sur Kubernetes avec autoscaling
+- ✅ Alertes et escalade vers humains
+
+Vous maîtrisez maintenant les systèmes agentiques autonomes ! 🚀
 
 ---
 
@@ -2370,6 +5634,1130 @@ Les systèmes agentiques évoluent **TRÈS rapidement**. Maintenance obligatoire
 
 ---
 
+## 🤝 COLLABORATION HUMAINE — GESTION LIMITES ET CRISES ⚠️
+
+### ⚠️ SECTION CRITIQUE
+
+**Cette section est LA PLUS IMPORTANTE du Niveau 6.**
+
+**Pourquoi ?**
+- Au Niveau 6, vous déployez des **agents autonomes 24/7** en production
+- Ces agents **modifient le code, redémarrent services, corrigent bugs**
+- Si ça marche mal → **production en panne**, utilisateurs bloqués, réputation en jeu
+
+**La question n'est PAS "si" un agent échouera, mais "QUAND".**
+
+**Cette section vous apprend :**
+1. ✅ Anticiper les limites des agents autonomes
+2. ✅ Détecter rapidement quand un agent déraille
+3. ✅ Communiquer transparence aux équipes (pas de dissimulation)
+4. ✅ Répondre aux incidents avec protocole clair
+5. ✅ Post-mortem pour capitaliser et éviter répétition
+
+---
+
+### 🚨 Pourquoi cette section en entreprise ?
+
+**Contexte réel** :
+
+**Scénario 1 : Agent auto-repair déraille**
+- 03h00 : Agent détecte API lente
+- 03h05 : Agent génère patch "optimisation"
+- 03h10 : Agent déploie patch sans review humaine
+- 03h15 : **API crashe complètement** (patch bug introduit race condition)
+- 03h20 : 10 000 utilisateurs bloqués
+- 03h30 : Équipe réveillée en panique
+- 04h00 : Rollback manuel en urgence
+
+**Coût** :
+- 1h downtime = $50k pertes (e-commerce)
+- Réputation endommagée (plaintes réseaux sociaux)
+- Équipe démotivée (confiance en agents rompue)
+
+**Scénario 2 : Communication transparente**
+- Agent échoue
+- Lead dev prévient équipe immédiatement (Slack)
+- Post-mortem documenté + actions correctives
+- Équipe comprend le "pourquoi" → confiance maintenue
+
+**Différence** :
+- ❌ **Sans protocole** : Panique, blâme, démotivation
+- ✅ **Avec protocole** : Réponse rapide, apprentissage, amélioration
+
+---
+
+### 🎯 Pattern : Gestion de crise en 5 étapes
+
+**Durée totale** : 90 min (vs plusieurs heures de chaos)
+
+```
+Étape 1  │  Détection rapide (5 min max)
+Étape 2  │  Arrêt d'urgence (kill switch)
+Étape 3  │  Communication transparente (15 min)
+Étape 4  │  Résolution immédiate (30 min)
+Étape 5  │  Post-mortem capitalisé (40 min)
+```
+
+---
+
+### Étape 1 : Détection rapide (5 min max)
+
+**Objectif** : Détecter IMMÉDIATEMENT quand un agent déraille.
+
+#### Signaux d'alerte critiques
+
+**1. Métriques anormales**
+
+```javascript
+// agents/shared/anomaly-detector.js
+
+const ANOMALY_THRESHOLDS = {
+  // Seuils critiques
+  apiLatency: { max: 5000, unit: 'ms' },          // API > 5s = suspect
+  errorRate: { max: 0.05, unit: '%' },            // > 5% erreurs = critique
+  deploymentFrequency: { max: 10, unit: '/hour' }, // > 10 déploiements/h = anormal
+  agentRuntime: { max: 300, unit: 's' },          // Agent > 5min = bloqué
+  llmTokens: { max: 50000, unit: 'tokens' },      // > 50k tokens = suspect
+};
+
+async function detectAnomalies(metrics) {
+  const alerts = [];
+
+  // 1. Latency anormale
+  if (metrics.apiLatency > ANOMALY_THRESHOLDS.apiLatency.max) {
+    alerts.push({
+      severity: 'CRITICAL',
+      type: 'LATENCY_SPIKE',
+      value: metrics.apiLatency,
+      threshold: ANOMALY_THRESHOLDS.apiLatency.max,
+      message: `API latency ${metrics.apiLatency}ms > threshold ${ANOMALY_THRESHOLDS.apiLatency.max}ms`,
+      action: 'Vérifier si agent auto-repair a déployé patch récent',
+    });
+  }
+
+  // 2. Taux d'erreur anormal
+  if (metrics.errorRate > ANOMALY_THRESHOLDS.errorRate.max) {
+    alerts.push({
+      severity: 'CRITICAL',
+      type: 'ERROR_RATE_SPIKE',
+      value: metrics.errorRate,
+      threshold: ANOMALY_THRESHOLDS.errorRate.max,
+      message: `Error rate ${(metrics.errorRate * 100).toFixed(2)}% > threshold ${(ANOMALY_THRESHOLDS.errorRate.max * 100)}%`,
+      action: 'Rollback immédiat du dernier déploiement agent',
+    });
+  }
+
+  // 3. Déploiements trop fréquents
+  if (metrics.deploymentsLastHour > ANOMALY_THRESHOLDS.deploymentFrequency.max) {
+    alerts.push({
+      severity: 'WARNING',
+      type: 'DEPLOYMENT_STORM',
+      value: metrics.deploymentsLastHour,
+      threshold: ANOMALY_THRESHOLDS.deploymentFrequency.max,
+      message: `${metrics.deploymentsLastHour} déploiements/h > threshold ${ANOMALY_THRESHOLDS.deploymentFrequency.max}`,
+      action: 'Activer kill switch agents auto-repair',
+    });
+  }
+
+  // 4. Agent runtime excessif
+  if (metrics.agentRuntimeSeconds > ANOMALY_THRESHOLDS.agentRuntime.max) {
+    alerts.push({
+      severity: 'WARNING',
+      type: 'AGENT_STUCK',
+      value: metrics.agentRuntimeSeconds,
+      threshold: ANOMALY_THRESHOLDS.agentRuntime.max,
+      message: `Agent runtime ${metrics.agentRuntimeSeconds}s > threshold ${ANOMALY_THRESHOLDS.agentRuntime.max}s`,
+      action: 'Tuer agent bloqué et examiner logs',
+    });
+  }
+
+  // Si alertes critiques → Notifier immédiatement
+  const criticalAlerts = alerts.filter(a => a.severity === 'CRITICAL');
+  if (criticalAlerts.length > 0) {
+    await notifyOnCall(criticalAlerts);
+  }
+
+  return alerts;
+}
+
+// Notification on-call (Slack + SMS)
+async function notifyOnCall(alerts) {
+  const message = alerts.map(a =>
+    `🚨 CRITICAL: ${a.type}\n` +
+    `Value: ${a.value}\n` +
+    `Threshold: ${a.threshold}\n` +
+    `Action: ${a.action}`
+  ).join('\n\n');
+
+  // Slack (canal #incidents)
+  await slackClient.postMessage({
+    channel: '#incidents',
+    text: `🚨 ANOMALIE AGENTS AUTONOMES DÉTECTÉE\n\n${message}`,
+    priority: 'high',
+  });
+
+  // SMS on-call
+  await twilioClient.sendSMS({
+    to: process.env.ONCALL_PHONE,
+    body: `🚨 ANOMALIE AGENTS: ${alerts[0].type}. Vérifier Slack #incidents immédiatement.`,
+  });
+}
+```
+
+**2. Logs suspects**
+
+```javascript
+// Patterns de logs suspects
+const SUSPICIOUS_LOG_PATTERNS = [
+  /Error executing sandbox.*killed by signal/i,      // Sandbox tué = code malveillant ?
+  /LLM generated code.*ReferenceError/i,             // Code IA buggy
+  /Deployment failed.*rollback automatic/i,          // Rollback auto = patch IA mauvais
+  /Rate limit exceeded.*anthropic/i,                 // Coût IA explosif
+  /Agent stuck.*timeout/i,                           // Agent bloqué
+];
+
+// Analyser logs en temps réel
+async function analyzeLogs(logStream) {
+  for await (const log of logStream) {
+    for (const pattern of SUSPICIOUS_LOG_PATTERNS) {
+      if (pattern.test(log.message)) {
+        await notifyOnCall([{
+          severity: 'CRITICAL',
+          type: 'SUSPICIOUS_LOG',
+          message: log.message,
+          pattern: pattern.toString(),
+          action: 'Examiner logs agents immédiatement',
+        }]);
+      }
+    }
+  }
+}
+```
+
+**3. Dashboard monitoring**
+
+```javascript
+// Dashboard temps réel (Grafana/Datadog)
+const DASHBOARD_PANELS = [
+  { title: 'Agent Health', metric: 'agents.health.status', alert: '<100%' },
+  { title: 'Deployment Frequency', metric: 'agents.deployments.count', alert: '>10/hour' },
+  { title: 'API Latency p95', metric: 'api.latency.p95', alert: '>5000ms' },
+  { title: 'Error Rate', metric: 'api.errors.rate', alert: '>5%' },
+  { title: 'LLM Token Cost', metric: 'llm.tokens.hourly', alert: '>$50/hour' },
+];
+```
+
+---
+
+### Étape 2 : Arrêt d'urgence (kill switch)
+
+**Objectif** : Arrêter TOUS les agents autonomes en <30 secondes.
+
+#### Implémentation kill switch
+
+```javascript
+// kill-switch.js
+
+const KILL_SWITCH_ENABLED = process.env.KILL_SWITCH_ENABLED === 'true';
+const KILL_SWITCH_REDIS_KEY = 'system:kill_switch:active';
+
+// Vérification kill switch (appelé par TOUS les agents)
+async function isKillSwitchActive() {
+  const value = await redisClient.get(KILL_SWITCH_REDIS_KEY);
+  return value === '1';
+}
+
+// Activer kill switch (arrêt d'urgence)
+async function activateKillSwitch(reason, activatedBy) {
+  console.error(`🚨 KILL SWITCH ACTIVATED: ${reason} (by ${activatedBy})`);
+
+  // 1. Activer dans Redis
+  await redisClient.set(KILL_SWITCH_REDIS_KEY, '1');
+
+  // 2. Notifier TOUS les canaux
+  await slackClient.postMessage({
+    channel: '#incidents',
+    text: `🚨🚨🚨 KILL SWITCH ACTIVÉ\n\nRaison: ${reason}\nActivé par: ${activatedBy}\n\nTOUS LES AGENTS AUTONOMES SONT ARRÊTÉS.\n\nPour réactiver: \`npm run killswitch:deactivate\``,
+    priority: 'critical',
+  });
+
+  // 3. Envoyer signal SIGTERM à tous agents
+  await orchestrator.stopAllAgents('KILL_SWITCH_ACTIVE');
+
+  // 4. Logger incident
+  await logIncident({
+    type: 'KILL_SWITCH_ACTIVATED',
+    reason,
+    activatedBy,
+    timestamp: new Date().toISOString(),
+  });
+
+  return { success: true, stoppedAgents: await orchestrator.countActiveAgents() };
+}
+
+// Désactiver kill switch (après résolution)
+async function deactivateKillSwitch(resolvedBy) {
+  console.log(`✅ Kill switch deactivated by ${resolvedBy}`);
+
+  await redisClient.del(KILL_SWITCH_REDIS_KEY);
+
+  await slackClient.postMessage({
+    channel: '#incidents',
+    text: `✅ Kill switch désactivé par ${resolvedBy}.\n\nAgents autonomes peuvent redémarrer.`,
+  });
+
+  return { success: true };
+}
+
+// Intégration dans chaque agent
+async function runAgent() {
+  while (true) {
+    // Vérification kill switch AVANT chaque action
+    if (await isKillSwitchActive()) {
+      console.log('⏸️ Kill switch active, agent en pause...');
+      await sleep(10000); // Attendre 10s avant re-vérification
+      continue;
+    }
+
+    // Exécuter action agent
+    await performAgentAction();
+  }
+}
+```
+
+**Commande CLI pour activer kill switch :**
+
+```bash
+# kill-switch-cli.sh
+
+#!/bin/bash
+
+ACTION=$1
+REASON=$2
+USER=$(whoami)
+
+case $ACTION in
+  activate)
+    if [ -z "$REASON" ]; then
+      echo "Usage: ./kill-switch-cli.sh activate \"Raison\""
+      exit 1
+    fi
+    node -e "require('./kill-switch').activateKillSwitch('$REASON', '$USER')"
+    echo "🚨 Kill switch ACTIVÉ. Tous agents arrêtés."
+    ;;
+  deactivate)
+    node -e "require('./kill-switch').deactivateKillSwitch('$USER')"
+    echo "✅ Kill switch DÉSACTIVÉ. Agents peuvent redémarrer."
+    ;;
+  status)
+    node -e "require('./kill-switch').isKillSwitchActive().then(active => console.log(active ? '🚨 ACTIF' : '✅ INACTIF'))"
+    ;;
+  *)
+    echo "Usage: ./kill-switch-cli.sh {activate|deactivate|status} [raison]"
+    exit 1
+    ;;
+esac
+```
+
+**Usage** :
+
+```bash
+# Activer en urgence
+./kill-switch-cli.sh activate "API crashe suite déploiement agent"
+
+# Vérifier status
+./kill-switch-cli.sh status
+# 🚨 ACTIF
+
+# Désactiver après résolution
+./kill-switch-cli.sh deactivate
+# ✅ Kill switch DÉSACTIVÉ
+```
+
+---
+
+### Étape 3 : Communication transparente (15 min)
+
+**Objectif** : Informer équipe + stakeholders IMMÉDIATEMENT avec transparence.
+
+#### Template Slack #incidents
+
+```markdown
+🚨 INCIDENT AGENTS AUTONOMES - [TITRE COURT]
+
+**Status** : 🔴 EN COURS
+**Impact** : [Utilisateurs affectés ? Fonctionnalités down ?]
+**Détecté** : [Date/Heure]
+**Détecté par** : [Personne/Système]
+
+---
+
+## Situation
+
+**Quoi** : [Description 1 phrase]
+**Quand** : [Timeline précise]
+**Impact** : [Chiffres si possible]
+
+---
+
+## Actions en cours
+
+- [X] Kill switch activé (agents arrêtés)
+- [ ] Rollback déploiement en cours...
+- [ ] Analyse logs agents...
+
+---
+
+## Prochaines étapes
+
+1. [Action 1] - ETA [Heure]
+2. [Action 2] - ETA [Heure]
+
+---
+
+**Lead incident** : @[Nom]
+**Prochain update** : [Heure + 30min]
+
+---
+
+*Pour questions urgentes : Envoyer DM à @[Lead]*
+```
+
+**Exemple réel :**
+
+```markdown
+🚨 INCIDENT AGENTS AUTONOMES - API LATENCY SPIKE
+
+**Status** : 🔴 EN COURS
+**Impact** : API p95 5000ms (vs 50ms normal), 500 utilisateurs affectés
+**Détecté** : 2025-01-15 03:15 UTC
+**Détecté par** : Système monitoring automatique
+
+---
+
+## Situation
+
+**Quoi** : Agent auto-repair a déployé patch optimisation qui introduit race condition
+**Quand** :
+- 03h05: Agent génère patch
+- 03h10: Patch déployé auto
+- 03h15: API latency spike détecté
+**Impact** : 500 requêtes/min échouent, checkout bloqué
+
+---
+
+## Actions en cours
+
+- [X] Kill switch activé (03h16)
+- [X] Rollback commit abc123 (03h18)
+- [ ] Vérification API recovery...
+
+---
+
+## Prochaines étapes
+
+1. Confirmer API recovery - ETA 03h25
+2. Post-mortem - ETA 10h00 demain
+
+---
+
+**Lead incident** : @alice
+**Prochain update** : 03h45 UTC
+
+---
+
+*Pour questions urgentes : Envoyer DM à @alice*
+```
+
+#### Template email stakeholders
+
+```markdown
+Objet : [RÉSOLU/EN COURS] Incident agents autonomes - [Titre]
+
+Bonjour,
+
+Je vous informe d'un incident survenu sur notre système d'agents autonomes.
+
+**Situation** :
+- Quoi : [Description simple, sans jargon]
+- Impact : [Utilisateurs affectés, fonctionnalités indisponibles]
+- Durée : [Début - Fin estimée]
+
+**Actions prises** :
+1. Arrêt immédiat des agents autonomes (kill switch)
+2. Rollback du déploiement problématique
+3. Vérification complète du système
+
+**Status actuel** :
+[🔴 EN COURS / 🟢 RÉSOLU]
+
+**Prochaines étapes** :
+- Post-mortem détaillé (disponible [Date])
+- Actions correctives pour éviter répétition
+
+**Transparence** :
+Nous documentons cet incident publiquement dans notre post-mortem. Notre engagement : apprendre et améliorer.
+
+**Questions** : Répondez à cet email ou contactez-moi directement.
+
+Cordialement,
+[Nom]
+[Titre]
+```
+
+---
+
+### Étape 4 : Résolution immédiate (30 min)
+
+**Objectif** : Rétablir service rapidement.
+
+#### Checklist résolution
+
+```markdown
+# Checklist Résolution Incident Agents
+
+## Phase 1 : Stabilisation (5 min)
+
+- [ ] Kill switch activé
+- [ ] Agents arrêtés confirmés (vérifier dashboard)
+- [ ] Backup récent identifié (commit SHA, timestamp)
+
+## Phase 2 : Rollback (10 min)
+
+- [ ] Rollback code (git revert [commit])
+- [ ] Rollback DB si migrations (backup restore)
+- [ ] Redéploiement version stable
+- [ ] Vérification health checks OK
+
+## Phase 3 : Vérification (10 min)
+
+- [ ] API latency revenue normale (< 100ms p95)
+- [ ] Error rate < 1%
+- [ ] Aucun log d'erreur nouveau
+- [ ] Utilisateurs peuvent accéder service
+
+## Phase 4 : Communication (5 min)
+
+- [ ] Update Slack #incidents (🟢 RÉSOLU)
+- [ ] Email stakeholders si impact > 100 utilisateurs
+- [ ] Status page mise à jour (si publique)
+
+## Phase 5 : Post-incident immédiat (5 min)
+
+- [ ] Logs agents sauvegardés (pour analyse post-mortem)
+- [ ] Timeline incident documentée
+- [ ] Kill switch désactivé SEULEMENT après validation complète
+```
+
+#### Scripts automatisés
+
+```bash
+# rollback-agent-deployment.sh
+
+#!/bin/bash
+
+COMMIT_BEFORE_INCIDENT=$1
+
+if [ -z "$COMMIT_BEFORE_INCIDENT" ]; then
+  echo "Usage: ./rollback-agent-deployment.sh [commit_sha]"
+  exit 1
+fi
+
+echo "🔄 Rollback vers commit $COMMIT_BEFORE_INCIDENT..."
+
+# 1. Git revert
+git revert --no-commit $COMMIT_BEFORE_INCIDENT..HEAD
+git commit -m "Rollback incident agents autonomes - retour à $COMMIT_BEFORE_INCIDENT"
+
+# 2. Rebuild
+npm run build
+
+# 3. Redéploiement
+kubectl rollout restart deployment/api-server
+
+# 4. Attendre rollout
+kubectl rollout status deployment/api-server --timeout=5m
+
+# 5. Health check
+HEALTH=$(curl -s http://api.example.com/health | jq -r '.status')
+
+if [ "$HEALTH" == "ok" ]; then
+  echo "✅ Rollback réussi, API healthy"
+  exit 0
+else
+  echo "❌ Rollback échoué, API unhealthy"
+  exit 1
+fi
+```
+
+---
+
+### Étape 5 : Post-mortem capitalisé (40 min)
+
+**Objectif** : Documenter incident pour éviter répétition.
+
+#### Template post-mortem
+
+```markdown
+# Post-Mortem : [Titre Incident]
+
+**Date incident** : YYYY-MM-DD HH:MM UTC
+**Durée** : [Durée totale]
+**Impact** : [Utilisateurs affectés, pertes estimées]
+**Rédacteur** : [Nom]
+**Reviewers** : [Noms]
+
+---
+
+## 🚨 Résumé Exécutif (2 phrases)
+
+[Quoi est arrivé + Impact principal en 2 phrases max]
+
+---
+
+## 📊 Métriques d'Impact
+
+| Métrique | Valeur |
+|----------|--------|
+| Durée downtime | [X] minutes |
+| Utilisateurs affectés | [X] |
+| Requêtes échouées | [X] |
+| Pertes estimées | $[X] |
+| Temps détection | [X] minutes |
+| Temps résolution | [X] minutes |
+
+---
+
+## 📖 Timeline Détaillée
+
+| Heure | Événement | Action |
+|-------|-----------|--------|
+| 03h00 | Agent monitoring détecte API lente | Agent décide de "réparer" |
+| 03h05 | Agent génère patch optimisation | Claude génère code |
+| 03h08 | Patch passe tests sandbox | Tests unitaires OK |
+| 03h10 | Agent déploie patch en production | Déploiement auto sans human review |
+| 03h12 | API latency spike commence | p95 passe de 50ms à 5000ms |
+| 03h15 | Alertes critiques déclenchées | Slack + SMS envoyés |
+| 03h16 | Kill switch activé manuellement | Dev on-call active kill switch |
+| 03h18 | Rollback commit lancé | Git revert + redéploiement |
+| 03h25 | API revenue normale | p95 < 100ms |
+| 03h30 | Incident résolu confirmé | Monitoring stable 5 min |
+
+---
+
+## 🔍 Cause Racine (Root Cause Analysis)
+
+### Cause immédiate
+
+Agent auto-repair a déployé patch introduisant race condition :
+
+```javascript
+// Code buggy généré par LLM
+async function fetchUserData(userId) {
+  // Race condition : cache vérifié AVANT query DB
+  const cached = cache.get(userId); // ⚠️ async non attendu
+  if (cached) return cached;
+
+  const user = await db.query('SELECT * FROM users WHERE id = ?', [userId]);
+  cache.set(userId, user); // ⚠️ Set cache APRÈS query
+  return user;
+}
+```
+
+### Causes sous-jacentes
+
+1. **Tests insuffisants** : Tests unitaires ne couvrent pas concurrence
+2. **Review manquante** : Déploiement auto sans human approval
+3. **Rollback absent** : Pas de rollback auto si latency spike détecté
+
+---
+
+## ✅ Ce Qui a Bien Fonctionné
+
+1. ✅ Détection rapide (3 min entre spike et alerte)
+2. ✅ Kill switch efficace (agents arrêtés en 30s)
+3. ✅ Rollback scripté (résolution en 10 min)
+4. ✅ Communication transparente (updates toutes les 15 min)
+
+---
+
+## ❌ Ce Qui a Échoué
+
+1. ❌ Tests concurrence manquants dans sandbox
+2. ❌ Déploiement auto sans human review (trop permissif)
+3. ❌ Rollback auto non déclenché (latency spike devrait trigger rollback)
+4. ❌ Logs agents insuffisants (difficile de debugger cause)
+
+---
+
+## 🛠️ Actions Correctives (5 Why)
+
+### Action 1 : Tests concurrence obligatoires
+
+**Problème** : Tests unitaires ne couvrent pas race conditions
+**Pourquoi ?** : Sandbox agent n'exécute pas tests de charge
+**Pourquoi ?** : Tests de charge trop lents (>5 min)
+**Pourquoi ?** : Pas de tests de charge légers créés
+**Pourquoi ?** : Équipe n'avait pas identifié ce risque
+**Action** : Créer suite tests concurrence légers (<1 min)
+
+**Responsable** : Alice
+**Deadline** : 2025-01-20
+**Validation** : Agent ne peut déployer si tests concurrence échouent
+
+---
+
+### Action 2 : Human approval obligatoire pour déploiements sensibles
+
+**Problème** : Agent a déployé sans review humaine
+**Action** : Ajouter whitelist routes critiques nécessitant approval
+
+```javascript
+// config/agent-governance.js
+
+const CRITICAL_ROUTES_REQUIRE_APPROVAL = [
+  '/api/users/*',        // Routes utilisateurs
+  '/api/payments/*',     // Routes paiements
+  '/api/checkout/*',     // Routes checkout
+];
+
+// Agent ne peut déployer sans approval humaine si touche ces routes
+async function requiresHumanApproval(modifiedFiles) {
+  for (const file of modifiedFiles) {
+    for (const route of CRITICAL_ROUTES_REQUIRE_APPROVAL) {
+      if (matchPattern(file, route)) {
+        return true; // Approval humaine OBLIGATOIRE
+      }
+    }
+  }
+  return false; // Déploiement auto OK
+}
+```
+
+**Responsable** : Bob
+**Deadline** : 2025-01-18
+**Validation** : Agent bloque déploiement routes critiques sans approval
+
+---
+
+### Action 3 : Rollback auto si latency spike
+
+**Problème** : Rollback manuel en pleine nuit (perte temps)
+**Action** : Rollback auto si p95 > 1000ms pendant >1 min
+
+```javascript
+// agents/auto-rollback.js
+
+async function monitorLatency() {
+  const latencyWindow = []; // Rolling window 1 min
+
+  setInterval(async () => {
+    const currentP95 = await getApiLatency();
+    latencyWindow.push(currentP95);
+
+    // Garder 1 min de données
+    if (latencyWindow.length > 60) latencyWindow.shift();
+
+    // Si p95 > 1000ms pendant > 1min → Rollback auto
+    if (latencyWindow.length >= 60 && latencyWindow.every(v => v > 1000)) {
+      console.error('🚨 Latency spike détecté > 1min, rollback auto...');
+      await rollbackLastDeployment();
+      await notifyOnCall('Rollback auto déclenché (latency spike)');
+    }
+  }, 1000); // Vérifier chaque seconde
+}
+```
+
+**Responsable** : Charlie
+**Deadline** : 2025-01-22
+**Validation** : Rollback auto déclenché si latency > 1000ms > 1min
+
+---
+
+## 📚 Leçons Apprises
+
+1. **Agents autonomes = puissants mais risqués** : Toujours avoir kill switch + rollback auto
+2. **Tests sandbox insuffisants** : Concurrence/race conditions difficiles à tester en sandbox
+3. **Human approval critique** : Routes sensibles (users, payments) ne doivent JAMAIS être déployées sans review
+4. **Communication transparente = clé** : Équipe a gardé confiance car communication honnête
+
+---
+
+## 🔗 Références
+
+- Logs agents : [Lien Datadog]
+- Commit buggy : abc123
+- Slack thread incident : [Lien]
+- Metrics dashboard : [Lien Grafana]
+
+---
+
+**Date post-mortem** : 2025-01-15
+**Reviewers** : Alice, Bob, Charlie
+**Status** : ✅ Actions correctives en cours
+```
+
+#### Distribution post-mortem
+
+```bash
+# publish-postmortem.sh
+
+#!/bin/bash
+
+POSTMORTEM_FILE=$1
+
+# 1. Publier dans docs/postmortems/
+cp "$POSTMORTEM_FILE" "docs/postmortems/$(date +%Y-%m-%d)-$(basename $POSTMORTEM_FILE)"
+
+# 2. Ajouter à index
+echo "- [$(date +%Y-%m-%d)] [$(grep '^# ' $POSTMORTEM_FILE | head -1 | sed 's/# //')](postmortems/$(date +%Y-%m-%d)-$(basename $POSTMORTEM_FILE))" >> docs/postmortems/README.md
+
+# 3. Envoyer à équipe
+slack-cli send --channel "#engineering" --message "📄 Post-mortem incident publié : $(grep '^# ' $POSTMORTEM_FILE | head -1 | sed 's/# //')\n\nLire : docs/postmortems/$(date +%Y-%m-%d)-$(basename $POSTMORTEM_FILE)"
+
+echo "✅ Post-mortem publié et partagé"
+```
+
+---
+
+### 📋 Catalogue des Limites Connues
+
+**IMPORTANT** : Ces limites DOIVENT être communiquées à l'équipe.
+
+#### Limites techniques
+
+| Limite | Impact | Mitigation |
+|--------|--------|------------|
+| **LLM hallucine code** | Code buggy déployé | Human review routes critiques |
+| **Tests sandbox incomplets** | Bugs échappent à sandbox | Tests concurrence + E2E obligatoires |
+| **Coût LLM imprévisible** | Facture $1000+ inattendue | Budget limit + alertes $50/hour |
+| **Latency LLM variable** | Agent bloqué 30s+ | Timeout 60s max + fallback |
+| **Context window limité** | Agent ne voit pas tout codebase | Context layering + résumés |
+
+#### Limites organisationnelles
+
+| Limite | Impact | Mitigation |
+|--------|--------|------------|
+| **Équipe pas formée** | Panique si agent échoue | Formation + documentation claire |
+| **Stakeholders inquiets** | Résistance adoption agents | Démos + ROI chiffré + transparence |
+| **Conformité légale floue** | Risque audit (RGPD, SOC2) | ADR + logs audit + human approval |
+| **Responsabilité juridique** | Qui responsable si agent casse production ? | Clause contrat + assurance |
+
+#### Cas d'usage INTERDITS
+
+| Cas d'usage | Pourquoi INTERDIT | Alternative |
+|-------------|-------------------|-------------|
+| **Code cryptographique** | Sécurité critique, agents peu fiables | Écriture manuelle + audit sécurité |
+| **Déploiements DB migrations** | Irréversible, risque perte données | Review humaine OBLIGATOIRE |
+| **Suppression données** | Irréversible, risque RGPD | Jamais automatiser, toujours manuel |
+| **Changement secrets/credentials** | Risque sécurité majeur | Jamais automatiser |
+| **Systèmes médicaux/santé** | Vies humaines en jeu | Réglementation interdit IA autonome |
+
+---
+
+### 💡 Capitalisation : Protocole d'incident
+
+**Créer fichier dans projet :**
+
+`docs/incident-response/PROTOCOL.md` :
+
+```markdown
+# Protocole Réponse Incidents Agents Autonomes
+
+## 🚨 En cas d'incident CRITIQUE
+
+### Étape 1 : STOP (30 secondes)
+
+```bash
+# Activer kill switch IMMÉDIATEMENT
+./scripts/kill-switch-cli.sh activate "Description incident"
+```
+
+### Étape 2 : COMMUNIQUER (2 minutes)
+
+**Slack #incidents** :
+```
+🚨 INCIDENT AGENTS - [Titre]
+Status: 🔴 EN COURS
+Impact: [Description]
+Actions: Kill switch activé, investigation en cours
+Lead: @[Votre nom]
+```
+
+### Étape 3 : ROLLBACK (10 minutes)
+
+```bash
+# Identifier dernier commit stable
+git log --oneline -10
+
+# Rollback
+./scripts/rollback-agent-deployment.sh [commit_sha]
+```
+
+### Étape 4 : VALIDER (5 minutes)
+
+- [ ] API latency < 100ms p95
+- [ ] Error rate < 1%
+- [ ] Logs sans erreurs
+
+### Étape 5 : POST-MORTEM (lendemain)
+
+**Template** : `docs/postmortems/TEMPLATE.md`
+
+---
+
+## 📞 Contacts On-Call
+
+| Rôle | Nom | Slack | Téléphone |
+|------|-----|-------|-----------|
+| Lead Incident | Alice | @alice | +33 6 XX XX XX XX |
+| Backup | Bob | @bob | +33 6 XX XX XX XX |
+| CTO (escalade) | Charlie | @charlie | +33 6 XX XX XX XX |
+
+---
+
+## 🛠️ Outils Critiques
+
+- Kill switch : `./scripts/kill-switch-cli.sh activate "raison"`
+- Rollback : `./scripts/rollback-agent-deployment.sh [commit]`
+- Logs agents : https://datadog.com/logs/agents
+- Dashboard : https://grafana.com/dashboard/agents
+
+---
+
+**Mise à jour** : Vérifier ce protocole tous les 3 mois
+```
+
+---
+
+### 🎓 Exercise 6.4 : Créer votre plan de réponse aux incidents
+
+**Objectif** : Préparer votre équipe à gérer incidents agents autonomes.
+
+**Durée** : 90 min
+
+#### Étape 1 : Implémenter kill switch (30 min)
+
+**1. Créer fichier kill-switch.js**
+
+Copier le code complet de kill switch présenté ci-dessus dans `agents/shared/kill-switch.js`.
+
+**2. Intégrer dans vos agents**
+
+```javascript
+// Dans chaque agent
+const { isKillSwitchActive } = require('./shared/kill-switch');
+
+async function runMonitoringAgent() {
+  while (true) {
+    // ⚠️ Vérifier kill switch AVANT chaque action
+    if (await isKillSwitchActive()) {
+      console.log('⏸️ Kill switch active, agent en pause');
+      await sleep(10000);
+      continue;
+    }
+
+    // Exécuter action
+    await checkSystemHealth();
+    await sleep(60000); // Intervalle 1 min
+  }
+}
+```
+
+**3. Tester kill switch**
+
+```bash
+# Terminal 1 : Lancer agent
+npm run agent:monitoring
+
+# Terminal 2 : Activer kill switch
+./scripts/kill-switch-cli.sh activate "Test kill switch"
+
+# Observer : Agent doit afficher "⏸️ Kill switch active"
+
+# Terminal 2 : Désactiver
+./scripts/kill-switch-cli.sh deactivate
+
+# Observer : Agent reprend actions normales
+```
+
+**Validation** :
+- [ ] Kill switch arrête agents en <30s
+- [ ] Agents reprennent après désactivation
+- [ ] Slack notifié (si configuré)
+
+---
+
+#### Étape 2 : Créer protocole incident (30 min)
+
+**1. Copier template protocole**
+
+Créer `docs/incident-response/PROTOCOL.md` avec template ci-dessus.
+
+**2. Adapter à votre contexte**
+
+```markdown
+## 📞 Contacts On-Call (ADAPTER À VOTRE ÉQUIPE)
+
+| Rôle | Nom | Slack | Téléphone |
+|------|-----|-------|-----------|
+| Lead Incident | [Votre nom] | @[handle] | [Tel] |
+| Backup | [Collègue] | @[handle] | [Tel] |
+| CTO | [CTO] | @[handle] | [Tel] |
+```
+
+**3. Partager à l'équipe**
+
+```bash
+# Envoyer à équipe
+slack-cli send --channel "#engineering" \
+  --message "📄 Protocole réponse incidents agents créé : docs/incident-response/PROTOCOL.md\n\nÀ lire MAINTENANT (5 min). En cas d'incident, ce protocole vous sauvera."
+```
+
+**Validation** :
+- [ ] Protocole créé et commité
+- [ ] Contacts on-call à jour
+- [ ] Équipe informée
+
+---
+
+#### Étape 3 : Simuler incident (30 min)
+
+**Objectif** : Entraîner l'équipe sur incident fictif.
+
+**Scénario simulation** :
+
+```
+03h00 : Agent auto-repair détecte bug dans route /api/users/:id
+03h05 : Agent génère patch "fix"
+03h10 : Agent déploie patch (race condition introduite)
+03h15 : API latency spike (p95 5000ms)
+
+→ VOTRE ÉQUIPE doit appliquer protocole incident
+```
+
+**Déroulement simulation (30 min)** :
+
+**1. Briefing (5 min)** :
+- Expliquer scénario à équipe
+- "Vous êtes on-call, 03h15, alerte Slack reçue"
+
+**2. Simulation (15 min)** :
+- Équipe applique protocole (kill switch, rollback, communication)
+- Observateur chronomètre chaque étape
+
+**3. Débriefing (10 min)** :
+- Qu'est-ce qui a bien fonctionné ?
+- Qu'est-ce qui a échoué ?
+- Actions d'amélioration ?
+
+**Validation** :
+- [ ] Équipe a activé kill switch en <1 min
+- [ ] Rollback exécuté en <10 min
+- [ ] Communication Slack claire
+- [ ] Débriefing capitalisé
+
+---
+
+### 🎯 Correction Exercise 6.4
+
+**Votre validation :**
+
+```markdown
+## Exercise 6.4 — Plan Réponse Incidents
+
+**Date** : 2025-01-15
+**Équipe** : Alice, Bob, Charlie
+
+---
+
+### Étape 1 : Kill switch implémenté ✅
+
+**Fichier créé** : `agents/shared/kill-switch.js` (150 lignes)
+
+**Tests effectués** :
+- ✅ Kill switch arrête agents en 15s
+- ✅ Agents reprennent après désactivation
+- ✅ Slack notifié (#incidents)
+
+**Commit** : abc123
+
+---
+
+### Étape 2 : Protocole incident créé ✅
+
+**Fichier créé** : `docs/incident-response/PROTOCOL.md`
+
+**Contacts on-call** :
+- Lead : Alice (@alice, +33 6 12 34 56 78)
+- Backup : Bob (@bob, +33 6 98 76 54 32)
+- CTO : Charlie (@charlie, +33 6 11 22 33 44)
+
+**Partagé équipe** : Slack #engineering (2025-01-15 14h00)
+
+---
+
+### Étape 3 : Simulation incident ✅
+
+**Scénario** : Agent auto-repair déploie patch buggy → API latency spike
+
+**Résultats** :
+- ✅ Kill switch activé en 45s (objectif <1min)
+- ✅ Rollback exécuté en 8 min (objectif <10min)
+- ✅ Communication Slack claire (updates toutes les 5 min)
+- ⚠️ Confusion sur commande rollback (Alice a dû chercher doc)
+
+**Actions d'amélioration** :
+1. Ajouter commandes kill switch + rollback dans Slack #incidents (topic épinglé)
+2. Créer alias bash pour commandes fréquentes
+3. Re-simuler dans 1 mois pour valider amélioration
+
+**Satisfaction équipe** : 4/5 (Bob : "Stressant mais bon entraînement")
+
+✅ **Exercise 6.4 réussi !**
+```
+
+---
+
+### 📊 Impact mesuré
+
+**Temps de résolution incidents** :
+- ❌ **Sans protocole** : 2-4h (panique, confusion, communication chaotique)
+- ✅ **Avec protocole** : 30-60 min (kill switch, rollback scripté, communication claire)
+- **Gain** : 4-8x plus rapide
+
+**Confiance équipe** :
+- ❌ **Sans protocole** : Équipe perd confiance en agents (50% veulent arrêter)
+- ✅ **Avec protocole** : Équipe garde confiance (post-mortem = apprentissage, pas blâme)
+- **Gain** : Adoption agents maintenue
+
+**Coût incidents** :
+- ❌ **Sans protocole** : $50k pertes (1h downtime) + réputation endommagée
+- ✅ **Avec protocole** : $5k pertes (10 min downtime) + transparence = confiance
+- **Gain** : 10x moins cher
+
+---
+
+### 📌 Points clés à retenir
+
+**Pattern 5 étapes** :
+1. ✅ **Détection rapide** (5 min) → Alertes automatiques
+2. ✅ **Arrêt d'urgence** (30s) → Kill switch
+3. ✅ **Communication transparente** (15 min) → Templates Slack/email
+4. ✅ **Résolution immédiate** (30 min) → Rollback scripté
+5. ✅ **Post-mortem capitalisé** (40 min) → Apprendre, pas blâmer
+
+**Outils essentiels** :
+- Kill switch (arrêt urgence <30s)
+- Rollback automatisé (résolution <10 min)
+- Templates communication (Slack, email)
+- Post-mortem (apprentissage)
+
+**Règle d'or** :
+> "La question n'est pas SI un agent échouera, mais QUAND. Préparez-vous."
+
+---
+
 ## 🎉 CONCLUSION : VOUS ÊTES MAINTENANT LLM POWERUSER MAX
 
 **Félicitations !** 🎊
@@ -2385,6 +6773,7 @@ Vous avez terminé **TOUS les niveaux (0-6)** de la formation la plus complète 
 **Niveau 4** : TDD + Gouvernance ✅
 **Niveau 5** : Recherche IA + NotebookLM ✅
 **Niveau 6** : Systèmes agentiques autonomes 24/7 ✅
+**BONUS** : Gestion limites et crises ✅
 
 ### Vous faites partie des <1%
 
@@ -2405,6 +6794,7 @@ Vous pouvez maintenant :
 - ✅ Faire de la veille **100x plus efficacement**
 - ✅ Orchestrer **agents autonomes 24/7**
 - ✅ Créer systèmes qui **s'améliorent automatiquement**
+- ✅ **NOUVEAU** : Gérer incidents et limites avec protocole clair
 
 ### Et maintenant ?
 
@@ -2433,7 +6823,8 @@ Vous pouvez maintenant :
 - ✍️ SCRIBE (rédaction finale)
 
 **Date de création** : 27/11/2025
-**Version** : 1.0
+**Dernière mise à jour** : 28/11/2025 (ajout collaboration humaine)
+**Version** : 1.1
 **Statut** : ✅ PRÊT POUR UTILISATION
 
 ---

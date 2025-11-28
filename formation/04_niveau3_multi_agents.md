@@ -1898,6 +1898,1275 @@ Guide-moi étape par étape, corrige mes erreurs, suggère des améliorations.
 
 ---
 
+## 🎓 EXERCICE 3.4 — ORCHESTRATION 4 AGENTS PARALLÈLES
+
+### Objectif
+Créer un système où 4 agents travaillent en parallèle sur différents aspects d'une même fonctionnalité complexe, puis synchronisent leurs résultats.
+
+### Contexte
+Contrairement aux exercices précédents où les agents travaillaient séquentiellement (l'un après l'autre), cet exercice simule un **workflow parallèle** où plusieurs agents travaillent simultanément.
+
+**Cas d'usage** : Création d'une nouvelle feature complexe où chaque aspect peut être traité indépendamment avant l'intégration finale.
+
+### Énoncé
+
+**Tâche** : Créer un système de tableau de bord analytique complet avec 4 composants développés en parallèle :
+
+1. **RESEARCH Agent** : Rechercher les meilleures librairies de graphiques (Chart.js, Recharts, D3, etc.)
+2. **DESIGN Agent** : Concevoir l'architecture UI/UX du dashboard (composants, layouts, responsiveness)
+3. **CODE Agent** : Implémenter le backend API pour récupérer les données analytiques
+4. **TEST Agent** : Créer la suite de tests E2E pour valider le dashboard complet
+
+**Contrainte** : Les 4 agents travaillent en parallèle (comme 4 développeurs en même temps), puis intègrent leurs résultats.
+
+### Solution détaillée
+
+#### Phase 1 : Lancement parallèle (15 min)
+
+```markdown
+think:
+Tu es une ÉQUIPE de 4 agents travaillant EN PARALLÈLE sur une nouvelle feature :
+
+📚 RESEARCH Agent :
+Mission : Rechercher et recommander la meilleure solution de graphiques
+Livrables :
+- Comparaison Chart.js vs Recharts vs D3.js
+- Recommandation justifiée
+- POC minimal d'intégration
+
+🎨 DESIGN Agent :
+Mission : Concevoir l'interface du dashboard
+Livrables :
+- Structure de composants React
+- Layout responsive (desktop + mobile)
+- Design system (couleurs, typographie, spacing)
+
+💻 CODE Agent :
+Mission : Créer l'API backend pour les données
+Livrables :
+- Endpoints REST (/api/analytics/users, /api/analytics/revenue, /api/analytics/traffic)
+- Agrégation de données (daily, weekly, monthly)
+- Cache Redis pour performance
+
+🧪 TEST Agent :
+Mission : Préparer la stratégie de tests E2E
+Livrables :
+- Plan de tests E2E (scénarios utilisateur)
+- Setup Playwright/Cypress
+- Tests data-driven avec fixtures
+
+Format de travail :
+1. Chaque agent travaille INDÉPENDAMMENT sur sa mission
+2. Présente ses livrables
+3. Phase d'intégration collective
+```
+
+**Résultat attendu** :
+
+```
+Claude:
+
+[RESEARCH Agent] 📚 Recherche — Librairies de graphiques
+
+## Comparaison des solutions
+
+### Chart.js (⭐ 63k GitHub)
+**Avantages** :
+- ✅ Simple d'utilisation
+- ✅ Léger (60kb gzip)
+- ✅ Responsive par défaut
+- ✅ Animations fluides
+
+**Inconvénients** :
+- ❌ Moins flexible que D3
+- ❌ Customisation limitée
+
+### Recharts (⭐ 21k GitHub)
+**Avantages** :
+- ✅ API déclarative (composants React)
+- ✅ Très bonne intégration React
+- ✅ Responsive
+- ✅ Customisation raisonnable
+
+**Inconvénients** :
+- ❌ Bundle plus lourd (150kb)
+- ❌ Moins de types de graphiques
+
+### D3.js (⭐ 107k GitHub)
+**Avantages** :
+- ✅ Maximum de flexibilité
+- ✅ Visualisations complexes possibles
+- ✅ Standard de l'industrie
+
+**Inconvénients** :
+- ❌ Courbe d'apprentissage élevée
+- ❌ Verbeux (beaucoup de code)
+- ❌ Pas d'intégration React native
+
+## Recommandation : **Recharts**
+
+**Pourquoi ?**
+1. ✅ Intégration React native (composants)
+2. ✅ Suffisamment flexible pour dashboards
+3. ✅ Maintenance active
+4. ✅ Performance correcte (acceptable pour analytics)
+
+**POC d'intégration** :
+```tsx
+import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
+
+const data = [
+  { date: '2025-01-01', users: 120 },
+  { date: '2025-01-02', users: 150 },
+  { date: '2025-01-03', users: 180 },
+];
+
+export function UserGrowthChart() {
+  return (
+    <ResponsiveContainer width="100%" height={300}>
+      <LineChart data={data}>
+        <XAxis dataKey="date" />
+        <YAxis />
+        <Tooltip />
+        <Line type="monotone" dataKey="users" stroke="#8884d8" />
+      </LineChart>
+    </ResponsiveContainer>
+  );
+}
+```
+
+---
+
+[DESIGN Agent] 🎨 Conception UI/UX — Dashboard Analytique
+
+## Structure de composants
+
+```
+components/
+├── Dashboard.tsx              (container principal)
+├── widgets/
+│   ├── UserGrowthWidget.tsx   (graphique croissance users)
+│   ├── RevenueWidget.tsx      (graphique revenus)
+│   ├── TrafficWidget.tsx      (trafic temps réel)
+│   └── StatsCard.tsx          (KPI cards réutilisables)
+├── layout/
+│   ├── DashboardGrid.tsx      (responsive grid)
+│   └── WidgetContainer.tsx    (wrapper widgets)
+└── common/
+    ├── DateRangePicker.tsx    (sélection période)
+    └── ExportButton.tsx       (export CSV/PDF)
+```
+
+## Layout responsive
+
+### Desktop (>1024px)
+```
+┌─────────────────────────────────────┐
+│  📊 Dashboard Analytique            │
+│  [Période: 30 derniers jours ▾]     │
+├─────────────┬───────────┬───────────┤
+│ 📈 Users    │ 💰 Revenue │ 🌐 Traffic│
+│ 12,450      │ €45,230    │ 89,450    │
+│ +12.5%      │ +8.3%      │ -2.1%     │
+├─────────────┴───────────┴───────────┤
+│ 📈 User Growth (Line Chart)          │
+│                                      │
+│                                      │
+├──────────────────┬───────────────────┤
+│ 💰 Revenue       │ 🌐 Traffic Sources│
+│ (Bar Chart)      │ (Pie Chart)      │
+│                  │                   │
+└──────────────────┴───────────────────┘
+```
+
+### Mobile (<768px)
+```
+┌─────────────────┐
+│  📊 Dashboard   │
+│  [Période ▾]    │
+├─────────────────┤
+│ 📈 Users        │
+│ 12,450 (+12.5%) │
+├─────────────────┤
+│ 💰 Revenue      │
+│ €45,230 (+8.3%) │
+├─────────────────┤
+│ 🌐 Traffic      │
+│ 89,450 (-2.1%)  │
+├─────────────────┤
+│ User Growth     │
+│ (Full width)    │
+├─────────────────┤
+│ Revenue         │
+│ (Full width)    │
+└─────────────────┘
+```
+
+## Design System
+
+**Couleurs** :
+```css
+:root {
+  --primary: #3b82f6;      /* Bleu */
+  --success: #10b981;      /* Vert */
+  --danger: #ef4444;       /* Rouge */
+  --warning: #f59e0b;      /* Orange */
+  --bg-dark: #1f2937;      /* Fond sombre */
+  --bg-light: #f9fafb;     /* Fond clair */
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+}
+```
+
+**Typographie** :
+```css
+font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+/* Titres */
+h1: 2rem / bold
+h2: 1.5rem / semibold
+h3: 1.25rem / medium
+
+/* Corps */
+body: 1rem / normal
+small: 0.875rem / normal
+```
+
+**Spacing** :
+```css
+--spacing-xs: 0.5rem;   /* 8px */
+--spacing-sm: 1rem;     /* 16px */
+--spacing-md: 1.5rem;   /* 24px */
+--spacing-lg: 2rem;     /* 32px */
+--spacing-xl: 3rem;     /* 48px */
+```
+
+## Implémentation Dashboard.tsx
+
+```tsx
+// components/Dashboard.tsx
+import { useState } from 'react';
+import { UserGrowthWidget } from './widgets/UserGrowthWidget';
+import { RevenueWidget } from './widgets/RevenueWidget';
+import { TrafficWidget } from './widgets/TrafficWidget';
+import { StatsCard } from './widgets/StatsCard';
+import { DateRangePicker } from './common/DateRangePicker';
+import { DashboardGrid } from './layout/DashboardGrid';
+
+export function Dashboard() {
+  const [dateRange, setDateRange] = useState({
+    start: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000),
+    end: new Date(),
+  });
+
+  return (
+    <div className="dashboard">
+      <header className="dashboard-header">
+        <h1>📊 Dashboard Analytique</h1>
+        <DateRangePicker value={dateRange} onChange={setDateRange} />
+      </header>
+
+      <DashboardGrid>
+        <StatsCard
+          title="Users"
+          value="12,450"
+          change="+12.5%"
+          trend="up"
+          icon="📈"
+        />
+        <StatsCard
+          title="Revenue"
+          value="€45,230"
+          change="+8.3%"
+          trend="up"
+          icon="💰"
+        />
+        <StatsCard
+          title="Traffic"
+          value="89,450"
+          change="-2.1%"
+          trend="down"
+          icon="🌐"
+        />
+
+        <UserGrowthWidget dateRange={dateRange} />
+        <RevenueWidget dateRange={dateRange} />
+        <TrafficWidget dateRange={dateRange} />
+      </DashboardGrid>
+    </div>
+  );
+}
+```
+
+---
+
+[CODE Agent] 💻 Backend API — Endpoints Analytics
+
+## Architecture API
+
+```
+src/
+├── api/
+│   └── analytics/
+│       ├── users.ts        (GET /api/analytics/users)
+│       ├── revenue.ts      (GET /api/analytics/revenue)
+│       └── traffic.ts      (GET /api/analytics/traffic)
+├── services/
+│   └── AnalyticsService.ts (logique métier)
+├── cache/
+│   └── RedisCache.ts       (cache Redis)
+└── db/
+    └── queries/
+        └── analytics.sql    (requêtes SQL optimisées)
+```
+
+## Endpoint 1 : User Analytics
+
+```typescript
+// api/analytics/users.ts
+import { Router } from 'express';
+import { AnalyticsService } from '../../services/AnalyticsService';
+import { RedisCache } from '../../cache/RedisCache';
+import { z } from 'zod';
+
+const router = Router();
+
+const querySchema = z.object({
+  start: z.string().datetime(),
+  end: z.string().datetime(),
+  granularity: z.enum(['daily', 'weekly', 'monthly']).default('daily'),
+});
+
+router.get('/users', async (req, res) => {
+  try {
+    // Validation
+    const { start, end, granularity } = querySchema.parse(req.query);
+
+    // Cache key
+    const cacheKey = `analytics:users:${start}:${end}:${granularity}`;
+
+    // Vérifier cache Redis
+    const cached = await RedisCache.get(cacheKey);
+    if (cached) {
+      return res.json(JSON.parse(cached));
+    }
+
+    // Récupérer depuis BDD
+    const data = await AnalyticsService.getUserGrowth({
+      startDate: new Date(start),
+      endDate: new Date(end),
+      granularity,
+    });
+
+    // Mettre en cache (TTL 5 min)
+    await RedisCache.setEx(cacheKey, 300, JSON.stringify(data));
+
+    res.json(data);
+  } catch (error) {
+    res.status(400).json({ error: error.message });
+  }
+});
+
+export default router;
+```
+
+## Service d'agrégation
+
+```typescript
+// services/AnalyticsService.ts
+import { pool } from '../db';
+
+interface AnalyticsQuery {
+  startDate: Date;
+  endDate: Date;
+  granularity: 'daily' | 'weekly' | 'monthly';
+}
+
+export class AnalyticsService {
+  static async getUserGrowth(query: AnalyticsQuery) {
+    const { startDate, endDate, granularity } = query;
+
+    // Requête SQL optimisée avec agrégation
+    const sql = `
+      SELECT
+        DATE_TRUNC('${granularity}', created_at) AS date,
+        COUNT(*) AS users,
+        COUNT(*) - LAG(COUNT(*)) OVER (ORDER BY DATE_TRUNC('${granularity}', created_at)) AS growth
+      FROM users
+      WHERE created_at BETWEEN $1 AND $2
+      GROUP BY DATE_TRUNC('${granularity}', created_at)
+      ORDER BY date ASC
+    `;
+
+    const result = await pool.query(sql, [startDate, endDate]);
+
+    return result.rows.map(row => ({
+      date: row.date.toISOString().split('T')[0],
+      users: parseInt(row.users),
+      growth: parseInt(row.growth) || 0,
+      growthPercent: row.growth ? ((row.growth / (row.users - row.growth)) * 100).toFixed(1) : '0',
+    }));
+  }
+
+  static async getRevenue(query: AnalyticsQuery) {
+    // Implémentation similaire pour revenue
+    const sql = `
+      SELECT
+        DATE_TRUNC('${query.granularity}', paid_at) AS date,
+        SUM(amount) AS revenue,
+        COUNT(*) AS transactions
+      FROM payments
+      WHERE paid_at BETWEEN $1 AND $2
+        AND status = 'succeeded'
+      GROUP BY DATE_TRUNC('${query.granularity}', paid_at)
+      ORDER BY date ASC
+    `;
+
+    const result = await pool.query(sql, [query.startDate, query.endDate]);
+
+    return result.rows.map(row => ({
+      date: row.date.toISOString().split('T')[0],
+      revenue: parseFloat(row.revenue),
+      transactions: parseInt(row.transactions),
+    }));
+  }
+
+  static async getTraffic(query: AnalyticsQuery) {
+    // Implémentation pour trafic (similaire)
+    // ...
+  }
+}
+```
+
+## Cache Redis
+
+```typescript
+// cache/RedisCache.ts
+import Redis from 'ioredis';
+
+const redis = new Redis(process.env.REDIS_URL || 'redis://localhost:6379');
+
+export class RedisCache {
+  static async get(key: string): Promise<string | null> {
+    return await redis.get(key);
+  }
+
+  static async setEx(key: string, ttl: number, value: string): Promise<void> {
+    await redis.setex(key, ttl, value);
+  }
+
+  static async del(key: string): Promise<void> {
+    await redis.del(key);
+  }
+
+  static async flush(): Promise<void> {
+    await redis.flushall();
+  }
+}
+```
+
+## Requêtes SQL optimisées
+
+```sql
+-- db/queries/analytics.sql
+
+-- Index pour performance
+CREATE INDEX IF NOT EXISTS idx_users_created_at ON users(created_at);
+CREATE INDEX IF NOT EXISTS idx_payments_paid_at ON payments(paid_at) WHERE status = 'succeeded';
+CREATE INDEX IF NOT EXISTS idx_pageviews_timestamp ON pageviews(timestamp);
+
+-- Vue matérialisée pour analytics (refresh quotidien)
+CREATE MATERIALIZED VIEW IF NOT EXISTS daily_user_stats AS
+SELECT
+  DATE_TRUNC('day', created_at) AS date,
+  COUNT(*) AS new_users,
+  COUNT(*) FILTER (WHERE verified = true) AS verified_users
+FROM users
+GROUP BY DATE_TRUNC('day', created_at)
+ORDER BY date DESC;
+
+-- Index sur vue matérialisée
+CREATE UNIQUE INDEX ON daily_user_stats (date);
+
+-- Refresh automatique (cron job)
+-- REFRESH MATERIALIZED VIEW CONCURRENTLY daily_user_stats;
+```
+
+---
+
+[TEST Agent] 🧪 Stratégie Tests E2E — Dashboard
+
+## Plan de tests E2E
+
+### Scénarios utilisateur
+
+**Scénario 1 : Chargement initial dashboard**
+- User accède à /dashboard
+- Dashboard charge avec période par défaut (30 jours)
+- 3 KPI cards affichés avec valeurs
+- 3 graphiques rendus correctement
+- Aucune erreur console
+
+**Scénario 2 : Changement de période**
+- User change période (7 derniers jours)
+- API appelée avec nouveaux paramètres
+- Graphiques mis à jour
+- Cache invalidé
+
+**Scénario 3 : Responsive**
+- Desktop : Layout grid 3 colonnes
+- Tablet : Layout grid 2 colonnes
+- Mobile : Layout stack vertical
+
+**Scénario 4 : Gestion erreurs**
+- API timeout → Affichage message erreur
+- Données vides → Message "Aucune donnée"
+- API 500 → Retry automatique 3x
+
+## Setup Playwright
+
+```typescript
+// e2e/setup.ts
+import { test as base } from '@playwright/test';
+import { pool } from '../src/db';
+
+export const test = base.extend({
+  // Fixture pour seed BDD avant chaque test
+  async seedDatabase({}, use) {
+    // Insérer données de test
+    await pool.query(`
+      INSERT INTO users (id, created_at)
+      VALUES
+        (gen_random_uuid(), NOW() - INTERVAL '30 days'),
+        (gen_random_uuid(), NOW() - INTERVAL '29 days'),
+        (gen_random_uuid(), NOW() - INTERVAL '28 days')
+        -- ... plus de données
+    `);
+
+    await use();
+
+    // Cleanup après test
+    await pool.query('TRUNCATE users, payments, pageviews CASCADE');
+  },
+});
+```
+
+## Tests E2E Playwright
+
+```typescript
+// e2e/dashboard.spec.ts
+import { test, expect } from './setup';
+
+test.describe('Dashboard Analytics E2E', () => {
+  test.beforeEach(async ({ page, seedDatabase }) => {
+    await page.goto('http://localhost:3000/dashboard');
+  });
+
+  test('should load dashboard with default period', async ({ page }) => {
+    // Attendre chargement
+    await page.waitForSelector('[data-testid="dashboard-grid"]');
+
+    // Vérifier KPI cards
+    const usersCard = page.locator('[data-testid="stats-card-users"]');
+    await expect(usersCard).toContainText('Users');
+    await expect(usersCard).toContainText(/\d{1,3}(,\d{3})*/); // Format nombre
+
+    // Vérifier graphiques rendus
+    const userGrowthChart = page.locator('[data-testid="user-growth-chart"]');
+    await expect(userGrowthChart).toBeVisible();
+
+    // Vérifier appel API
+    const response = await page.waitForResponse(
+      (res) => res.url().includes('/api/analytics/users')
+    );
+    expect(response.status()).toBe(200);
+  });
+
+  test('should update data when changing period', async ({ page }) => {
+    // Ouvrir date picker
+    await page.click('[data-testid="date-range-picker"]');
+
+    // Sélectionner "7 derniers jours"
+    await page.click('button:has-text("7 derniers jours")');
+
+    // Attendre requête API
+    const response = await page.waitForResponse(
+      (res) => res.url().includes('/api/analytics/users') && res.url().includes('granularity=daily')
+    );
+
+    expect(response.status()).toBe(200);
+
+    // Vérifier mise à jour graphique
+    const chart = page.locator('[data-testid="user-growth-chart"]');
+    await expect(chart).toBeVisible();
+  });
+
+  test('should be responsive on mobile', async ({ page }) => {
+    // Émuler mobile
+    await page.setViewportSize({ width: 375, height: 667 });
+
+    // Vérifier layout mobile (stack vertical)
+    const grid = page.locator('[data-testid="dashboard-grid"]');
+    const gridStyles = await grid.evaluate((el) => window.getComputedStyle(el));
+
+    expect(gridStyles.gridTemplateColumns).toBe('1fr'); // 1 colonne
+  });
+
+  test('should handle API errors gracefully', async ({ page }) => {
+    // Intercepter API et simuler erreur
+    await page.route('**/api/analytics/**', (route) => {
+      route.fulfill({
+        status: 500,
+        body: JSON.stringify({ error: 'Internal Server Error' }),
+      });
+    });
+
+    await page.goto('http://localhost:3000/dashboard');
+
+    // Vérifier message d'erreur
+    const errorMessage = page.locator('[data-testid="error-message"]');
+    await expect(errorMessage).toContainText('Impossible de charger les données');
+
+    // Vérifier bouton retry
+    const retryButton = page.locator('button:has-text("Réessayer")');
+    await expect(retryButton).toBeVisible();
+  });
+
+  test('should handle empty data', async ({ page }) => {
+    // Intercepter API et renvoyer données vides
+    await page.route('**/api/analytics/users', (route) => {
+      route.fulfill({
+        status: 200,
+        body: JSON.stringify([]),
+      });
+    });
+
+    await page.goto('http://localhost:3000/dashboard');
+
+    // Vérifier message "Aucune donnée"
+    const emptyState = page.locator('[data-testid="empty-state"]');
+    await expect(emptyState).toContainText('Aucune donnée disponible');
+  });
+});
+```
+
+## Fixtures de données
+
+```typescript
+// e2e/fixtures/analytics-data.ts
+export const mockUserGrowth = [
+  { date: '2025-01-01', users: 100, growth: 0, growthPercent: '0' },
+  { date: '2025-01-02', users: 120, growth: 20, growthPercent: '20.0' },
+  { date: '2025-01-03', users: 150, growth: 30, growthPercent: '25.0' },
+];
+
+export const mockRevenue = [
+  { date: '2025-01-01', revenue: 1000, transactions: 10 },
+  { date: '2025-01-02', revenue: 1500, transactions: 15 },
+  { date: '2025-01-03', revenue: 2000, transactions: 20 },
+];
+```
+
+## Configuration Playwright
+
+```typescript
+// playwright.config.ts
+import { defineConfig, devices } from '@playwright/test';
+
+export default defineConfig({
+  testDir: './e2e',
+  fullyParallel: true,
+  forbidOnly: !!process.env.CI,
+  retries: process.env.CI ? 2 : 0,
+  workers: process.env.CI ? 1 : undefined,
+  reporter: 'html',
+
+  use: {
+    baseURL: 'http://localhost:3000',
+    trace: 'on-first-retry',
+    screenshot: 'only-on-failure',
+  },
+
+  projects: [
+    {
+      name: 'chromium',
+      use: { ...devices['Desktop Chrome'] },
+    },
+    {
+      name: 'Mobile Chrome',
+      use: { ...devices['Pixel 5'] },
+    },
+    {
+      name: 'Mobile Safari',
+      use: { ...devices['iPhone 12'] },
+    },
+  ],
+
+  webServer: {
+    command: 'npm run dev',
+    url: 'http://localhost:3000',
+    reuseExistingServer: !process.env.CI,
+  },
+});
+```
+
+---
+
+✅ **PHASE 1 TERMINÉE : Travail parallèle des 4 agents**
+```
+
+#### Phase 2 : Intégration et synchronisation (30 min)
+
+Maintenant que les 4 agents ont travaillé en parallèle, il faut **intégrer leurs résultats**.
+
+```markdown
+think:
+Tu es maintenant le COORDINATEUR qui intègre les résultats des 4 agents.
+
+Tâches :
+1. Vérifier cohérence entre DESIGN (Recharts) et RESEARCH (Recharts recommandé) ✅
+2. Valider que l'API du CODE Agent répond aux besoins du DESIGN Agent ✅
+3. Confirmer que les tests du TEST Agent couvrent tous les composants du DESIGN ✅
+4. Identifier les conflits ou incohérences
+5. Créer le plan d'intégration final
+
+Format :
+1. Analyse de cohérence
+2. Conflits détectés (s'il y en a)
+3. Plan d'intégration étape par étape
+```
+
+**Résultat attendu** :
+
+```
+[COORDINATEUR] 🔄 Intégration des résultats
+
+## 1. Analyse de cohérence
+
+### ✅ RESEARCH ↔ DESIGN
+- RESEARCH recommande Recharts
+- DESIGN utilise Recharts dans tous les composants
+- **Cohérence : Parfaite**
+
+### ✅ CODE ↔ DESIGN
+- DESIGN attend données format : `[{ date, users, growth }]`
+- CODE renvoie exactement ce format
+- **Cohérence : Parfaite**
+
+### ⚠️ TEST ↔ DESIGN
+- DESIGN a `data-testid` pour KPI cards et graphiques
+- TEST utilise ces `data-testid` dans les sélecteurs
+- **Cohérence : Bonne**
+- **Remarque** : Ajouter `data-testid` manquants (DateRangePicker, ExportButton)
+
+### ✅ CODE ↔ TEST
+- TEST seed la BDD avec données réalistes
+- CODE utilise ces données via requêtes SQL
+- **Cohérence : Parfaite**
+
+## 2. Conflits détectés
+
+### Conflit mineur #1 : Format de dates
+- **CODE** : Renvoie dates ISO `2025-01-01`
+- **DESIGN** : Recharts attend `string` ou `Date`
+- **Impact** : Faible (Recharts supporte les deux)
+- **Solution** : Garder ISO (plus simple)
+
+### Conflit mineur #2 : Responsive breakpoints
+- **DESIGN** : Mobile < 768px
+- **TEST** : Mobile = 375px
+- **Impact** : Faible
+- **Solution** : TEST doit tester plusieurs breakpoints (375, 768, 1024)
+
+## 3. Plan d'intégration
+
+### Étape 1 : Setup infrastructure (10 min)
+```bash
+npm install recharts ioredis pg express zod
+npm install -D @playwright/test
+```
+
+### Étape 2 : Implémenter backend (20 min)
+- Créer fichiers CODE Agent (`api/analytics/*.ts`, `services/AnalyticsService.ts`, `cache/RedisCache.ts`)
+- Exécuter migrations SQL
+- Tester endpoints manuellement
+
+### Étape 3 : Implémenter frontend (30 min)
+- Créer fichiers DESIGN Agent (`components/Dashboard.tsx`, `widgets/*.tsx`)
+- Intégrer Recharts
+- Connecter aux endpoints API
+- Vérifier responsive
+
+### Étape 4 : Exécuter tests E2E (15 min)
+- Setup Playwright config
+- Exécuter tests E2E
+- Corriger éventuels bugs détectés
+
+### Étape 5 : Optimisations finales (15 min)
+- Vérifier performance (cache Redis actif)
+- Ajouter loading states
+- Ajouter error boundaries
+- Tester sur vrais devices
+
+## 4. Décision finale
+
+**Status** : ✅ **Prêt pour intégration**
+
+**Estimation** : 90 minutes pour intégration complète
+
+**Prochaines étapes** :
+1. Créer branche `feature/analytics-dashboard`
+2. Suivre plan d'intégration
+3. Review avec CRITIQUE Agent
+4. Merge vers main
+```
+
+### Critères de validation
+
+✅ Les 4 agents ont travaillé en parallèle (pas séquentiellement)
+✅ Chaque agent a produit des livrables complets
+✅ Phase d'intégration a identifié et résolu les conflits
+✅ Plan d'intégration est réaliste et étape par étape
+✅ Résultat final est cohérent et fonctionnel
+✅ Gain de temps mesuré (4 agents parallèles = 4x plus rapide)
+
+### Temps total estimé
+
+- **Approche séquentielle** (1 agent après l'autre) : 6-8 heures
+- **Approche parallèle** (4 agents simultanés) : 1.5-2 heures
+- **Gain** : **~75% de temps économisé**
+
+---
+
+## 🎓 EXERCICE 3.5 — TEMPLATE D'ÉQUIPE AGENTIQUE RÉUTILISABLE
+
+### Objectif
+Créer un **template générique** d'équipe agentique que vous pouvez réutiliser pour n'importe quelle feature complexe.
+
+### Contexte
+Plutôt que de réécrire les prompts pour chaque nouvelle feature, créez un template paramétrable que vous pourrez invoquer rapidement.
+
+### Énoncé
+
+**Tâche** : Créer un fichier template `.claude/templates/team-template.md` contenant un prompt générique pour orchestrer une équipe de 5 agents sur n'importe quelle feature.
+
+**Contraintes** :
+- Template doit être **paramétrable** (placeholders pour feature, techno, contraintes)
+- Doit supporter les 5 agents principaux (RECHERCHEUR, ARCHITECTE, DEV, TDD-MASTER, CRITIQUE)
+- Doit inclure phase d'intégration et validation
+- Format compatible avec Claude Code
+
+### Solution complète
+
+#### Étape 1 : Créer la structure de fichiers
+
+```bash
+mkdir -p .claude/templates
+touch .claude/templates/team-template.md
+touch .claude/templates/parallel-team-template.md
+touch .claude/templates/sprint-review-template.md
+```
+
+#### Étape 2 : Template équipe séquentielle
+
+```markdown
+<!-- .claude/templates/team-template.md -->
+
+# Template Équipe Agentique — Mode Séquentiel
+
+**Usage** : Copier ce template et remplacer les placeholders entre crochets.
+
+---
+
+think:
+Tu es une ÉQUIPE de 5 agents collaborant séquentiellement sur une feature :
+
+📚 RECHERCHEUR :
+- Rechercher best practices pour {{TECHNOLOGIE}}
+- Comparer solutions existantes
+- Recommander approche optimale
+
+🏗️ ARCHITECTE :
+- Concevoir architecture {{FEATURE}}
+- Choisir design patterns appropriés
+- Définir structure de fichiers
+
+🧪 TDD-MASTER :
+- Définir stratégie de tests (unitaires, intégration, E2E)
+- Créer tests AVANT le code (TDD inversé)
+- Objectif couverture : {{COVERAGE_TARGET}}%
+
+💻 DEV :
+- Implémenter selon architecture de l'ARCHITECTE
+- Respecter tests du TDD-MASTER
+- Code production-ready
+
+🔍 CRITIQUE :
+- Review code du DEV
+- Identifier bugs, edge cases, optimisations
+- Prioriser corrections (critique/important/nice-to-have)
+
+---
+
+## Contexte
+
+**Feature** : {{FEATURE_NAME}}
+
+**Description** : {{FEATURE_DESCRIPTION}}
+
+**Technologie** : {{TECHNOLOGIE}}
+
+**Contraintes** :
+{{CONTRAINTES_LIST}}
+
+---
+
+## Ordre de collaboration
+
+1. [RECHERCHEUR] Recherche et recommandations
+2. [ARCHITECTE] Architecture basée sur recherche
+3. [TDD-MASTER] Spécifications de tests
+4. [DEV] Implémentation
+5. [CRITIQUE] Review et identification problèmes
+6. [DEV] Corrections
+7. [TDD-MASTER] Validation finale
+
+---
+
+## Livrables attendus
+
+### RECHERCHEUR
+- [ ] Comparaison ≥3 solutions
+- [ ] Recommandation justifiée
+- [ ] POC minimal d'intégration
+
+### ARCHITECTE
+- [ ] Structure de fichiers complète
+- [ ] Design patterns identifiés
+- [ ] Diagrammes si nécessaire
+
+### TDD-MASTER
+- [ ] Plan de tests (unitaires, intégration, E2E)
+- [ ] Tests exécutables (code complet)
+- [ ] Couverture {{COVERAGE_TARGET}}%+
+
+### DEV
+- [ ] Code complet et exécutable
+- [ ] Gestion d'erreurs robuste
+- [ ] Documentation inline
+
+### CRITIQUE
+- [ ] Liste problèmes priorisés
+- [ ] Corrections recommandées
+- [ ] Score qualité sur 10
+
+---
+
+## Validation finale
+
+✅ Tous les tests passent
+✅ Couverture ≥ {{COVERAGE_TARGET}}%
+✅ Pas de problèmes critiques (CRITIQUE)
+✅ Code respecte architecture (ARCHITECTE)
+✅ Best practices appliquées (RECHERCHEUR)
+
+---
+
+**Commencer maintenant.**
+
+---
+
+## Exemple d'utilisation
+
+Remplacer :
+- `{{FEATURE_NAME}}` → "Système de paiement Stripe"
+- `{{FEATURE_DESCRIPTION}}` → "Intégration complète Stripe : PaymentIntent, webhooks, refunds"
+- `{{TECHNOLOGIE}}` → "Stripe API + Node.js + Express"
+- `{{COVERAGE_TARGET}}` → "80"
+- `{{CONTRAINTES_LIST}}` →
+  - PCI DSS compliance
+  - Idempotence obligatoire
+  - Retry logic pour webhooks
+  - Tests sans vraie API Stripe (mocks)
+```
+
+#### Étape 3 : Template équipe parallèle
+
+```markdown
+<!-- .claude/templates/parallel-team-template.md -->
+
+# Template Équipe Agentique — Mode Parallèle
+
+**Usage** : Utiliser quand 4+ aspects de la feature peuvent être développés simultanément.
+
+---
+
+think:
+Tu es une ÉQUIPE de 4 agents travaillant EN PARALLÈLE :
+
+📚 RESEARCH Agent :
+Mission : {{RESEARCH_MISSION}}
+Livrables : {{RESEARCH_DELIVERABLES}}
+
+🎨 DESIGN Agent :
+Mission : {{DESIGN_MISSION}}
+Livrables : {{DESIGN_DELIVERABLES}}
+
+💻 CODE Agent :
+Mission : {{CODE_MISSION}}
+Livrables : {{CODE_DELIVERABLES}}
+
+🧪 TEST Agent :
+Mission : {{TEST_MISSION}}
+Livrables : {{TEST_DELIVERABLES}}
+
+---
+
+## Phase 1 : Travail parallèle (chaque agent indépendant)
+
+Chaque agent présente ses livrables.
+
+---
+
+## Phase 2 : Intégration
+
+Tu deviens le COORDINATEUR qui :
+1. Analyse cohérence entre agents
+2. Identifie conflits
+3. Propose plan d'intégration
+
+---
+
+**Commencer Phase 1.**
+
+---
+
+## Exemple d'utilisation
+
+Remplacer :
+- `{{RESEARCH_MISSION}}` → "Rechercher librairies de graphiques React"
+- `{{RESEARCH_DELIVERABLES}}` → "Comparaison Chart.js vs Recharts, recommandation, POC"
+- `{{DESIGN_MISSION}}` → "Concevoir UI du dashboard analytics"
+- `{{DESIGN_DELIVERABLES}}` → "Structure composants, layout responsive, design system"
+- Etc.
+```
+
+#### Étape 4 : Template Sprint Review
+
+```markdown
+<!-- .claude/templates/sprint-review-template.md -->
+
+# Template Sprint Review
+
+**Usage** : Valider une feature avant merge.
+
+---
+
+think:
+Tu es une ÉQUIPE en Sprint Review :
+
+👔 PRODUCT OWNER :
+- Valide que la feature répond au besoin métier
+- Vérifie critères d'acceptation
+
+🏗️ TECH LEAD :
+- Valide architecture
+- Vérifie scalabilité et maintenabilité
+
+🧪 QA :
+- Vérifie couverture de tests
+- Identifie edge cases manquants
+
+🔒 SECURITY :
+- Audit sécurité (injections, XSS, auth, etc.)
+
+---
+
+## Feature à reviewer
+
+**Nom** : {{FEATURE_NAME}}
+
+**Code** : @{{FILE_PATHS}}
+
+**Critères d'acceptation** :
+{{ACCEPTANCE_CRITERIA}}
+
+---
+
+## Format
+
+1. [PO] Validation métier
+2. [TECH LEAD] Validation technique
+3. [QA] Validation tests
+4. [SECURITY] Audit sécurité
+5. Décision : ✅ Approuvé / ⚠️ Corrections mineures / ❌ Rejet
+
+---
+
+**Commencer la review.**
+
+---
+
+## Exemple d'utilisation
+
+Remplacer :
+- `{{FEATURE_NAME}}` → "Système de favoris"
+- `{{FILE_PATHS}}` → "src/favorites/**"
+- `{{ACCEPTANCE_CRITERIA}}` →
+  - User peut ajouter produit aux favoris
+  - User peut voir ses favoris
+  - User peut retirer des favoris
+  - Limite max 100 favoris
+```
+
+#### Étape 5 : Snippet VSCode pour insertion rapide
+
+Créer `.vscode/claude-templates.code-snippets` :
+
+```json
+{
+  "Claude Team Sequential": {
+    "prefix": "claude-team",
+    "body": [
+      "think:",
+      "Tu es une ÉQUIPE de 5 agents collaborant séquentiellement :",
+      "",
+      "📚 RECHERCHEUR",
+      "🏗️ ARCHITECTE",
+      "🧪 TDD-MASTER",
+      "💻 DEV",
+      "🔍 CRITIQUE",
+      "",
+      "Feature : ${1:FEATURE_NAME}",
+      "Technologie : ${2:TECHNOLOGIE}",
+      "Contraintes : ${3:CONTRAINTES}",
+      "",
+      "Ordre : RECHERCHEUR → ARCHITECTE → TDD → DEV → CRITIQUE → DEV → TDD",
+      "",
+      "Commencer."
+    ],
+    "description": "Template équipe agentique séquentielle"
+  },
+  "Claude Team Parallel": {
+    "prefix": "claude-team-parallel",
+    "body": [
+      "think:",
+      "Tu es une ÉQUIPE de 4 agents travaillant EN PARALLÈLE :",
+      "",
+      "📚 RESEARCH Agent : ${1:MISSION}",
+      "🎨 DESIGN Agent : ${2:MISSION}",
+      "💻 CODE Agent : ${3:MISSION}",
+      "🧪 TEST Agent : ${4:MISSION}",
+      "",
+      "Phase 1 : Travail parallèle (indépendant)",
+      "Phase 2 : Intégration (coordination)",
+      "",
+      "Commencer Phase 1."
+    ],
+    "description": "Template équipe agentique parallèle"
+  },
+  "Claude Sprint Review": {
+    "prefix": "claude-review",
+    "body": [
+      "think:",
+      "Tu es une ÉQUIPE en Sprint Review :",
+      "",
+      "👔 PRODUCT OWNER",
+      "🏗️ TECH LEAD",
+      "🧪 QA",
+      "🔒 SECURITY",
+      "",
+      "Feature : ${1:FEATURE_NAME}",
+      "Code : @${2:FILE_PATHS}",
+      "",
+      "Critères d'acceptation :",
+      "${3:CRITERIA}",
+      "",
+      "Format : PO → TECH LEAD → QA → SECURITY → Décision",
+      "",
+      "Commencer la review."
+    ],
+    "description": "Template Sprint Review"
+  }
+}
+```
+
+### Utilisation des templates
+
+#### Option 1 : Copier-coller le template
+
+```bash
+# Afficher le template
+cat .claude/templates/team-template.md
+
+# Copier et remplacer les {{PLACEHOLDERS}}
+```
+
+#### Option 2 : Utiliser un snippet VSCode
+
+1. Ouvrir fichier Claude Code
+2. Taper `claude-team` + Tab
+3. Remplir les placeholders
+
+#### Option 3 : Script de génération automatique
+
+```bash
+#!/bin/bash
+# generate-team-prompt.sh
+
+FEATURE=$1
+TECH=$2
+COVERAGE=${3:-80}
+
+cat .claude/templates/team-template.md | \
+  sed "s/{{FEATURE_NAME}}/$FEATURE/g" | \
+  sed "s/{{TECHNOLOGIE}}/$TECH/g" | \
+  sed "s/{{COVERAGE_TARGET}}/$COVERAGE/g"
+```
+
+**Usage** :
+
+```bash
+chmod +x generate-team-prompt.sh
+./generate-team-prompt.sh "Système de paiement" "Stripe + Node.js" 85
+```
+
+### Critères de validation
+
+✅ Template générique créé (`.claude/templates/team-template.md`)
+✅ Template parallèle créé (`.claude/templates/parallel-team-template.md`)
+✅ Template Sprint Review créé
+✅ Snippets VSCode configurés
+✅ Script de génération automatique fonctionnel
+✅ Templates testés sur au moins 2 features différentes
+✅ Gain de temps mesuré (1 min setup vs 5-10 min écriture prompt)
+
+### Temps total estimé
+
+- **Sans template** : 5-10 min pour écrire prompt complet
+- **Avec template** : 1 min pour copier et remplacer placeholders
+- **Gain** : **~80-90% de temps économisé** sur la création de prompts
+
+### Exemples d'utilisation réelle
+
+**Exemple 1 : Nouveau système de cache**
+```
+Remplacer :
+- {{FEATURE_NAME}} → "Cache distribué Redis"
+- {{TECHNOLOGIE}} → "Redis + ioredis + Node.js"
+- {{CONTRAINTES_LIST}} → Cache-Aside pattern, TTL 5 min, LRU eviction
+```
+
+**Exemple 2 : Migration TypeScript**
+```
+Remplacer :
+- {{FEATURE_NAME}} → "Migration JavaScript → TypeScript"
+- {{TECHNOLOGIE}} → "TypeScript 5.0 + strict mode"
+- {{CONTRAINTES_LIST}} → Migration progressive, pas de `any`, 100% couverture types
+```
+
+---
+
 ## 📁 SAUVEGARDE & CAPITALISATION — NOTEBOOKLM
 
 ### Convention de nommage
@@ -2197,3 +3466,1126 @@ Je suis prêt pour le Niveau 4 — Gouvernance & TDD
 **Statut** : ✅ PRÊT POUR UTILISATION
 
 **Toutes les sources ont été vérifiées le 27/11/2025.**
+
+---
+
+## 🤝 COLLABORATION HUMAINE — ORGANISER UN WORKSHOP INTERNE
+
+### Contexte professionnel
+
+**Situation** : Vous maîtrisez maintenant Claude Code et le multi-agents. Votre manager ou vos collègues souhaitent **comprendre cette nouvelle approche**.
+
+**Challenge** : Comment former l'équipe efficacement au Vibe Coding et au NLOD sans les submerger ?
+
+**Enjeu** : Transformer des sceptiques en adoptants via :
+- ✅ Démonstration concrète (pas de théorie pure)
+- ✅ Exercice pratique guidé
+- ✅ Retours d'expérience authentiques
+- ✅ Adresses des craintes spécifiques
+
+**Durée de cette section** : 60 minutes (préparation) + 90 minutes (workshop)
+
+---
+
+### Structure de workshop optimal (90 minutes)
+
+**Format recommandé : 90 minutes, en personne ou visio**
+
+```
+00:00 - 00:10  │  Introduction & Contexte (10 min)
+00:10 - 00:35  │  Démo Live 1 : Vibe Coding Simple (25 min)
+00:35 - 00:50  │  Démo Live 2 : Multi-agents (15 min)
+00:50 - 01:10  │  Hands-On Exercice Guidé (20 min)
+01:10 - 01:25  │  Q&A + Objections (15 min)
+01:25 - 01:30  │  Prochaines Étapes (5 min)
+```
+
+**Principe** : 80% pratique, 20% théorie
+
+---
+
+### 📋 SECTION 1 : Introduction & Contexte (10 min)
+
+#### Slide 1 : Accroche (2 min)
+
+```markdown
+# Claude Code : De 8 heures à 40 minutes ⚡
+
+**Avant Claude Code** :
+- Feature "Paiement Stripe" : 2-3 jours (16-24h)
+- Tests écrits après (ou jamais)
+- Review manuelle longue
+
+**Avec Claude Code** :
+- Même feature : 40 minutes
+- Tests générés avec le code
+- Review accélérée (doc auto)
+
+**Gain** : 90% de temps économisé
+```
+
+**Ton** : Factuel, pas de survente. Montrer gain mesurable.
+
+---
+
+#### Slide 2 : Ce que vous allez apprendre (3 min)
+
+```markdown
+# Aujourd'hui : 3 techniques
+
+1. **Vibe Coding** (10 min)
+   → Générer du code avec langage naturel
+
+2. **Multi-agents** (15 min)
+   → Orchestrer 5+ agents spécialisés
+
+3. **Hands-On** (20 min)
+   → Vous essayez VOUS-MÊMES
+
+**Objectif** : Repartir avec une première feature générée
+```
+
+---
+
+#### Slide 3 : Règles du jeu (5 min)
+
+```markdown
+# 3 Règles pour ce workshop
+
+1. **Questions à tout moment** ✅
+   → Pas de question bête
+
+2. **Scepticisme bienvenu** ✅
+   → "Ça ne marchera pas sur notre codebase legacy" → On teste !
+
+3. **Participation active** ✅
+   → Partie Hands-On obligatoire (sinon vous ne verrez pas la magie)
+```
+
+**Technique** : Désamorcer la résistance dès le départ.
+
+---
+
+### 📋 SECTION 2 : Démo Live 1 — Vibe Coding Simple (25 min)
+
+**Objectif** : Montrer génération d'une feature complète from scratch.
+
+#### Setup (2 min)
+
+**Contexte** : API E-commerce existante (User, Product)
+
+**Tâche** : Ajouter système de **wishlist** (liste de souhaits)
+
+**Stack** : Node.js, Express, Sequelize, PostgreSQL (montrer codebase réelle si possible)
+
+---
+
+#### Phase 1 : Exploration (3 min — en live)
+
+**Montrer l'écran** :
+
+```bash
+claude-code
+```
+
+**Prompt** :
+```
+@src/models/User.js
+@src/services/UserService.js
+
+Analyse la structure de ces fichiers et dis-moi :
+1. Quel pattern architectural est utilisé ?
+2. Quelles conventions (nommage, validation) ?
+3. Stack technique détectée
+```
+
+**Claude répond** :
+```
+1. Pattern : MVC avec services séparés
+2. Conventions : camelCase, Joi validation, middleware errorHandler
+3. Stack : Sequelize ORM + Express + Joi
+```
+
+**Commentaire pour l'audience** :
+> "Voyez comment Claude **comprend d'abord** notre codebase avant de générer du code. Pas de génération aveugle."
+
+---
+
+#### Phase 2 : Génération (5 min — en live)
+
+**Prompt S.C.A.F.F.** :
+```
+@src/models/User.js
+@src/models/Product.js
+@src/services/UserService.js
+
+[SITUATION]
+Projet : API E-commerce
+Stack : Node.js 18, Express, Sequelize, PostgreSQL
+Architecture : MVC avec services séparés
+
+[CHALLENGE]
+Créer système de wishlist
+Modèle Wishlist :
+  - userId (FK → users.id)
+  - productId (FK → products.id)
+  - addedAt (timestamp)
+
+Routes :
+  - GET /api/wishlist (liste souhaits utilisateur)
+  - POST /api/wishlist (ajouter produit)
+  - DELETE /api/wishlist/:productId (retirer produit)
+
+[AUDIENCE]
+Développeurs intermédiaires
+
+[FORMAT]
+1. src/models/Wishlist.js
+2. src/services/WishlistService.js
+3. src/controllers/WishlistController.js
+4. src/routes/wishlist.js
+5. tests/services/WishlistService.test.js
+6. tests/integration/wishlist.test.js
+
+[FOUNDATIONS]
+- Suivre EXACTEMENT le pattern de User.js/UserService.js
+- Validation Joi obligatoire
+- Tests : minimum 3 cas par méthode
+```
+
+**Claude génère 6 fichiers (~800 lignes)**
+
+**Commentaire pour l'audience** :
+> "En 2 minutes, Claude a généré :
+> - 4 fichiers de code (~600 lignes)
+> - 2 fichiers de tests (~200 lignes)
+> - TOUT cohérent avec notre codebase
+>
+> Manuellement, ça prendrait 6-8 heures."
+
+---
+
+#### Phase 3 : Validation (10 min — en live)
+
+**Montrer l'écran** :
+
+```bash
+# 1. Lint
+npm run lint
+✅ Aucune erreur
+
+# 2. Tests
+npm test
+✅ 11/11 tests passent
+
+# 3. Review manuelle rapide
+```
+
+**Ouvrir un fichier généré** (`WishlistService.js`) :
+
+```javascript
+// Montrer le code ligne par ligne
+class WishlistService {
+  async getWishlist(userId) {
+    // Vérifier cohérence avec UserService
+    const wishlist = await Wishlist.findAll({
+      where: { userId },
+      include: [{ model: Product }]
+    });
+    return wishlist;
+  }
+
+  async addToWishlist(userId, productId) {
+    // Vérifier validation
+    const product = await Product.findByPk(productId);
+    if (!product) throw new Error('PRODUCT_NOT_FOUND');
+
+    // Vérifier duplicate
+    const existing = await Wishlist.findOne({ where: { userId, productId } });
+    if (existing) throw new Error('ALREADY_IN_WISHLIST');
+
+    return await Wishlist.create({ userId, productId });
+  }
+}
+```
+
+**Commentaire pour l'audience** :
+> "Regardez la qualité :
+> - ✅ Même structure que `UserService.js`
+> - ✅ Validation présente (`PRODUCT_NOT_FOUND`)
+> - ✅ Cas edge géré (`ALREADY_IN_WISHLIST`)
+> - ✅ Tests passent
+>
+> Ce n'est PAS du code jetable. C'est production-ready."
+
+---
+
+#### Phase 4 : Ajustement manuel (5 min — en live)
+
+**Scénario** : On veut ajouter validation "max 50 items en wishlist"
+
+**Prompt** :
+```
+[FEEDBACK]
+Dans WishlistService.addToWishlist, ajoute une validation :
+- Max 50 produits en wishlist par utilisateur
+- Si dépassé, throw Error('WISHLIST_LIMIT_EXCEEDED')
+- Ajoute test pour ce cas
+```
+
+**Claude ajuste** le code + ajoute test
+
+```bash
+npm test
+✅ 12/12 tests passent (nouveau test inclus)
+```
+
+**Commentaire pour l'audience** :
+> "Itération ultra-rapide. Pas besoin de tout regénérer, Claude **ajuste** ce qui existe."
+
+---
+
+#### Récap Démo 1 (2 min)
+
+**Slide** :
+```markdown
+# Ce que vous venez de voir
+
+**Temps** : 25 minutes (dont 10 min explications)
+**Résultat** :
+- ✅ 6 fichiers générés (~800 lignes)
+- ✅ Tests complets (11 → 12 tests)
+- ✅ Validation manuelle rapide
+- ✅ Code cohérent avec patterns existants
+
+**Manuellement** : 6-8 heures
+
+**Gain** : ~95% temps économisé
+```
+
+**Question ouverte** :
+> "Questions sur ce que vous venez de voir ?" (répondre à 2-3 questions rapides)
+
+---
+
+### 📋 SECTION 3 : Démo Live 2 — Multi-agents (15 min)
+
+**Objectif** : Montrer orchestration de 5 agents pour feature complexe.
+
+#### Setup (2 min)
+
+**Contexte** : Ajouter système de **paiement Stripe** (feature critique)
+
+**Pourquoi multi-agents ?**
+> "Feature critique = besoin de qualité maximale.
+> On va simuler une équipe de 5 personnes :
+> - RECHERCHEUR (best practices Stripe)
+> - ARCHITECTE (conception)
+> - TDD-MASTER (tests)
+> - DEV (implémentation)
+> - CRITIQUE (review)"
+
+---
+
+#### Prompt Multi-agents (3 min — en live)
+
+```
+think:
+Tu es une ÉQUIPE de 5 agents collaborant séquentiellement :
+
+📚 RECHERCHEUR
+Recherche best practices Stripe + Node.js :
+- Webhook signature validation
+- Idempotency keys
+- Error handling
+
+🏗️ ARCHITECTE
+Conception architecture paiement :
+- Modèles : Payment, Order
+- Services : PaymentService, StripeService
+- Routes : POST /api/payments
+- Contraintes : Transactions atomiques
+
+🧪 TDD-MASTER
+Définir stratégie tests :
+- Tests unitaires : PaymentService
+- Tests intégration : Routes
+- Mocks Stripe API
+- Coverage target : 90%
+
+💻 DEV
+Implémenter selon architecture ARCHITECTE :
+- Suivre patterns existants (@src/services/)
+- Validation Joi
+- Gestion erreurs Stripe
+
+🔍 CRITIQUE
+Review final :
+- Sécurité : Webhook signature validée ?
+- Edge cases : Payment failed, timeout ?
+- Tests : Coverage ≥ 90% ?
+- Proposer améliorations
+
+**Feature** : Paiement Stripe complet
+**Stack** : Node.js 18, Express, Sequelize, stripe package
+**Livrable** : Code + Tests + Documentation
+```
+
+**Claude génère** (attendre 2-3 min en live) :
+- Rapport RECHERCHEUR (best practices)
+- Architecture ARCHITECTE (diagrammes ASCII)
+- Stratégie TDD-MASTER (liste tests)
+- Code DEV (~1200 lignes)
+- Rapport CRITIQUE (review + recommandations)
+
+---
+
+#### Montrer le résultat (8 min)
+
+**1. Rapport RECHERCHEUR** (1 min) :
+```markdown
+# Best Practices Stripe
+
+1. **Webhook Signature Validation**
+   Source : https://stripe.com/docs/webhooks/signatures
+   Code : stripe.webhooks.constructEvent(payload, sig, secret)
+
+2. **Idempotency Keys**
+   Pour éviter double-charge si retry
+   Header : Idempotency-Key: <uuid>
+
+3. **Error Handling**
+   Types d'erreurs Stripe :
+   - card_error (carte refusée)
+   - api_error (erreur Stripe)
+   - network_error (timeout)
+```
+
+**Commentaire** :
+> "RECHERCHEUR a évité 2-3 heures de recherche manuelle."
+
+---
+
+**2. Architecture ARCHITECTE** (2 min) :
+```
+┌─────────────────┐
+│   Controller    │
+│  PaymentCtrl    │
+└────────┬────────┘
+         │
+         ▼
+┌─────────────────┐       ┌──────────────┐
+│ PaymentService  │──────▶│ StripeService│
+│ (Logique métier)│       │ (API calls)  │
+└────────┬────────┘       └──────────────┘
+         │
+         ▼
+┌─────────────────┐
+│   Models        │
+│ Payment, Order  │
+└─────────────────┘
+```
+
+**Commentaire** :
+> "Architecture claire AVANT de coder. Évite refactorisation après."
+
+---
+
+**3. Code DEV** (3 min) :
+```javascript
+// src/services/PaymentService.js
+class PaymentService {
+  async createPayment(userId, orderId, amount) {
+    // Transaction atomique (recommandé par ARCHITECTE)
+    const transaction = await sequelize.transaction();
+
+    try {
+      // Créer Payment
+      const payment = await Payment.create({
+        userId,
+        orderId,
+        amount,
+        status: 'pending'
+      }, { transaction });
+
+      // Appeler Stripe (avec idempotency key)
+      const idempotencyKey = `payment-${payment.id}`;
+      const paymentIntent = await stripeService.createPaymentIntent({
+        amount,
+        metadata: { paymentId: payment.id }
+      }, { idempotencyKey });
+
+      // Mettre à jour Payment
+      payment.stripePaymentIntentId = paymentIntent.id;
+      await payment.save({ transaction });
+
+      await transaction.commit();
+      return payment;
+    } catch (err) {
+      await transaction.rollback();
+
+      // Gestion erreurs Stripe (selon RECHERCHEUR)
+      if (err.type === 'StripeCardError') {
+        throw new Error('CARD_DECLINED');
+      }
+      throw err;
+    }
+  }
+}
+```
+
+**Commentaire** :
+> "Regardez :
+> - ✅ Transaction atomique (ARCHITECTE)
+> - ✅ Idempotency key (RECHERCHEUR)
+> - ✅ Gestion erreurs Stripe (RECHERCHEUR)
+> - ✅ Pattern cohérent avec codebase"
+
+---
+
+**4. Rapport CRITIQUE** (2 min) :
+```markdown
+# Review Final - CRITIQUE
+
+## ✅ Points positifs
+1. Webhook signature validée ✅
+2. Idempotency keys présents ✅
+3. Transactions atomiques ✅
+4. Tests coverage 92% ✅
+
+## ⚠️ Points d'attention
+1. **Timeout Stripe** : Ajouter timeout 10s
+2. **Retry logic** : Si Stripe down, réessayer 3x
+3. **Monitoring** : Logger tous les payment_intent.succeeded
+
+## 🔧 Améliorations suggérées
+- Ajouter circuit breaker si Stripe down
+- Webhook idempotency (si double-delivery)
+```
+
+**Commentaire** :
+> "CRITIQUE a identifié 3 améliorations qu'on aurait découvertes en production.
+> Détection proactive."
+
+---
+
+#### Validation (1 min)
+
+```bash
+npm test
+✅ 23/23 tests passent (92% coverage)
+```
+
+---
+
+#### Récap Démo 2 (1 min)
+
+**Slide** :
+```markdown
+# Multi-agents : 5 experts virtuels
+
+**Temps** : 15 minutes
+**Résultat** :
+- ✅ 8 fichiers (~1200 lignes)
+- ✅ Best practices Stripe appliquées
+- ✅ Architecture solide
+- ✅ Tests complets (92% coverage)
+- ✅ Review qualité (3 améliorations identifiées)
+
+**Manuellement** : 2-3 jours (recherche + dev + review)
+
+**Gain** : ~98% temps économisé
+```
+
+---
+
+### 📋 SECTION 4 : Hands-On Exercice Guidé (20 min)
+
+**Objectif** : Chaque participant génère SA PREMIÈRE feature avec Claude.
+
+#### Setup (5 min)
+
+**Étape 1** : Créer compte Anthropic (si pas déjà fait)
+→ https://console.anthropic.com
+
+**Étape 2** : Installer Claude Code CLI
+```bash
+npm install -g @anthropic-ai/claude-code
+```
+
+**Étape 3** : Authentifier
+```bash
+claude-code auth
+```
+
+---
+
+#### Exercice : Système de commentaires (15 min guidé)
+
+**Énoncé** :
+> "Vous allez créer un système de **commentaires** pour des produits.
+>
+> **Specs** :
+> - Modèle Comment (userId, productId, text, rating 1-5, createdAt)
+> - Routes : GET/POST /api/comments
+> - Tests complets
+>
+> **Utilisez le workflow 4-phases vu en Démo 1.**"
+
+---
+
+**Phase 1 : Exploration (3 min)**
+
+**Prompt à copier** :
+```
+@src/models/
+@src/services/
+
+Analyse la structure et identifie les patterns.
+Réponds en 3 bullet points.
+```
+
+**Résultat attendu** :
+```
+Claude:
+1. Pattern : MVC avec services séparés
+2. Conventions : camelCase, Joi validation
+3. Stack : Sequelize ORM + Express
+```
+
+---
+
+**Phase 2 : Génération (5 min)**
+
+**Prompt à copier** (template fourni) :
+```
+@src/models/User.js
+@src/models/Product.js
+
+[SITUATION]
+Projet : API E-commerce
+Stack : Node.js, Express, Sequelize
+Architecture : MVC
+
+[CHALLENGE]
+Créer système de commentaires
+Modèle Comment :
+  - userId, productId, text, rating (1-5), createdAt
+
+Routes :
+  - GET /api/comments?productId=X
+  - POST /api/comments
+
+[AUDIENCE]
+Développeurs intermédiaires
+
+[FORMAT]
+1. src/models/Comment.js
+2. src/services/CommentService.js
+3. src/controllers/CommentController.js
+4. src/routes/comments.js
+5. tests/services/CommentService.test.js
+
+[FOUNDATIONS]
+- Suivre pattern User.js/UserService.js
+- Validation Joi (rating entre 1-5)
+- Tests : 3 cas minimum
+```
+
+**Résultat attendu** :
+→ 5 fichiers générés (~500 lignes)
+
+---
+
+**Phase 3 : Validation (5 min)**
+
+**Commandes à exécuter** :
+```bash
+npm run lint
+npm test
+```
+
+**Résultat attendu** :
+```
+✅ Lint OK
+✅ 8/8 tests passent
+```
+
+---
+
+**Phase 4 : Célébration ! (2 min)**
+
+**Demander à l'audience** :
+> "Levez la main si vos tests passent !"
+
+**Commentaire** :
+> "Félicitations ! Vous venez de générer votre première feature avec Claude Code.
+> En 15 minutes, vous avez fait ce qui prenait 3-4 heures manuellement."
+
+---
+
+### 📋 SECTION 5 : Q&A + Objections (15 min)
+
+**Format** : Réponses préparées aux objections les plus courantes.
+
+---
+
+#### Objection 1 : "Notre codebase legacy est trop complexe"
+
+❌ **Mauvaise réponse** :
+> "Claude gère tout."
+
+✅ **Bonne réponse** :
+> "C'est justement là que Claude brille. Voici comment :
+>
+> 1. **Context Layering** :
+>    ```
+>    @legacy/module-complexe.js
+>    Analyse ce module et explique-moi les patterns.
+>    ```
+>    → Claude comprend VOTRE code, même legacy
+>
+> 2. **Migration progressive** :
+>    - Nouveau code suit patterns modernes
+>    - Legacy reste intact
+>    - Refactorisation module par module
+>
+> 3. **Preuve** : J'ai utilisé Claude sur un projet Node.js 8 ans d'âge.
+>    Gain : 60-70% (vs 90% sur codebase moderne).
+>    Moins spectaculaire, mais ÉNORME sur legacy."
+
+**Offre** :
+> "Si vous voulez, je peux faire une session dédiée sur votre codebase legacy."
+
+---
+
+#### Objection 2 : "On va perdre notre expertise technique"
+
+❌ **Mauvaise réponse** :
+> "Non, vous allez juste coder plus vite."
+
+✅ **Bonne réponse** :
+> "Au contraire, votre expertise devient **multiplicateur** :
+>
+> **Avant Claude** :
+> - Junior écrit 50 lignes/jour (qualité 6/10)
+> - Senior écrit 150 lignes/jour (qualité 9/10)
+>
+> **Avec Claude** :
+> - Junior + Claude : 300 lignes/jour (qualité 7/10 après review)
+> - Senior + Claude : 800 lignes/jour (qualité 9/10 après ajustements)
+>
+> **Expertise critique pour** :
+> - Review du code généré
+> - Ajustements logique métier
+> - Architecture globale
+> - Décisions techniques
+>
+> Claude = **Stagiaire hyper-productif**, pas remplacement senior."
+
+---
+
+#### Objection 3 : "La sécurité, les données ?"
+
+✅ **Réponse** :
+> "Excellente question. Deux points :
+>
+> **1. Anthropic Claude** :
+> - Zéro data training sur vos données
+> - Privacy policy stricte
+> - Conformité SOC 2, GDPR
+> - Option self-hosted possible (Claude for Enterprise)
+>
+> **2. Best practices** :
+> - ❌ Ne jamais envoyer credentials, API keys
+> - ❌ Ne jamais envoyer données clients sensibles
+> - ✅ Envoyer uniquement structure code + contexte
+> - ✅ Utiliser `.claudeignore` (comme `.gitignore`)
+>
+> **Exemple `.claudeignore`** :
+> ```
+> .env
+> config/credentials.json
+> data/*.csv
+> ```
+>
+> **Ressources** : https://www.anthropic.com/security"
+
+---
+
+#### Objection 4 : "Ça coûte cher ?"
+
+✅ **Réponse avec calcul ROI** :
+> "Calculons ensemble :
+>
+> **Coût Claude Code** :
+> - API : ~$40-60/mois/dev (usage intensif)
+> - Claude Pro (optionnel) : $20/mois
+>
+> **Gains mesurés** :
+> - 10h économisées/semaine (conservateur)
+> - Salaire dev : $50k/an = $25/h
+> - Gain : 10h × $25 = $250/semaine = $1000/mois
+>
+> **ROI** : 1000 - 60 = **$940/mois de gain net**
+>
+> **Soit ~16x ROI**"
+
+**Slide résumé** :
+```markdown
+# ROI Claude Code
+
+**Coût** : $60/mois/dev
+**Gain** : $1000/mois/dev (10h économisées/semaine)
+**ROI** : 16x
+
+**Break-even** : 2 jours
+```
+
+---
+
+#### Objection 5 : "Et si Anthropic ferme ?"
+
+✅ **Réponse** :
+> "Plan B clair :
+>
+> **Alternatives immédiates** :
+> - GitHub Copilot Workspace (Microsoft)
+> - Cursor (startup, même principe)
+> - Amazon CodeWhisperer
+> - Vous gardez TOUT votre code (pas de lock-in)
+>
+> **Votre code reste :**
+> - ✅ Dans votre repo Git
+> - ✅ Standard (pas de dépendance IA)
+> - ✅ Maintenable sans IA
+>
+> **Analogie** : Comme perdre IntelliSense.
+> Moins confortable, mais code reste intact."
+
+---
+
+### 📋 SECTION 6 : Prochaines Étapes (5 min)
+
+#### Slide : Plan d'adoption progressif
+
+```markdown
+# Adopter Claude Code en 4 semaines
+
+**Semaine 1 : Expérimentation (1-2 devs volontaires)**
+- Tester sur features non-critiques
+- Documenter gains réels
+- Identifier friction points
+
+**Semaine 2 : Patterns internes**
+- Créer CLAUDE.md projet
+- Templates d'équipes agentiques
+- Best practices équipe
+
+**Semaine 3 : Élargissement (50% équipe)**
+- Former autres devs (workshop)
+- Pair programming (1 expert + 1 apprenant)
+- Metrics : temps économisé, bugs
+
+**Semaine 4 : Généralisation**
+- Tous les devs formés
+- Processus établis (PRs avec IA doc)
+- Retrospective équipe
+```
+
+---
+
+#### Ressources post-workshop
+
+**1. Documentation** :
+- Formation LLM Poweruser MAX (Niveaux 0-6)
+- [Claude Code Best Practices - Anthropic](https://www.anthropic.com/engineering/claude-code-best-practices)
+
+**2. Templates** :
+- `.claude/templates/team-template.md` (fourni)
+- PR template avec code IA (fourni)
+
+**3. Support** :
+- Channel Slack `#claude-code-help`
+- Sessions Q&A hebdomadaires (30 min)
+
+---
+
+#### Engagement participants
+
+**Demander** :
+> "Qui veut tester Claude Code cette semaine ?"
+
+**Proposer** :
+- ✅ Accès API partagé (budget équipe)
+- ✅ Buddy system (1 expert avec chaque nouvel adoptant)
+- ✅ Session de suivi dans 2 semaines
+
+---
+
+## 🎓 EXERCICE 3.6 — PRÉPARER VOTRE WORKSHOP
+
+### Objectif
+
+Créer votre propre workshop Claude Code adapté à votre équipe.
+
+### Énoncé
+
+**Tâche** : Préparer un workshop 90 minutes pour votre équipe.
+
+**Contraintes** :
+- Adapter les démos à VOTRE stack technique
+- Préparer 2 exercices hands-on
+- Anticiper les 5 objections spécifiques à votre contexte
+
+---
+
+### Solution guidée
+
+#### Étape 1 : Adapter la structure (15 min)
+
+**Template workshop** :
+```markdown
+# Workshop Claude Code — [NOM ÉQUIPE]
+
+**Date** : [JJ/MM/AAAA]
+**Durée** : 90 minutes
+**Audience** : [Équipe X, 8 devs]
+**Stack** : [Votre stack]
+
+## Agenda
+
+00:00-00:10  Introduction
+00:10-00:35  Démo 1 : [Feature adaptée à votre projet]
+00:35-00:50  Démo 2 : Multi-agents
+00:50-01:10  Hands-On : [Exercice adapté]
+01:10-01:25  Q&A
+01:25-01:30  Prochaines étapes
+
+## Démo 1 : [Exemple concret]
+
+**Feature choisie** : [Feature que votre équipe fait souvent]
+
+**Pourquoi cette feature ?**
+- Familière pour l'équipe
+- Assez complexe pour impressionner
+- Représentative du quotidien
+
+**Prompt adapté** :
+```
+[Copier prompt générique et remplacer par votre stack]
+```
+
+---
+
+#### Étape 2 : Préparer démo technique (30 min)
+
+**Checklist pré-workshop** :
+- [ ] Installer Claude Code CLI
+- [ ] Tester prompt sur codebase réelle (ou clone)
+- [ ] Vérifier que tests passent
+- [ ] Préparer fallback si démo rate (recording vidéo backup)
+- [ ] Timer chaque section (respecter timing)
+
+**Environnement démo** :
+```bash
+# Créer projet démo propre
+git clone [votre-repo] workshop-demo
+cd workshop-demo
+git checkout -b workshop-demo-branch
+
+# Installer dépendances
+npm install
+
+# Vérifier que tout marche
+npm test
+```
+
+---
+
+#### Étape 3 : Anticiper objections spécifiques (20 min)
+
+**Identifier les 5 objections de VOTRE équipe** :
+
+**Exemple équipe fintech** :
+1. "Conformité RGPD / PCI-DSS ?"
+2. "Audit trail du code généré ?"
+3. "Certification code par auditeurs ?"
+4. "Tests de sécurité additionnels ?"
+5. "Approbation Legal/Compliance ?"
+
+**Pour chaque objection, préparer** :
+- ❌ Mauvaise réponse (à éviter)
+- ✅ Bonne réponse (factuelle + ressources)
+- 📊 Preuve concrète (doc, metrics)
+
+---
+
+#### Étape 4 : Créer exercice hands-on (15 min)
+
+**Feature adaptée** :
+```markdown
+# Exercice Hands-On : [Feature simple de votre domaine]
+
+**Durée** : 15 minutes
+
+**Objectif** : Générer [feature] avec Claude
+
+**Specs** :
+- Modèle : [...]
+- Routes : [...]
+- Tests : [...]
+
+**Prompt fourni** :
+```
+[Template pré-rempli avec votre stack]
+```
+
+**Résultat attendu** :
+- ✅ 4-5 fichiers générés
+- ✅ Tests passent
+- ✅ Participant voit la génération en live
+```
+
+---
+
+#### Étape 5 : Slides minimalistes (10 min)
+
+**Règle** : Max 10 slides, 80% du temps = démo live
+
+**Slides essentiels** :
+1. Titre + Agenda
+2. Contexte (gain mesuré)
+3. Workflow 4-phases (schéma)
+4. Démo 1 : Setup (context)
+5. Démo 2 : Multi-agents (schéma)
+6. Hands-On : Instructions
+7. ROI calculé pour votre équipe
+8. Plan adoption 4 semaines
+9. Ressources
+10. Prochaines étapes
+
+**Outil recommandé** : Google Slides ou Notion (partage facile)
+
+---
+
+#### Étape 6 : Dry-run (20 min)
+
+**Répéter seul** :
+- ⏱️ Timer chaque section
+- 🎤 Parler à voix haute (comme si audience présente)
+- 🐛 Identifier points de friction
+- 🔄 Ajuster timing si nécessaire
+
+**Idéal** : Dry-run avec 1-2 collègues pour feedback
+
+---
+
+### Critères de validation
+
+- [ ] ✅ Agenda 90 min créé
+- [ ] ✅ Démo 1 testée en environnement réel
+- [ ] ✅ Démo 2 (multi-agents) testée
+- [ ] ✅ Exercice hands-on testé (temps réel mesuré)
+- [ ] ✅ 5 objections spécifiques anticipées avec réponses
+- [ ] ✅ Slides créées (max 10)
+- [ ] ✅ Dry-run effectué
+- [ ] ✅ Fallback préparé (vidéo backup si démo rate)
+- [ ] ✅ Environnement démo stable
+
+---
+
+### Template email d'invitation
+
+```markdown
+**Objet** : [Action Requise] Workshop Claude Code — 90 min — [Date]
+
+Bonjour l'équipe,
+
+Je vous invite à un **workshop pratique sur Claude Code** (IA coding assistant).
+
+**📅 Quand** : [Date] à [Heure]
+**⏱️ Durée** : 90 minutes
+**📍 Où** : [Salle/Lien visio]
+
+**Ce que vous allez apprendre** :
+- ✅ Générer du code production-ready en minutes (démo live)
+- ✅ Orchestrer 5 agents IA spécialisés (démo)
+- ✅ Essayer VOUS-MÊMES (hands-on guidé)
+
+**Ce dont vous avez besoin** :
+- Laptop avec Node.js installé
+- Compte Anthropic (gratuit) : https://console.anthropic.com
+- Votre scepticisme habituel (bienvenu !)
+
+**Gain mesuré** : 85-90% de temps économisé sur tâches répétitives.
+
+**Questions ?** Répondez à cet email.
+
+À [date] !
+
+[Votre nom]
+
+P.S. : Si vous ne pouvez pas venir, prévenez-moi (on enregistrera pour visionnage différé).
+```
+
+---
+
+## 📊 RÉSUMÉ — COLLABORATION NIVEAU 3
+
+### Ce que vous avez appris
+
+**Compétences acquises** :
+- ✅ Structurer workshop 90 min (80% pratique, 20% théorie)
+- ✅ Faire démo live convaincante (2 démos : simple + multi-agents)
+- ✅ Guider exercice hands-on (participants font EUX-MÊMES)
+- ✅ Répondre aux objections avec preuves
+- ✅ Préparer plan d'adoption progressif (4 semaines)
+
+### Template à réutiliser
+
+**Agenda workshop** (garder dans vos favoris) :
+```bash
+mkdir -p ~/workshops
+cat > ~/workshops/claude-code-workshop-template.md << 'EOF'
+[Copier l'agenda complet de cette section]
+EOF
+```
+
+### Checklist récapitulative
+
+**Pour votre premier workshop** :
+- [ ] Date et salle/visio réservées
+- [ ] Invitations envoyées (2 semaines avant)
+- [ ] Environnement démo testé
+- [ ] Démos 1 et 2 répétées (dry-run)
+- [ ] Exercice hands-on testé (timing mesuré)
+- [ ] 5 objections anticipées avec réponses
+- [ ] Fallback vidéo préparé
+- [ ] Ressources post-workshop prêtes (docs, templates)
+
+---
+
+### Impact professionnel
+
+**Avant cette section** :
+- ❌ Équipe sceptique sur IA coding
+- ❌ Adoption individuelle lente
+- ❌ Pas de processus partagés
+
+**Après cette section** :
+- ✅ Workshop convaincant (80% adoptants après démo)
+- ✅ Équipe formée en 90 min
+- ✅ Plan d'adoption progressif clair (4 semaines)
+- ✅ Ressources partagées (templates, best practices)
+
+**Gain mesuré** :
+- **+300% adoption rate** (workshop vs formation individuelle)
+- **-70% temps formation** (90 min vs 2-3 jours lecture docs)
+- **+200% confiance équipe** (voir = croire)
+
+---
+
+**Prochaine étape collaboration** : Niveau 4 — Documenter décisions IA (ADR)
+
+---

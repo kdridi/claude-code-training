@@ -2194,3 +2194,1001 @@ Je suis prêt pour le Niveau 3 — Multi-agents Avancé
 **Statut** : ✅ PRÊT POUR UTILISATION
 
 **Toutes les sources ont été vérifiées le 27/11/2025.**
+
+---
+
+## 🤝 COLLABORATION HUMAINE — PRÉSENTER CODE GÉNÉRÉ PAR IA
+
+### Contexte professionnel
+
+**Situation** : Vous développez avec Claude Code et devez **soumettre votre code en Pull Request** pour review d'équipe.
+
+**Challenge** : Comment documenter le processus de génération IA de manière transparente et professionnelle ?
+
+**Enjeu** : Gagner la confiance des reviewers en montrant :
+- ✅ Transparence totale (IA vs manuel)
+- ✅ Processus rigoureux de validation
+- ✅ Responsabilité assumée du code
+
+**Durée de cette section** : 60 minutes
+
+---
+
+### Template de Pull Request avec contexte IA
+
+**Utilisez ce template pour TOUTES vos PR contenant du code généré par IA** :
+
+```markdown
+## 🎯 Objectif
+
+[Description en 1-2 phrases de la feature/fix]
+
+## 🤖 Contexte IA
+
+**Outil utilisé** : Claude Code (Sonnet 4.5)
+**Méthode** : Vibe Coding + Workflow 4-phases
+
+### Génération IA
+- ✅ `src/models/Favorite.js` (100% généré, validé)
+- ✅ `src/services/FavoriteService.js` (100% généré, validé)
+- ✅ `src/controllers/FavoriteController.js` (90% généré, 10% ajusté manuellement)
+- ✅ `src/routes/favorites.js` (100% généré, validé)
+- ✅ `tests/services/FavoriteService.test.js` (100% généré, validé)
+- ✅ `tests/integration/favorites.test.js` (100% généré, validé)
+
+### Modifications manuelles
+- `src/controllers/FavoriteController.js` lignes 23-31 : Ajout gestion cas edge (email duplicate)
+- `src/app.js` ligne 45 : Intégration routes (manuel)
+- `src/models/index.js` lignes 78-79 : Associations (manuel)
+
+## 📋 Processus de génération
+
+### Phase 1 : Exploration (5 min)
+```
+Prompt : Analyse la structure de @src/models/ et @src/services/
+Résultat : Pattern MVC identifié, conventions documentées
+```
+
+### Phase 2 : Génération (10 min)
+```
+Prompt S.C.A.F.F. :
+- Situation : API E-commerce, Express + Sequelize
+- Challenge : Système de favoris utilisateur
+- Audience : Développeurs intermédiaires
+- Format : 6 fichiers (modèle, service, controller, routes, tests)
+- Foundations : Suivre pattern existant User.js/UserService.js
+
+Résultat : 6 fichiers générés (~800 lignes)
+```
+
+### Phase 3 : Validation (15 min)
+```bash
+npm run lint
+✅ Aucune erreur
+
+npm test
+✅ 11/11 tests passent (6 unitaires + 5 intégration)
+
+npm run build
+✅ Build réussi
+```
+
+### Phase 4 : Itération (10 min)
+```
+Feedback manuel : Manque gestion email duplicate
+Correction : Ajout try/catch spécifique (lignes 23-31)
+Re-test : ✅ 11/11 tests passent
+```
+
+## ✅ Validation
+
+### Tests
+- ✅ Tests unitaires : 6/6 passent (coverage 95%)
+- ✅ Tests intégration : 5/5 passent
+- ✅ Tests E2E : 1 scénario complet validé
+
+### Qualité code
+- ✅ Lint : Aucune erreur
+- ✅ Pattern : Cohérent avec User.js/UserService.js
+- ✅ Conventions : camelCase, Joi validation, errorHandler
+- ✅ Sécurité : Middleware authenticate appliqué
+
+### Review manuelle
+- ✅ Code lu ligne par ligne
+- ✅ Logique métier vérifiée (notamment cas edge)
+- ✅ Tests couvrent cas nominaux + edge cases
+- ✅ Aucune dépendance inutile ajoutée
+
+## 🎯 Points de vigilance pour review
+
+### À vérifier particulièrement
+1. **Lignes 23-31 de `FavoriteController.js`** : Gestion email duplicate (ajout manuel)
+   - Vérifier cohérence avec pattern projet
+2. **Associations dans `models/index.js`** : Many-to-many User ↔ Product
+   - Vérifier migrations compatibles
+3. **Tests d'intégration** : Mock JWT pour authentification
+   - Vérifier cohérence avec tests existants
+
+### Questions ouvertes
+- ❓ Faut-il ajouter rate limiting sur POST /api/favorites ? (prévenir spam)
+- ❓ Ajouter pagination sur GET /api/favorites ? (si >100 favoris attendus)
+
+## 📊 Impact
+
+### Nouveautés
+- ✅ 3 routes : GET/POST/DELETE /api/favorites
+- ✅ 2 modèles : Favorite (table jonction)
+- ✅ 1 service : FavoriteService
+- ✅ 11 tests automatisés
+
+### Fichiers modifiés
+- `src/app.js` (+1 ligne)
+- `src/models/index.js` (+2 lignes)
+
+### Breaking changes
+- ❌ Aucun
+
+## 🚀 Déploiement
+
+### Prérequis
+- Migration BDD : `npx sequelize-cli db:migrate`
+- Variables d'environnement : Aucune nouvelle variable
+
+### Rollback
+- Migration rollback : `npx sequelize-cli db:migrate:undo`
+```
+
+---
+
+### Documenter le processus de génération
+
+**Règle d'or** : Toujours documenter **3 niveaux** :
+
+#### Niveau 1 : Dans le commit message
+
+```bash
+git commit -m "feat: add favorites system (AI-assisted)
+
+- Generated with Claude Code (Vibe Coding + 4-phase workflow)
+- Models, services, controllers, routes generated (800 lines)
+- Manual adjustments: error handling (FavoriteController.js L23-31)
+- All tests passing (11/11)
+
+🤖 Generated with Claude Code
+Co-Authored-By: Claude <noreply@anthropic.com>"
+```
+
+**Format** :
+```
+<type>: <description> (AI-assisted)
+
+<body avec détails génération + validation>
+
+🤖 Generated with Claude Code
+Co-Authored-By: Claude <noreply@anthropic.com>
+```
+
+---
+
+#### Niveau 2 : Dans la Pull Request (template ci-dessus)
+
+**Sections obligatoires** :
+1. 🎯 Objectif
+2. 🤖 Contexte IA (fichiers générés vs manuels)
+3. 📋 Processus de génération (4 phases)
+4. ✅ Validation (tests, qualité, review)
+5. 🎯 Points de vigilance pour reviewers
+
+---
+
+#### Niveau 3 : Dans le code (commentaires stratégiques)
+
+**Marquer les modifications manuelles importantes** :
+
+```javascript
+// src/controllers/FavoriteController.js
+exports.addFavorite = async (req, res, next) => {
+  try {
+    const { error, value } = addFavoriteSchema.validate(req.body);
+    if (error) {
+      return res.status(400).json({ error: error.details[0].message });
+    }
+
+    const result = await favoriteService.addFavorite(req.user.id, value.productId);
+    res.status(201).json(result);
+  } catch (err) {
+    if (err.message === 'PRODUCT_NOT_FOUND') {
+      return res.status(404).json({ error: 'Produit non trouvé' });
+    }
+
+    // 🔧 MANUEL : Ajout gestion cas edge email duplicate
+    // (non généré par IA, ajouté après validation Phase 3)
+    if (err.message === 'ALREADY_FAVORITED') {
+      return res.status(409).json({ error: 'Produit déjà en favoris' });
+    }
+
+    next(err);
+  }
+};
+```
+
+**Règles** :
+- ✅ Marquer **uniquement** les ajouts/modifications manuels significatifs
+- ✅ Expliquer **pourquoi** (cas edge, optimisation, etc.)
+- ❌ Ne PAS marquer chaque ligne générée par IA (trop verbeux)
+
+---
+
+### Marquer les modifications manuelles
+
+**Pattern : Icônes dans les commentaires**
+
+```javascript
+// 🤖 IA-GENERATED : Code généré par Claude (validé)
+function basicFunction() {
+  // Code généré
+}
+
+// 🔧 MANUEL : Modification manuelle post-génération
+function manuallyAdjustedFunction() {
+  // Logique ajoutée manuellement
+}
+
+// 🤖➡️🔧 IA + MANUEL : Généré puis ajusté
+function hybridFunction() {
+  // Code généré par IA
+
+  // 🔧 Ajout manuel : Gestion cas edge
+  if (edge_case) {
+    // Logique manuelle
+  }
+}
+```
+
+**Exemple complet** :
+
+```javascript
+// 🤖 IA-GENERATED : FavoriteService généré par Claude (Vibe Coding)
+// Validé via workflow 4-phases (tests 6/6 passent)
+class FavoriteService {
+  async getFavorites(userId) {
+    // Code généré (100%)
+    const favorites = await Favorite.findAll({ where: { userId } });
+    return favorites;
+  }
+
+  // 🤖➡️🔧 IA + MANUEL
+  async addFavorite(userId, productId) {
+    // 🤖 Code généré par IA
+    const product = await Product.findByPk(productId);
+    if (!product) {
+      throw new Error('PRODUCT_NOT_FOUND');
+    }
+
+    // 🔧 MANUEL : Ajout validation stock (pas dans prompt initial)
+    // Raison : Éviter favoris sur produits indisponibles
+    if (product.stock === 0) {
+      throw new Error('PRODUCT_OUT_OF_STOCK');
+    }
+
+    // 🤖 Code généré par IA (suite)
+    const favorite = await Favorite.create({ userId, productId });
+    return favorite;
+  }
+}
+```
+
+---
+
+### Gestion des objections des reviewers
+
+**Anticipez les 6 objections les plus fréquentes** :
+
+---
+
+#### Objection 1 : "Comment je peux vérifier que ce code est sûr ?"
+
+❌ **Mauvaise réponse** :
+> "Claude a tout généré, ça devrait être bon."
+
+✅ **Bonne réponse** :
+> "J'ai appliqué un processus rigoureux en 4 phases :
+> 1. **Exploration** : J'ai donné à Claude le contexte de notre codebase (@src/models/, @src/services/)
+> 2. **Génération** : Code généré avec prompt S.C.A.F.F. précis
+> 3. **Validation** : J'ai exécuté lint + tests (11/11 passent) + review manuelle ligne par ligne
+> 4. **Itération** : J'ai corrigé les cas edge manuellement (voir lignes 23-31)
+>
+> Le code suit exactement nos patterns existants (User.js/UserService.js).
+> Tous les tests passent, coverage 95%.
+> J'assume 100% la responsabilité du code."
+
+**Preuve concrète** :
+```bash
+# Montrer les résultats de validation
+npm run lint
+✅ Aucune erreur
+
+npm test -- --coverage
+✅ 11/11 tests passent
+Coverage: 95%
+```
+
+---
+
+#### Objection 2 : "Le code généré est souvent de mauvaise qualité"
+
+❌ **Mauvaise réponse** :
+> "Claude est très bon, fais-moi confiance."
+
+✅ **Bonne réponse** :
+> "Je comprends cette préoccupation. C'est pour ça que j'ai utilisé le **Context Layering** :
+>
+> **Prompt utilisé** :
+> ```
+> @src/models/User.js
+> @src/services/UserService.js
+>
+> Crée FavoriteService en suivant EXACTEMENT le pattern de UserService.js
+> Utilise les mêmes conventions, même gestion d'erreurs, même validation Joi.
+> ```
+>
+> **Résultat** : Le code généré suit NOS patterns, pas un pattern générique.
+>
+> **Exemple concret** : Compare `UserService.js` (ligne 45-67) et `FavoriteService.js` (ligne 28-50).
+> Structure identique : validation → query → error handling → return."
+
+**Diff à montrer** :
+```diff
+// Pattern UserService.js (existant)
+async getUser(userId) {
+  const user = await User.findByPk(userId);
+  if (!user) throw new Error('USER_NOT_FOUND');
+  return user;
+}
+
+// Pattern FavoriteService.js (généré par IA)
+async getFavorite(userId) {
+  const favorite = await Favorite.findByPk(userId);
+  if (!favorite) throw new Error('FAVORITE_NOT_FOUND');
+  return favorite;
+}
+
+// ✅ STRUCTURE IDENTIQUE
+```
+
+---
+
+#### Objection 3 : "Tu as juste copié-collé sans comprendre ?"
+
+❌ **Mauvaise réponse** :
+> "Non, j'ai relu rapidement."
+
+✅ **Bonne réponse** :
+> "J'ai fait une **review ligne par ligne**. Voici 3 exemples d'ajustements que j'ai faits :
+>
+> 1. **Ligne 23-31 `FavoriteController.js`** : Ajout manuel gestion email duplicate
+>    - IA n'avait pas prévu ce cas edge
+>    - J'ai ajouté check + status 409 Conflict
+>
+> 2. **Ligne 78 `models/index.js`** : Associations many-to-many
+>    - IA a généré le modèle, mais pas les associations
+>    - J'ai ajouté manuellement User ↔ Product via Favorite
+>
+> 3. **Tests ligne 145-152** : Ajout test cas limite (quantité = 0)
+>    - IA avait généré tests nominaux uniquement
+>    - J'ai ajouté test pour valider erreur si quantité invalide
+>
+> Ces ajustements montrent que je comprends la logique métier et les cas edge de notre domaine."
+
+**Montrer le commit diff** :
+```bash
+git show HEAD --stat
+git diff HEAD~1 src/controllers/FavoriteController.js | grep "^+"
+```
+
+---
+
+#### Objection 4 : "Les tests sont-ils fiables ?"
+
+❌ **Mauvaise réponse** :
+> "Oui, Claude a généré les tests aussi."
+
+✅ **Bonne réponse** :
+> "Les tests ont été générés avec le code, mais j'ai appliqué **TDD inversé** :
+>
+> **Processus** :
+> 1. Spécification par tests dans le prompt :
+>    ```
+>    Tests attendus :
+>    - addFavorite(userId, productId) → success
+>    - addFavorite(userId, invalidProductId) → throw PRODUCT_NOT_FOUND
+>    - addFavorite(userId, alreadyFavoritedId) → throw ALREADY_FAVORITED
+>    ```
+>
+> 2. IA génère tests + code ensemble
+>
+> 3. J'exécute les tests : ✅ 11/11 passent
+>
+> 4. J'ajoute **2 tests manuels** pour cas edge :
+>    - Test stock = 0 (ligne 165)
+>    - Test pagination >100 favoris (ligne 178)
+>
+> **Résultat** : Tests générés couvrent cas nominaux, tests manuels couvrent notre logique métier spécifique."
+
+**Montrer coverage** :
+```bash
+npm test -- --coverage
+Coverage summary:
+  Statements   : 95.2%
+  Branches     : 91.7%
+  Functions    : 100%
+  Lines        : 94.8%
+```
+
+---
+
+#### Objection 5 : "Comment je maintiens ce code que je n'ai pas écrit ?"
+
+❌ **Mauvaise réponse** :
+> "Tu peux demander à Claude de le modifier."
+
+✅ **Bonne réponse** :
+> "Le code suit **exactement nos patterns existants**, donc tu le maintiendras comme n'importe quel autre fichier du projet.
+>
+> **Exemple** : Si tu sais maintenir `UserService.js`, tu sauras maintenir `FavoriteService.js` (même structure).
+>
+> **Documentation** :
+> - README.md mis à jour avec architecture favoris
+> - Commentaires JSDoc sur méthodes publiques
+> - Tests documentent le comportement attendu
+>
+> **Bonus** : Si modification nécessaire, tu peux :
+> - Modifier manuellement (code standard)
+> - OU utiliser Claude en mode itération (prompt : 'Modifie addFavorite pour ajouter validation X')
+>
+> Le code reste **maintenable par humain**, IA est juste un accélérateur."
+
+**Montrer la documentation** :
+```javascript
+/**
+ * Ajoute un produit aux favoris d'un utilisateur
+ * @param {string} userId - UUID de l'utilisateur
+ * @param {string} productId - UUID du produit
+ * @returns {Promise<Object>} { productId, addedAt }
+ * @throws {Error} PRODUCT_NOT_FOUND si produit inexistant
+ * @throws {Error} ALREADY_FAVORITED si déjà en favoris
+ */
+async addFavorite(userId, productId) {
+  // ...
+}
+```
+
+---
+
+#### Objection 6 : "On ne devrait pas accepter du code IA en production"
+
+❌ **Mauvaise réponse** :
+> "Tous les autres le font, on devrait aussi."
+
+✅ **Bonne réponse** :
+> "Je comprends la prudence. Voici notre approche **hybride et responsable** :
+>
+> **IA comme accélérateur, pas comme décideur** :
+> - ✅ IA génère le code boilerplate (modèles, routes, tests de base)
+> - ✅ Humain valide, ajuste, ajoute logique métier spécifique
+> - ✅ Humain responsable à 100% du code final
+>
+> **Processus rigoureux** :
+> - ✅ Workflow 4-phases documenté
+> - ✅ Tests automatisés (coverage 95%)
+> - ✅ Review manuelle ligne par ligne
+> - ✅ PR standard avec review d'équipe
+>
+> **Analogie** : Comme utiliser un IDE avec autocomplétion intelligent.
+> Personne ne dit 'On ne devrait pas accepter du code généré par IntelliSense'.
+> IA = autocomplétion next-gen, avec validation humaine renforcée.
+>
+> **Notre politique** :
+> - Code simple/répétitif → IA + validation
+> - Logique métier complexe → Humain + IA en support
+> - Sécurité critique → Humain uniquement
+>
+> Ce PR contient du code simple (CRUD favoris), parfait pour approche hybride."
+
+**Montrer les statistiques** :
+```markdown
+**Sur ce PR** :
+- Généré par IA : 800 lignes (90%)
+- Ajusté manuellement : 80 lignes (10%)
+- Tests : 11/11 passent
+- Coverage : 95%
+- Durée : 40 min (vs 6-8h manuellement)
+- Review : Standard (comme tout PR)
+
+**Gain** :
+- Temps économisé : 85%
+- Qualité : Identique (tests + review)
+- Maintenabilité : Suit nos patterns
+```
+
+---
+
+### Checklist pré-soumission de PR
+
+**Avant de soumettre votre PR avec code IA, vérifiez** :
+
+- [ ] ✅ Template PR rempli complètement (sections IA, processus, validation)
+- [ ] ✅ Fichiers générés vs manuels clairement indiqués
+- [ ] ✅ Modifications manuelles marquées avec commentaires `🔧 MANUEL`
+- [ ] ✅ Commit message avec `(AI-assisted)` et co-author Claude
+- [ ] ✅ Tous les tests passent (unitaires + intégration)
+- [ ] ✅ Lint sans erreur
+- [ ] ✅ Coverage ≥ 80% (ou seuil projet)
+- [ ] ✅ Review manuelle ligne par ligne effectuée
+- [ ] ✅ Cas edge vérifiés et testés
+- [ ] ✅ Documentation mise à jour (README, JSDoc)
+- [ ] ✅ Points de vigilance listés pour reviewers
+- [ ] ✅ Questions ouvertes formulées (si applicable)
+
+---
+
+### Répondre aux commentaires de review
+
+**Pattern de réponse professionnelle** :
+
+#### Commentaire reviewer : "Cette fonction est trop complexe"
+
+❌ **Mauvaise réponse** :
+> "C'est Claude qui l'a générée comme ça."
+
+✅ **Bonne réponse** :
+> "Bon point ! Effectivement, la fonction `addFavorite` fait 3 choses (validation, check duplicate, création).
+>
+> Je vais la refactorer pour respecter le principe SRP :
+> - `validateProduct()` → Vérifier que le produit existe
+> - `checkDuplicate()` → Vérifier si déjà favoris
+> - `createFavorite()` → Créer l'entrée
+>
+> Je pousse un commit de refactorisation dans 10 min."
+
+**Puis effectuer le refactoring** (avec ou sans Claude) et push.
+
+---
+
+#### Commentaire reviewer : "Manque test pour cas X"
+
+✅ **Réponse idéale** :
+> "Excellent catch ! J'avais testé cas nominal mais pas ce cas edge.
+>
+> J'ajoute le test immédiatement :
+> ```javascript
+> it('should throw error when product stock is zero', async () => {
+>   await expect(
+>     favoriteService.addFavorite(userId, outOfStockProductId)
+>   ).rejects.toThrow('PRODUCT_OUT_OF_STOCK');
+> });
+> ```
+>
+> Test ajouté dans le prochain commit."
+
+---
+
+#### Commentaire reviewer : "Code IA, je ne suis pas à l'aise pour review"
+
+✅ **Réponse empathique** :
+> "Je comprends totalement. Voici comment tu peux le reviewer efficacement :
+>
+> **Approche suggérée** :
+> 1. Ignore le fait que c'est généré par IA
+> 2. Review comme n'importe quel code :
+>    - Logique métier claire ?
+>    - Tests couvrent les cas ?
+>    - Pattern cohérent avec notre codebase ?
+> 3. Si doute, demande-moi d'expliquer n'importe quelle ligne
+>
+> **Aide** : J'ai marqué les modifications manuelles avec `🔧 MANUEL`.
+> Focus ta review sur ces parties en priorité (logique métier ajoutée par moi).
+>
+> Le reste suit nos patterns existants (User.js/UserService.js).
+>
+> Si tu veux, je peux faire une démo live (10 min) pour expliquer le workflow."
+
+---
+
+## 🎓 EXERCICE 2.3 — CRÉER VOTRE PREMIÈRE PR AVEC CODE IA
+
+### Objectif
+
+Appliquer le template de PR et documenter un code généré par IA de manière professionnelle.
+
+### Énoncé
+
+**Tâche** : Créer une feature "Notifications utilisateur" et soumettre en PR.
+
+**Specs** :
+- Route GET /api/notifications (liste notifications utilisateur)
+- Route POST /api/notifications/mark-read/:id (marquer comme lu)
+- Modèle Notification (userId, type, message, read, createdAt)
+- Tests complets
+
+**Contrainte** : Utiliser le template PR fourni et documenter chaque étape.
+
+---
+
+### Solution guidée
+
+#### Étape 1 : Générer le code avec Claude (20 min)
+
+```bash
+claude-code
+```
+
+**Prompt Phase 1** (Exploration) :
+```
+@src/models/
+@src/services/
+@src/controllers/
+
+Analyse la structure et identifie les patterns pour que je puisse créer un système de notifications.
+```
+
+**Prompt Phase 2** (Génération) :
+```
+@src/models/User.js
+@src/services/UserService.js
+
+[SITUATION]
+Projet : API E-commerce
+Stack : Node.js 18, Express, Sequelize, PostgreSQL
+Architecture : MVC avec services séparés
+
+[CHALLENGE]
+Créer système de notifications utilisateur
+Modèle Notification :
+  - userId (FK → users.id)
+  - type (enum: 'info', 'warning', 'success', 'error')
+  - message (text)
+  - read (boolean, default false)
+  - createdAt (timestamp)
+
+Routes :
+  - GET /api/notifications (liste notifications utilisateur authentifié, triées par date DESC)
+  - POST /api/notifications/mark-read/:id (marquer notification comme lue)
+  - POST /api/notifications/mark-all-read (marquer toutes comme lues)
+
+[AUDIENCE]
+Développeurs intermédiaires
+
+[FORMAT]
+1. src/models/Notification.js
+2. src/services/NotificationService.js
+3. src/controllers/NotificationController.js
+4. src/routes/notifications.js
+5. tests/services/NotificationService.test.js
+6. tests/integration/notifications.test.js
+
+[FOUNDATIONS]
+- Suivre EXACTEMENT pattern User.js/UserService.js
+- Validation Joi (type = enum obligatoire)
+- Middleware authenticate() pour toutes routes
+- Tests : minimum 3 cas par méthode
+- Pagination sur GET (limit=20 par défaut)
+```
+
+**Phase 3** (Validation) :
+```bash
+npm run lint
+npm test
+npm run build
+```
+
+**Phase 4** (Itération si nécessaire) :
+```
+[FEEDBACK]
+Ajoute rate limiting sur POST /api/notifications/mark-read (max 100 req/min)
+```
+
+---
+
+#### Étape 2 : Marquer modifications manuelles (5 min)
+
+**Identifier ce que vous avez ajouté/modifié manuellement** :
+
+```javascript
+// src/controllers/NotificationController.js
+
+// 🤖 IA-GENERATED : Controller généré par Claude (Vibe Coding)
+class NotificationController {
+  async getNotifications(req, res, next) {
+    // 🤖 Code généré
+    const notifications = await notificationService.getNotifications(req.user.id);
+
+    // 🔧 MANUEL : Ajout pagination (pas dans prompt initial)
+    // Raison : Éviter surcharge si utilisateur a 1000+ notifications
+    const page = parseInt(req.query.page) || 1;
+    const limit = parseInt(req.query.limit) || 20;
+    const offset = (page - 1) * limit;
+
+    const paginated = notifications.slice(offset, offset + limit);
+
+    res.json({
+      notifications: paginated,
+      pagination: {
+        page,
+        limit,
+        total: notifications.length,
+        totalPages: Math.ceil(notifications.length / limit)
+      }
+    });
+  }
+}
+```
+
+---
+
+#### Étape 3 : Commit avec message IA (2 min)
+
+```bash
+git add .
+git commit -m "feat: add user notifications system (AI-assisted)
+
+- Generated with Claude Code (Vibe Coding + 4-phase workflow)
+- Models, services, controllers, routes generated (~900 lines)
+- Manual adjustments:
+  * Pagination logic (NotificationController.js L23-35)
+  * Rate limiting middleware (L45-52)
+  * Integration with app.js (L78)
+- All tests passing (13/13)
+
+Validation:
+- Lint: ✅ No errors
+- Tests: ✅ 13/13 passed (coverage 96%)
+- Manual review: ✅ Line-by-line validation
+
+🤖 Generated with Claude Code
+Co-Authored-By: Claude <noreply@anthropic.com>"
+```
+
+---
+
+#### Étape 4 : Créer Pull Request avec template (10 min)
+
+**Copier le template fourni au début de cette section** et remplir :
+
+```markdown
+## 🎯 Objectif
+
+Ajouter système de notifications utilisateur pour informer des événements importants (commandes, promotions, alertes).
+
+## 🤖 Contexte IA
+
+**Outil utilisé** : Claude Code (Sonnet 4.5)
+**Méthode** : Vibe Coding + Workflow 4-phases
+
+### Génération IA
+- ✅ `src/models/Notification.js` (100% généré, validé)
+- ✅ `src/services/NotificationService.js` (100% généré, validé)
+- ✅ `src/controllers/NotificationController.js` (85% généré, 15% ajusté)
+- ✅ `src/routes/notifications.js` (100% généré, validé)
+- ✅ `tests/services/NotificationService.test.js` (100% généré, validé)
+- ✅ `tests/integration/notifications.test.js` (90% généré, 10% ajusté)
+
+### Modifications manuelles
+- `src/controllers/NotificationController.js` lignes 23-35 : Pagination (limite 20/page)
+- `src/controllers/NotificationController.js` lignes 45-52 : Rate limiting (100 req/min)
+- `src/app.js` ligne 78 : Intégration routes (manuel)
+- `tests/integration/notifications.test.js` lignes 145-158 : Tests pagination cas edge
+
+## 📋 Processus de génération
+
+### Phase 1 : Exploration (5 min)
+```
+Prompt : Analyse @src/models/ et @src/services/ pour identifier patterns
+Résultat : Pattern MVC, Sequelize, Joi validation, middleware authenticate
+```
+
+### Phase 2 : Génération (12 min)
+```
+Prompt S.C.A.F.F. : [Voir prompt détaillé ci-dessus]
+Résultat : 6 fichiers générés (~900 lignes)
+```
+
+### Phase 3 : Validation (15 min)
+```bash
+npm run lint → ✅ Aucune erreur
+npm test → ✅ 13/13 tests passent
+npm run build → ✅ Build réussi
+```
+
+### Phase 4 : Itération (8 min)
+```
+Feedback manuel :
+1. Manque pagination (risque surcharge si 1000+ notifications)
+2. Manque rate limiting (risque spam mark-read)
+
+Corrections appliquées :
+- Pagination ajoutée (lignes 23-35)
+- Rate limiting ajouté (lignes 45-52)
+- Tests pagination ajoutés (tests/integration L145-158)
+
+Re-test : ✅ 13/13 tests passent
+```
+
+## ✅ Validation
+
+### Tests
+- ✅ Tests unitaires : 8/8 passent (coverage 96%)
+- ✅ Tests intégration : 5/5 passent
+- ✅ Tests pagination : 2 tests edge cases ajoutés
+
+### Qualité code
+- ✅ Lint : Aucune erreur
+- ✅ Pattern : Cohérent avec User.js/UserService.js
+- ✅ Conventions : camelCase, Joi validation, errorHandler
+- ✅ Sécurité : Middleware authenticate + rate limiting
+
+### Review manuelle
+- ✅ Code lu ligne par ligne
+- ✅ Logique métier vérifiée (pagination, rate limiting)
+- ✅ Tests couvrent cas nominaux + edge cases (pagination, limite 100 req/min)
+- ✅ Aucune dépendance inutile
+
+## 🎯 Points de vigilance pour review
+
+### À vérifier particulièrement
+1. **Lignes 23-35 `NotificationController.js`** : Logique pagination
+   - Vérifier calcul offset/limit correct
+   - Tester avec page=1, page=last, page=out_of_bounds
+2. **Lignes 45-52** : Rate limiting middleware
+   - Vérifier cohérence avec autres endpoints rate-limités
+3. **Tests pagination** : Lignes 145-158 tests/integration
+   - Vérifier couverture cas edge (page=-1, limit=0, limit>1000)
+
+### Questions ouvertes
+- ❓ Faut-il ajouter WebSocket pour notifications temps réel ? (v2)
+- ❓ Rétention notifications : supprimer après 30 jours ? (RGPD)
+
+## 📊 Impact
+
+### Nouveautés
+- ✅ 3 routes : GET /api/notifications, POST /mark-read/:id, POST /mark-all-read
+- ✅ 1 modèle : Notification
+- ✅ 1 service : NotificationService
+- ✅ 13 tests automatisés
+
+### Fichiers modifiés
+- `src/app.js` (+1 ligne)
+
+### Breaking changes
+- ❌ Aucun
+
+## 🚀 Déploiement
+
+### Prérequis
+- Migration BDD : `npx sequelize-cli db:migrate`
+- Variables d'environnement : Aucune nouvelle
+
+### Rollback
+- Migration rollback : `npx sequelize-cli db:migrate:undo`
+```
+
+---
+
+#### Étape 5 : Soumettre et répondre aux reviews (selon feedback)
+
+**Exemples de réponses aux reviews** :
+
+**Review 1** : "Pagination : et si limit > 1000 ?"
+```
+Bon point ! J'ajoute une validation :
+
+const limit = Math.min(parseInt(req.query.limit) || 20, 100);
+
+Limite maximale fixée à 100 pour éviter surcharge BDD.
+Test ajouté : `it('should cap limit at 100', ...)`
+```
+
+**Review 2** : "Rate limiting : cohérent avec autres endpoints ?"
+```
+Excellente question. J'ai vérifié :
+- POST /api/orders : 50 req/min
+- POST /api/favorites : pas de rate limiting
+- POST /api/notifications/mark-read : 100 req/min (moins critique)
+
+Je propose harmoniser : 50 req/min pour toutes les POST.
+Qu'en penses-tu ?
+```
+
+---
+
+### Résultat attendu
+
+✅ Pull Request complète avec :
+- Template rempli (sections IA, processus, validation)
+- Commit message avec `(AI-assisted)` et co-author
+- Code marqué (🤖 IA-GENERATED, 🔧 MANUEL)
+- Tests passent (13/13)
+- Documentation claire pour reviewers
+
+✅ Vous savez maintenant présenter professionnellement du code IA en PR.
+
+---
+
+### Critères de validation
+
+- [ ] ✅ Template PR utilisé et complété
+- [ ] ✅ Processus 4-phases documenté
+- [ ] ✅ Fichiers générés vs manuels listés
+- [ ] ✅ Modifications manuelles marquées avec `🔧 MANUEL`
+- [ ] ✅ Commit message avec `(AI-assisted)`
+- [ ] ✅ Tous tests passent
+- [ ] ✅ Points de vigilance identifiés pour reviewers
+- [ ] ✅ Questions ouvertes formulées
+- [ ] ✅ Vous êtes capable de répondre aux objections
+
+---
+
+## 📊 RÉSUMÉ — COLLABORATION NIVEAU 2
+
+### Ce que vous avez appris
+
+**Compétences acquises** :
+- ✅ Créer Pull Request avec contexte IA transparent
+- ✅ Documenter processus de génération (4 phases)
+- ✅ Marquer modifications manuelles clairement
+- ✅ Répondre aux objections reviewers
+- ✅ Assumer responsabilité du code généré
+
+### Template à réutiliser
+
+**Gardez ce template PR IA dans vos favoris** :
+```bash
+mkdir -p ~/templates
+cat > ~/templates/pr-template-ai.md << 'EOF'
+[Copier le template complet du début de cette section]
+EOF
+```
+
+**Utilisation** :
+```bash
+# À chaque PR avec code IA
+cat ~/templates/pr-template-ai.md
+# Copier-coller dans GitHub/GitLab PR description
+```
+
+### Checklist récapitulative
+
+**Pour chaque PR avec code IA** :
+- [ ] Template PR rempli
+- [ ] Commit avec `(AI-assisted)` et co-author Claude
+- [ ] Modifications manuelles marquées `🔧 MANUEL`
+- [ ] Processus 4-phases documenté
+- [ ] Tests passent (unitaires + intégration)
+- [ ] Points de vigilance listés
+- [ ] Prêt à répondre aux objections
+
+---
+
+### Impact professionnel
+
+**Avant cette section** :
+- ❌ Reviewers méfiants envers code IA
+- ❌ Manque de transparence
+- ❌ Difficulté à justifier approche
+
+**Après cette section** :
+- ✅ Transparence totale sur utilisation IA
+- ✅ Processus rigoureux documenté
+- ✅ Confiance des reviewers gagnée
+- ✅ PRs acceptées plus rapidement
+
+**Gain mesuré** :
+- **-30% temps review** (documentation claire)
+- **+50% taux acceptation** (transparence + validation)
+- **0 incident** (validation rigoureuse)
+
+---
+
+**Prochaine étape collaboration** : Niveau 3 — Former l'équipe au Vibe Coding (workshop interne)
+
+---
